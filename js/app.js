@@ -7,9 +7,9 @@ let D=[];const LIM={boa:1800,razoavel:1350,ref:900};
 const LS={get(k,d){try{const v=localStorage.getItem('scouting2_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scouting2_'+k,JSON.stringify(v))}catch(e){}}};
 window.SC={get rendX(){return rendX},get pctE(){return pctE},get S(){return S},get D(){return D},get sem(){return semelhantes},get CAT(){return CAT}}; // para os testes
 const S={onlyNV:false,pos:LS.get('pos','MF'),minMin:LS.get('minMin',900),cost:LS.get('cost',62),top:LS.get('top',10),mets:LS.get('mets',{}),marked:new Set(LS.get('marked',[])),
- full:LS.get('full',{}),env:LS.get('env',{}),fic:LS.get('fic',{}),sel:null,sort:{k:'rend',d:-1},sort2:null,ana:[null,null],ref:1,open:new Set(),detail:null,o1:['rend',-1],o2:['value',1],o2on:true};
+ env:LS.get('env',{}),fic:LS.get('fic',{}),sel:null,sort:{k:'rend',d:-1},sort2:null,ana:[null,null],ref:1,open:new Set(),detail:null,o1:['rend',-1],o2:['value',1],o2on:true};
 for(const p in DEF)if(!S.mets[p])S.mets[p]=DEF[p].map(k=>({k,min:0,f:1}));
-const save=()=>{LS.set('pos',S.pos);LS.set('minMin',S.minMin);LS.set('cost',S.cost);LS.set('top',S.top);LS.set('mets',S.mets);LS.set('marked',[...S.marked].map(i=>D[i].id));LS.set('full',S.full);LS.set('env',S.env);LS.set('fic',S.fic)};
+const save=()=>{LS.set('pos',S.pos);LS.set('minMin',S.minMin);LS.set('cost',S.cost);LS.set('top',S.top);LS.set('mets',S.mets);LS.set('marked',[...S.marked].map(i=>D[i].id));LS.set('env',S.env);LS.set('fic',S.fic)};
 const $=id=>document.getElementById(id);
 const fmt=(x,d=1)=>x==null||isNaN(x)?'—':x.toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fint=x=>x==null?'—':Math.round(x).toLocaleString('pt-PT');
@@ -39,13 +39,12 @@ const mq=p=>Math.min(99,p); // nas frases «melhor que X%», o primeiro da posi�
 const meanPct=(pos,k)=>{const P=pool(pos);return rd(pctX(P,k,P.mean[k]))};
 const actK=pos=>S.mets[pos].map(m=>m.k);
 /* Rendimento = média ponderada dos percentis. As métricas sem valor ficam de fora e o peso delas reparte-se pelas outras. */
-const WB={};const FAT=[0,0.5,1,1.5,2,3];
+const WB={};const FNOME={0:'não conta',0.5:'metade',1:'normal',1.5:'1,5 vezes',2:'dobro',3:'triplo'};const FORD=[0,0.5,1,1.5,2,3];
 const peso=(pos,k)=>{const m=S.mets[pos].find(x=>x.k===k);return WB[pos][k]*(m?m.f??1:1)};
-const rendK=pos=>S.full[pos]?CAT[pos].map(m=>m.k):actK(pos);
-function rendX(i){const pos=D[i].pos;let a=0,b=0;for(const k of rendK(pos)){const p=pctE(i,k);if(p==null)continue;const w=peso(pos,k);a+=w*p;b+=w}return b>0?a/b:null}
+function rendX(i){const pos=D[i].pos;let a=0,b=0;for(const k of actK(pos)){const p=pctE(i,k);if(p==null)continue;const w=peso(pos,k);a+=w*p;b+=w}return b>0?a/b:null}
 const rend=i=>rd(rendX(i));
-const quota=(pos,k)=>{const t=rendK(pos).reduce((a,x)=>a+peso(pos,x),0);return t?peso(pos,k)/t*100:0};
-const rendDesc=pos=>'média ponderada dos percentis '+(S.full[pos]?`nas ${CAT[pos].length} métricas da posição`:`em ${actK(pos).length} métricas da posição`)+(S.mets[pos].some(m=>(m.f??1)!==1)?' (pesos alterados pelo Rui)':'');
+const quota=(pos,k)=>{const t=actK(pos).reduce((a,x)=>a+peso(pos,x),0);return t?peso(pos,k)/t*100:0};
+const rendDesc=pos=>`média ponderada dos percentis em ${actK(pos).length} métricas da posição`+(S.mets[pos].some(m=>(m.f??1)!==1)?' (pesos alterados pelo Rui)':'');
 function median(a){a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 
 /* ---------- exploração ---------- */
@@ -53,13 +52,13 @@ function filtered(){const P=pool(S.pos);const cmax=costV(S.cost);const mets=S.me
  return P.idx.filter(i=>{const r=D[i];if(S.onlyNV&&r.value!=null)return false;if(r.value!=null&&r.value>cmax)return false;for(const m of mets){if(m.min>0){const p=pctE(i,m.k);if(p==null||p<m.min)return false}}return true})}
 function renderSide(){$('fPos').value=S.pos;$('fMin').value=S.minMin;$('lMin').textContent='≥ '+fint(S.minMin);$('fCost').value=S.cost;const cv=costV(S.cost);$('lCost').textContent=cv===Infinity?'sem limite':'≤ '+fmt(cv,cv<10?1:0)+' M€';
  document.querySelectorAll('#qk button').forEach(b=>b.classList.toggle('on',String(S.top)===b.dataset.n));$('nVal').value=S.top==='all'?'Todos':S.top;
- const P=pool(S.pos);const mets=S.mets[S.pos];$('nAct').textContent=mets.length+' ativas';document.querySelectorAll('#fullSeg button').forEach(b=>b.classList.toggle('on',!!S.full[S.pos]===(b.dataset.f==='1')));$('fullTxt').textContent=S.full[S.pos]?`usa as ${CAT[S.pos].length} métricas com os pesos do grupo`:'usa só as métricas ativas, com os pesos abaixo';
+ const P=pool(S.pos);const mets=S.mets[S.pos];$('nAct').textContent=mets.length+' ativas';
  $('metList').innerHTML=mets.map((m,j)=>{const v=P.sorted[m.k]||[];const bins=new Array(12).fill(0);
   const lo=v.length?v[Math.floor(v.length*0.01)]:0,hi=v.length?v[Math.floor(v.length*0.99)-0]:1;const w=(hi-lo)/12||1;v.forEach(x=>{bins[Math.max(0,Math.min(11,Math.floor((x-lo)/w)))]++});const mx=Math.max(1,...bins);
   const thr=m.min>0&&v.length?v[Math.min(v.length-1,Math.floor(v.length*m.min/100))]:-Infinity;const inv=MET[m.k].inv;
   return `<div class="f act"><div class="fr"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0" title="${MET[m.k].label}"><i class="dotm"></i>${MET[m.k].label}</span><span style="display:flex;gap:6px;align-items:center"><em>≥ ${m.min}</em><button class="x" data-rm="${j}" title="Retirar">×</button></span></div><small>percentil mínimo${MET[m.k].rate?'':' · por 90 min'}</small>
   <div class="hw"><div class="hist">${bins.map((b,i)=>{const c=lo+(i+0.5)*w;const on=m.min===0||(inv?c<=v[Math.max(0,v.length-1-Math.floor(v.length*m.min/100))]:c>=thr);return `<i style="height:${3+b/mx*23}px;background:${on?'#3E9A68':'#DDE3E8'}"></i>`}).join('')}</div>
-  <input type="range" min="0" max="95" step="5" value="${m.min}" data-mi="${j}" title="Arraste para definir o percentil mínimo"></div><div class="pw"><span>peso <b>${fmt(quota(S.pos,m.k),0)}%</b></span><select data-pf="${j}" title="Multiplica o peso definido pelo grupo">${FAT.map(f=>`<option value="${f}" ${f===(m.f??1)?'selected':''}>${f===0?'não conta':f===1?'peso do grupo':'× '+fmt(f,f%1?1:0)}</option>`).join('')}</select></div></div>`}).join('');
+  <input type="range" min="0" max="95" step="5" value="${m.min}" data-mi="${j}" title="Arraste para definir o percentil mínimo"></div><div class="pw"><span>conta <b>${fmt(quota(S.pos,m.k),0)}%</b></span><label>Importância <select data-pf="${j}" title="Normal é o peso definido pelo grupo">${FORD.map(f=>[f,FNOME[f]]).map(([f,n])=>`<option value="${f}" ${+f===(m.f??1)?'selected':''}>${n}</option>`).join('')}</select></label></div></div>`}).join('');
  const cat=CAT[S.pos].map(m=>[m.k,m.label,m.fam]);$('addSel').innerHTML='<option value="">Escolher métrica…</option>'+cat.filter(m=>!mets.some(x=>x.k===m[0])).map(m=>`<option value="${m[0]}">${m[1]} (${m[2]})</option>`).join('')}
 function renderExplore(){renderSide();if((S.sel==null||D[S.sel].pos!==S.pos)){const m=[...S.marked].filter(i=>D[i].pos===S.pos);if(m.length)S.sel=m[0]}const P=pool(S.pos);const F=filtered();const keys=actK(S.pos);
  const R={};F.forEach(i=>R[i]=rendX(i));
@@ -173,10 +172,10 @@ function renderAnalise(){const[a,b]=anaPair();if(a==null){$('aCards').innerHTML=
 
 /* ---------- lista curta ---------- */
 /* Ao enviar, guarda-se uma cópia dos filtros e dos pesos. Tudo na lista curta é calculado com essa cópia, mesmo que o Rui continue a explorar. */
-function enviar(){const ids=[...S.marked].filter(i=>D[i].pos===S.pos);S.env[S.pos]={minMin:S.minMin,cost:S.cost,mets:JSON.parse(JSON.stringify(S.mets[S.pos])),full:!!S.full[S.pos],ids:ids.map(i=>D[i].id),data:new Date().toISOString()};S.open.clear();S.detail=null;save()}
-function comCopia(fn){const e=S.env[S.pos];const g={minMin:S.minMin,cost:S.cost,mets:S.mets[S.pos],full:S.full[S.pos],marked:S.marked,onlyNV:S.onlyNV};
- if(e){S.minMin=e.minMin;S.cost=e.cost;S.mets[S.pos]=e.mets;S.full[S.pos]=e.full}S.marked=new Set(e?e.ids.map(x=>IDX[x]).filter(i=>i!=null):[]);S.onlyNV=false;
- try{return fn()}finally{S.minMin=g.minMin;S.cost=g.cost;S.mets[S.pos]=g.mets;S.full[S.pos]=g.full;S.marked=g.marked;S.onlyNV=g.onlyNV}}
+function enviar(){const ids=[...S.marked].filter(i=>D[i].pos===S.pos);S.env[S.pos]={minMin:S.minMin,cost:S.cost,mets:JSON.parse(JSON.stringify(S.mets[S.pos])),ids:ids.map(i=>D[i].id),data:new Date().toISOString()};S.open.clear();S.detail=null;save()}
+function comCopia(fn){const e=S.env[S.pos];const g={minMin:S.minMin,cost:S.cost,mets:S.mets[S.pos],marked:S.marked,onlyNV:S.onlyNV};
+ if(e){S.minMin=e.minMin;S.cost=e.cost;S.mets[S.pos]=e.mets;}S.marked=new Set(e?e.ids.map(x=>IDX[x]).filter(i=>i!=null):[]);S.onlyNV=false;
+ try{return fn()}finally{S.minMin=g.minMin;S.cost=g.cost;S.mets[S.pos]=g.mets;S.marked=g.marked;S.onlyNV=g.onlyNV}}
 const IDX={};
 function listIdx(){const m=[...S.marked].filter(i=>D[i]&&D[i].pos===S.pos);const k=([key,dir])=>i=>key==='rend'?rendX(i):key==='value'?D[i].value:key==='age'?D[i].age:D[i].min;
  const f1=k(S.o1),f2=k(S.o2);return m.sort((a,b)=>{const c=(x,y,d)=>x==null?1:y==null?-1:(x<y?-1:x>y?1:0)*d;return c(f1(a),f1(b),S.o1[1])||(S.o2on?c(f2(a),f2(b),S.o2[1]):0)})}
@@ -239,7 +238,7 @@ function exportHTML(){const L=listIdx();const P=pool(S.pos);const lp=S.lpts||'fi
  const card=i=>{const r=D[i];const am=amostra(r.min);return `<div class="cd"><b style="font-size:17px">${esc(r.name)}</b><div style="font-size:12.5px;color:#66727E">${esc(r.club)} · ${r.age} anos · ${POSN[r.pos][0]} · pé ${footTxt(r.foot)}${r.height?' · '+fmt(r.height/100,2)+' m':''}</div><div style="display:flex;gap:30px;margin:8px 0"><div><b style="font-size:20px">${r.value==null?'—':fmt(r.value)+' M€'}</b><div style="font-size:11px;color:#66727E">valor de mercado</div></div><div><b style="font-size:20px;color:#1F6B42">${rend(i)}</b><div style="font-size:11px;color:#66727E">rendimento</div></div><div><b style="font-size:20px;color:${am[1]}">${am[0]}</b><div style="font-size:11px;color:#66727E">amostra · ${fint(r.min)} min</div></div></div>${radarKeys(i).map(k=>{const p=pct(i,k);return `<div class="mr"><span>${MET[k].label}</span><b>${p==null?'—':'melhor que '+mq(p)+'% dos '+POSN[r.pos][1]}</b></div>${bar(p,meanPct(r.pos,k))}`}).join('')}<div style="font-size:12px;margin-top:8px;color:#3B4651">${fint(r.mp)} jogos (${fint(r.starts)} a titular) · ${fint(r.gls)} golos · ${fint(r.ast)} assistências · ${fint(r.crdy)} amarelos · ${fint(r.crdr)} vermelhos</div><div class="why"><b>Observações</b>${notaHTML(i)}</div></div>`};
  return `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Lista curta · ${POSN[S.pos][0]}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>
  <div class="hd"><b>Scouting · Lista curta</b><span>Preparada por Rui (analista de recrutamento) para a reunião com Carlos (diretor desportivo) · época 2024/25</span></div>
- <h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length>1?'s':''}${mkV.length?' · '+(mkV.length>1?fmt(Math.min(...mkV.map(i=>D[i].value)))+' – '+fmt(Math.max(...mkV.map(i=>D[i].value))):fmt(D[mkV[0]].value))+' M€':''}. <b>Como se chegou aqui:</b> ${POSN[S.pos][1]} com ≥ ${fint(S.minMin)} min${cv===Infinity?'':' e ≤ '+fmt(cv,cv<10?1:0)+' M€'} · rendimento = ${rendDesc(S.pos)}${S.full[S.pos]?'':' ('+actK(S.pos).map(k=>MET[k].label.toLowerCase()+' '+fmt(quota(S.pos,k),0)+'%').join(', ')+')'}. Filtros guardados em ${dataEnv()}.</p>${S.pos==='GK'?`<p><b>${AVGK}</b></p>`:''}
+ <h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length>1?'s':''}${mkV.length?' · '+(mkV.length>1?fmt(Math.min(...mkV.map(i=>D[i].value)))+' – '+fmt(Math.max(...mkV.map(i=>D[i].value))):fmt(D[mkV[0]].value))+' M€':''}. <b>Como se chegou aqui:</b> ${POSN[S.pos][1]} com ≥ ${fint(S.minMin)} min${cv===Infinity?'':' e ≤ '+fmt(cv,cv<10?1:0)+' M€'} · rendimento = ${rendDesc(S.pos)}${' ('+actK(S.pos).map(k=>MET[k].label.toLowerCase()+' '+fmt(quota(S.pos,k),0)+'%').join(', ')+')'}. Filtros guardados em ${dataEnv()}.</p>${S.pos==='GK'?`<p><b>${AVGK}</b></p>`:''}
  <div class="sum">${L.map(sumc).join('')}</div>
  <h2>Rendimento × custo</h2>${sc}
  <h2>Fichas dos candidatos</h2>
@@ -265,8 +264,7 @@ function bind(){$('eOrd').addEventListener('change',e=>{const t=e.target.dataset
  $('nVal').onchange=e=>{const n=parseInt(e.target.value);S.top=isNaN(n)||n<1?'all':n;rerender()};
  $('metList').addEventListener('input',e=>{const j=e.target.dataset.mi;if(j==null)return;S.mets[S.pos][j].min=+e.target.value;e.target.closest('.f').querySelector('em').textContent='≥ '+e.target.value});
  $('metList').addEventListener('change',e=>{const pf=e.target.dataset.pf;if(pf!=null){S.mets[S.pos][pf].f=+e.target.value;rerender();return}if(e.target.dataset.mi!=null)rerender()});
- $('fullSeg').onclick=e=>{const f=e.target.dataset.f;if(f==null)return;S.full[S.pos]=f==='1';rerender()};
- $('repor').onclick=()=>{S.mets[S.pos]=DEF[S.pos].map(k=>({k,min:0,f:1}));S.full[S.pos]=false;S.minMin=900;S.cost=100;S.sort={k:'rend',d:-1};S.sort2=null;rerender();toast('Critérios repostos.')};
+ $('repor').onclick=()=>{S.mets[S.pos]=DEF[S.pos].map(k=>({k,min:0,f:1}));S.minMin=900;S.cost=100;S.sort={k:'rend',d:-1};S.sort2=null;rerender();toast('Critérios repostos.')};
  $('metList').addEventListener('click',e=>{const j=e.target.dataset.rm;if(j==null)return;if(S.mets[S.pos].length<=2){toast('Mantenha pelo menos duas métricas ativas.');return}S.mets[S.pos].splice(+j,1);if(S.sort.k!=='rend'&&!actK(S.pos).includes(S.sort.k))S.sort={k:'rend',d:-1};rerender()});
  $('addM').onclick=()=>{const s=$('addSel');s.style.display=s.style.display==='block'?'none':'block'};
  $('addSel').onchange=e=>{if(!e.target.value)return;S.mets[S.pos].push({k:e.target.value,min:0,f:1});e.target.style.display='none';rerender()};

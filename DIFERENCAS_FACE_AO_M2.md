@@ -23,7 +23,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | O que mudou | Porquê |
 |---|---|
 | Os filtros abrem num painel lateral em vez de estarem sempre visíveis | Já estava assim na versão do Nuno. **O grupo deve dizer porquê** |
-| O rendimento pode usar só as métricas ativas ou todas | O m2 descreve as duas ideias (2.3 e 2.4). **O grupo deve decidir qual fica por omissão** |
+| Cada posição abre com um conjunto inicial de métricas (seis nos médios, por exemplo) | O m2 prevê esse conjunto, mas não o fixa. **O grupo deve confirmar as métricas de cada posição** |
 | A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são enviados ao mesmo tempo |
 | O radar aceita até dez métricas | Com mais, os nomes ficam ilegíveis |
 | Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
