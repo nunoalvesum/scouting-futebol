@@ -55,18 +55,10 @@ const actK = (pos) => S.mets[pos].map((m) => m.k);
 const WB = {};
 const FNOME = { 0: 'não conta', 0.5: 'metade', 1: 'normal', 1.5: '1,5 vezes', 2: 'dobro', 3: 'triplo' };
 const FORD = [0, 0.5, 1, 1.5, 2, 3];
-/* Peso de uma métrica: o peso da família na posição (o do grupo) reparte-se pelas métricas ativas dessa família, na proporção dos pesos do grupo,
-   e só depois se aplica a importância escolhida pelo Rui. Assim, ter mais métricas ativas numa família não aumenta o peso dela. */
-const FB = {};
+/* Peso de uma métrica: o que o grupo definiu no CSV para a posição, vezes a importância escolhida pelo Rui */
 function peso(pos, k) {
-  const at = S.mets[pos],
-    m = at.find((x) => x.k === k),
-    f = m ? (m.f ?? 1) : 1;
-  if (!f) return 0;
-  const fam = MET[k].fam;
-  let t = 0;
-  for (const x of at) if ((x.f ?? 1) > 0 && MET[x.k].fam === fam) t += WB[pos][x.k];
-  return t ? ((FB[pos][fam] * WB[pos][k]) / t) * f : 0;
+  const m = S.mets[pos].find((x) => x.k === k);
+  return WB[pos][k] * (m ? (m.f ?? 1) : 1);
 }
 function rendX(i) {
   const pos = D[i].pos;

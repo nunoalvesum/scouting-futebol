@@ -95,11 +95,9 @@ async function arrancar({ moldes = [], ligar, mostrar }) {
   for (const p in j.metricas) {
     CAT[p] = j.metricas[p];
     WB[p] = {};
-    FB[p] = {};
     for (const m of CAT[p]) {
       MET[m.k] = m;
       WB[p][m.k] = m.w;
-      FB[p][m.fam] = (FB[p][m.fam] || 0) + m.w;
     }
   }
   if (!atualizou) leEscolhas();
