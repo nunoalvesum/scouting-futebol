@@ -50,7 +50,6 @@ function desenhaLista() {
   if (S.detail != null && D[S.detail]) {
     pg.classList.add('dmode');
     pg.innerHTML = detailHTML(S.detail);
-    fitTA();
     requestAnimationFrame(fitDR);
     return;
   }
@@ -107,7 +106,6 @@ function desenhaLista() {
      : ''
  }
  `;
-  fitTA();
 }
 /* Jogador em detalhe (E3 a E7) */
 function detailHTML(i) {
@@ -207,13 +205,6 @@ function ligarLista() {
     if (f === 'k') tgt[0] = e.target.value;
     else tgt[1] = +e.target.value;
     renderLista();
-  });
-  lp.addEventListener('input', (e) => {
-    const i = e.target.dataset.obs;
-    if (i == null) return;
-    e.target.style.height = 'auto';
-    e.target.style.height = e.target.scrollHeight + 4 + 'px';
-    setFic(+i, { obs: e.target.value });
   });
   document.addEventListener('click', (e) => {
     if (S.ordOpen && !e.target.closest('.ordw')) {

@@ -37,16 +37,9 @@ const notaHTML = (i) => {
     ? `<i>Rui:</i>${esc(o)}`
     : `<i class="auto">Resumo automático:</i>${esc(obsShort(i))} <em class="falta">Razão por escrever</em>`;
 };
-const htmlE6 = (i) =>
-  molde('E6_observacoes/E6_observacoes.html', {
-    i,
-    resumo: esc(obsDefault(i)),
-    razao: esc(getObs(i)),
-  });
-const fitTA = () =>
-  requestAnimationFrame(() =>
-    document.querySelectorAll('.why textarea').forEach((t) => {
-      t.style.height = 'auto';
-      t.style.height = t.scrollHeight + 4 + 'px';
-    }),
-  );
+/* Só para ler, na ficha resumida e no jogador em detalhe: a razão escreve-se na Análise (V4) */
+const textoObs = (i) => {
+  const o = getObs(i);
+  return o ? `<p>${esc(o)}</p>` : `<p class="auto">Razão por escrever. Resumo automático: ${esc(obsDefault(i))}</p>`;
+};
+const htmlE6 = (i) => molde('E6_observacoes/E6_observacoes.html', { texto: textoObs(i) });

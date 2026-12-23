@@ -1,5 +1,4 @@
-/* Ficha resumida que abre por baixo da lista ao carregar num candidato.
-   As observações são só para ler: escrevem-se na Análise ou no jogador em detalhe (E6) */
+/* Ficha resumida que abre por baixo da lista ao carregar num candidato. */
 function cardHTML(i) {
   const r = D[i];
   const k = radarKeys(i);
@@ -14,7 +13,5 @@ function cardHTML(i) {
    })
    .join('')}
  <div class="un"><span class="dot" style="background:${am[1]}"></span>Amostra <b style="color:${am[1]}">${am[0]}</b> · ${fint(r.min)} min.</div>
- <div class="why"><em>Observações</em>${
-   getObs(i) ? `<p>${esc(getObs(i))}</p>` : `<p class="auto">Razão por escrever. Resumo automático: ${esc(obsDefault(i))}</p>`
- }</div></div>`;
+ <div class="why"><em>Observações</em>${textoObs(i)}</div></div>`;
 }

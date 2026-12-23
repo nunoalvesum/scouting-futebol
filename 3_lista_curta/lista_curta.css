@@ -149,19 +149,6 @@
   color: var(--g7);
   margin-bottom: 4px;
 }
-.why textarea {
-  width: 100%;
-  border: 1px solid transparent;
-  background: transparent;
-  resize: vertical;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: #2f3b36;
-  min-height: 54px;
-  text-align: justify;
-  border-radius: 6px;
-  padding: 2px;
-}
 .why p {
   padding: 2px 3px;
   font-size: 12.5px;
@@ -172,21 +159,6 @@
 }
 .why p.auto {
   color: #7a8591;
-}
-.why textarea:focus {
-  outline: none;
-  border-color: #a9d6b8;
-  background: #fff;
-}
-.edp {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 11px;
-  color: var(--g7);
-  border: 1px solid #a9d6b8;
-  border-radius: 6px;
-  padding: 1px 7px;
-  background: #fff;
 }
 .foot2 {
   display: flex;
@@ -282,10 +254,6 @@
 .dright .why {
   margin-top: 0;
   padding: 7px 10px;
-}
-.dright .why textarea {
-  font-size: 12.5px;
-  min-height: 36px;
 }
 html.mob .lrow {
   grid-template-columns: minmax(0, 1fr);
@@ -451,7 +419,4 @@ html.mob .ordp {
 }
 .warn.gk {
   margin: 8px 0 0;
-}
-.why textarea::placeholder {
-  color: #7a8591;
 }
