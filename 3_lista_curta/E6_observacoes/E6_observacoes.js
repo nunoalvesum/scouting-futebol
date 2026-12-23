@@ -13,7 +13,7 @@ function obsDefault(i) {
   const a = amostra(D[i].min)[0];
   return `Destaca-se em ${minuscula(MET[t[0]].label)} (melhor que ${mq(t[1])}% dos ${POSN[D[i].pos][1]})${ps[1] ? ` e ${minuscula(MET[ps[1][0]].label)} (${ps[1][1]}%)` : ''}. O ponto menos forte é ${minuscula(MET[w[0]].label)} (${w[1]}%). Amostra ${a.toLowerCase()}, com ${fint(D[i].min)} minutos.`;
 }
-/* Até dois pontos fortes (acima da média) e o mais fraco, um por linha, com a percentagem à direita */
+/* Até dois pontos fortes (acima da média) e o mais fraco, cada um com a percentagem */
 function pontosHTML(i) {
   const ps = radarKeys(i)
     .map((k) => [k, pct(i, k)])
@@ -31,11 +31,11 @@ function pontosHTML(i) {
   );
 }
 const getObs = (i) => (fic(i).obs || '').trim();
-/* Nota do cartão (E1) e da exportação: a razão do Rui, ou o aviso de que falta, e por baixo os pontos fortes e o mais fraco */
+/* Nota do cartão (E1) e da exportação: a razão do Rui, ou o aviso de que falta, e por baixo, numa só linha, os pontos fortes e o mais fraco */
 const notaHTML = (i) => {
   const o = getObs(i);
   const falta = analisado(i) ? 'Razão por escrever' : 'Sem análise: razão e métricas por escolher';
-  return `<div class="nr1">${o ? `<i>Rui:</i>${esc(o)}` : `<em class="falta">${falta}</em>`}</div>${pontosHTML(i)}`;
+  return `<div class="nr1">${o ? `<i>Observação:</i>${esc(o)}` : `<em class="falta">${falta}</em>`}</div><div class="pts">${pontosHTML(i)}</div>`;
 };
 /* Só para ler, na ficha resumida e no jogador em detalhe: a razão escreve-se na Análise (V4) */
 const textoObs = (i) => {

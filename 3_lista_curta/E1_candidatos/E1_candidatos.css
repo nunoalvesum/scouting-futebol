@@ -177,15 +177,18 @@ html.mob .lct1 {
   font-size: 12.5px !important;
 }
 .lobs .nr1 {
-  margin-bottom: 5px;
+  margin-bottom: 2px;
+}
+.pts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
 }
 .pt2 {
-  display: grid;
-  grid-template-columns: 14px 1fr auto;
-  gap: 6px;
-  align-items: center;
-  padding: 3px 0;
-  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  white-space: nowrap;
 }
 .lobs .pt2 i {
   margin: 0;
@@ -288,8 +291,8 @@ html.mob .lct1 {
   background: #f6f8f7;
   border-left: 3px solid #cfe3d7;
   border-radius: 8px;
-  padding: 7px 11px;
-  margin-top: 10px;
+  padding: 5px 10px;
+  margin-top: 8px;
   color: #3a4752;
 }
 .lobs i {
