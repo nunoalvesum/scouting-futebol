@@ -8,7 +8,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | V1 Filtros | Posição, minutos, custo, número de jogadores, métricas e percentil mínimo de cada uma. Quem não tem valor não é afastado pelo custo |
 | V2 Dispersão | Escala logarítmica, medianas, zona verde, anel no selecionado e cartão. Os sem valor ficam numa lista à parte, com o motivo |
 | V3 Tabela | Percentil, valor por 90 minutos e cor. Seleção ligada à V2. Aviso nos guarda-redes |
-| V4 a V7 Análise | Um ou dois jogadores, radar com eixos fixos, tabela com diferenças e cinco semelhantes com custo |
+| V4 a V7 Análise | Um ou dois jogadores, radar com eixos fixos, tabela com os dois lado a lado e cinco semelhantes com custo |
 | E1 a E7 Lista curta | Cartões, dispersão de leitura, ficha com radar, barras, observações e cartões |
 | Ligação entre as duas dimensões | As métricas e a razão ficam na ficha. Os filtros e os pesos são copiados no envio e a lista não muda se o Rui continuar a explorar |
 | Exportação | Ficheiro HTML com a lista, o gráfico e as fichas |
@@ -31,6 +31,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | Com poucas métricas ativas, cada uma conta com o peso que tem no CSV do grupo, a dividir pela soma das que estão ativas | O m2 não dizia como repartir os pesos quando só algumas métricas estão ativas. Assim, a ordem de importância entre as métricas é sempre a do grupo |
 | Filtro opcional por função (extremo, lateral, ponta de lança…) | O m2 só separava quatro posições, e um clube procura, por exemplo, um extremo. A função é a atual do Transfermarkt (2026). Cada posição só mostra as suas funções, e 402 jogadores de campo ficam sem função, 235 deles porque o FBref e o Transfermarkt não concordam (por exemplo, um médio no FBref que é extremo no Transfermarkt). Os defesas que são médios ala no Transfermarkt contam como laterais. Os percentis e os pesos continuam a ser por posição |
 | A V6 mostra também o total da época, ao lado do percentil e do valor por 90 minutos | Só com o percentil, «Golos 83» podia ler-se como 83 golos |
+| A V6 deixa de ter a coluna da diferença entre os dois jogadores | Os percentis estão lado a lado e com cor, e o m2 já avisava do risco de ler a diferença entre percentis como diferença de qualidade |
 | Na comparação, o segundo jogador passa de roxo a laranja escuro com pontos quadrados, e a média da posição a cinzento | Azul e roxo confundem-se no daltonismo (diferença de 3, com um mínimo recomendado de 8; azul e laranja dão 26) |
 | A V7 só mostra semelhantes que não custam mais do que o próprio jogador | O m1 fala em encontrar alternativas mais baratas a um jogador de perfil semelhante |
 | As observações (E6) são só para ler na lista curta; escrevem-se na Análise (V4) | No m2 eram editáveis na E6 antes da reunião. Na lista curta o que está à vista é o que se mostra ao Carlos |

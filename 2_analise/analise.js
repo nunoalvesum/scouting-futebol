@@ -20,7 +20,7 @@ function renderVistas() {
     mean = keys.map((k) => meanPct(S.pos, k));
   renderV4({ a, b, P });
   renderV5({ a, b, keys, va, vb, mean });
-  renderV6({ a, b, keys, va, vb });
+  renderV6({ a, b, keys });
   renderV7({ a });
   requestAnimationFrame(fitRadar);
 }
