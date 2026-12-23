@@ -49,7 +49,7 @@ Substituir os CSV da pasta `dados/`, sem mudar os nomes, e atualizar a página.
 - **Rendimento:** média dos percentis, ponderada pelos pesos do grupo. Uma métrica sem valor fica de fora e o seu peso reparte-se pelas outras.
 - **Métricas ativas:** só contam para o rendimento as métricas escolhidas nos filtros. A importância de cada uma pode ir de «não conta» a «triplo»; «normal» é o peso definido pelo grupo.
 - **Pesos:** cada métrica ativa conta com o peso que tem no CSV do grupo, para a posição escolhida. A percentagem «conta X%» é esse peso a dividir pela soma dos pesos das métricas ativas.
-- **Semelhantes:** 100 menos a distância (raiz da média dos quadrados das diferenças) entre os percentis de todas as métricas, sem pesos, face aos jogadores com 900 minutos ou mais.
+- **Semelhantes:** 100 menos a distância (raiz da média dos quadrados das diferenças) entre os percentis de todas as métricas, sem pesos, face aos jogadores com 900 minutos ou mais. Só aparecem os que têm um valor de mercado igual ou inferior ao do próprio jogador.
 - **Função:** filtro opcional (extremo, lateral, ponta de lança…), a partir da subposição do Transfermarkt, que é a atual e não a da época 2024-25. Não muda os percentis nem os pesos, que são sempre por posição.
 - **Qualidade da amostra:** boa (1.800 minutos ou mais), razoável (1.350 a 1.799) e curta (900 a 1.349). Abaixo de 900 há um aviso.
 
