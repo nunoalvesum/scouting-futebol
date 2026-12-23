@@ -1,0 +1,137 @@
+﻿posicao,familia,peso_familia,metrica,nome,peso_metrica,sentido,tipo,calculo,fiabilidade_900,flag_fiabilidade_baixa,origem,peso_metrica_padrao
+DF,Finalizar,5.0,Gls,Golos,0.9,+,por 90,Gls / (Min / 90),0.19,sim,nova,0.9278350515463918
+DF,Finalizar,5.0,PK,Penáltis marcados,0.25,+,por 90,PK / (Min / 90),0.29,sim,nova,0.25773195876288657
+DF,Finalizar,5.0,xG,Golos esperados (xG),0.3,+,por 90,xG / (Min / 90),0.76,não,nova,0.30927835051546393
+DF,Finalizar,5.0,npxG,Golos esperados sem penáltis (npxG),1.1,+,por 90,npxG / (Min / 90),0.76,não,nova,1.1340206185567012
+DF,Finalizar,5.0,Sh,Remates,0.7,+,por 90,Sh / (Min / 90),0.61,não,nova,0.7216494845360825
+DF,Finalizar,5.0,SoT,Remates à baliza,0.35,+,por 90,SoT / (Min / 90),0.36,sim,nova,0.36082474226804123
+DF,Finalizar,5.0,SoT%,% de remates à baliza,0.45,+,percentagem,SoT / Sh × 100,0.3,sim,nova,0.4639175257731959
+DF,Finalizar,5.0,G/Sh,Golos por remate,0.45,+,rácio,(Gls − PK) / Sh,0.24,sim,nova,0.4639175257731959
+DF,Finalizar,5.0,Att Pen,Toques na área adversária,0.5,+,por 90,Att Pen / (Min / 90),0.8,não,nova,0.5154639175257731
+DF,Criar,13.5,Ast,Assistências,1.62,+,por 90,Ast / (Min / 90),0.29,sim,nova,1.6701030927835052
+DF,Criar,13.5,G+A,Golos + assistências,0.675,+,por 90,G+A / (Min / 90),0.31,sim,nova,0.6958762886597938
+DF,Criar,13.5,xAG,Assistências esperadas (xAG),2.7,+,por 90,xAG / (Min / 90),0.85,não,anterior,2.783505154639175
+DF,Criar,13.5,KP,Passes para remate,1.62,+,por 90,KP / (Min / 90),0.79,não,nova,1.6701030927835052
+DF,Criar,13.5,PPA,Passes para a área,1.35,+,por 90,PPA / (Min / 90),0.8,não,nova,1.3917525773195876
+DF,Criar,13.5,CrsPA,Cruzamentos para a área,0.81,+,por 90,CrsPA / (Min / 90),0.73,não,nova,0.8350515463917526
+DF,Criar,13.5,TB,Passes em profundidade,0.945,+,por 90,TB / (Min / 90),0.24,sim,nova,0.9742268041237113
+DF,Criar,13.5,SCA90,Ações que criam remate por 90,2.025,+,por 90,SCA / (Min / 90),0.83,não,nova,2.0876288659793816
+DF,Criar,13.5,GCA90,Ações que criam golo por 90,1.08,+,por 90,GCA / (Min / 90),0.42,sim,nova,1.1134020618556701
+DF,Criar,13.5,PKwon,Penáltis ganhos,0.675,+,por 90,PKwon / (Min / 90),0.06,sim,nova,0.6958762886597938
+DF,Progredir,22.5,PrgP,Passes progressivos,5.625,+,por 90,PrgP / (Min / 90),0.83,não,anterior,5.798969072164948
+DF,Progredir,22.5,1/3,Passes para o último terço,4.05,+,por 90,1/3 / (Min / 90),0.87,não,nova,4.175257731958763
+DF,Progredir,22.5,PrgC,Conduções progressivas,5.625,+,por 90,PrgC / (Min / 90),0.87,não,anterior,5.798969072164948
+DF,Progredir,22.5,CPA,Conduções para a área,2.7,+,por 90,CPA / (Min / 90),0.75,não,nova,2.783505154639175
+DF,Progredir,22.5,PrgR,Receções progressivas,4.5,+,por 90,PrgR / (Min / 90),0.96,não,nova,4.639175257731959
+DF,Reter,18.0,Cmp%,% de passe certo,6.3,+,percentagem,Cmp / Att × 100,0.94,não,anterior,6.494845360824742
+DF,Reter,18.0,Succ,Dribles certos,4.5,+,por 90,Succ / (Min / 90),0.75,não,anterior,4.639175257731959
+DF,Reter,18.0,Succ%,% de dribles certos,2.7,+,percentagem,Succ / Att (dribles) × 100,0.53,sim,nova,2.783505154639175
+DF,Reter,18.0,Mis+Dis,Bolas perdidas (Mis + Dis),4.5,-,por 90,(Mis + Dis) / (Min / 90),0.82,não,nova,4.639175257731959
+DF,Defender,36.0,Tkl+Int,Desarmes + interceções,7.2,+,por 90,Tkl+Int / (Min / 90),0.65,não,anterior,7.422680412371134
+DF,Defender,36.0,TklW,Desarmes ganhos,3.6,+,por 90,TklW / (Min / 90),0.52,sim,nova,3.711340206185567
+DF,Defender,36.0,Int,Interceções,3.6,+,por 90,Int / (Min / 90),0.48,sim,nova,3.711340206185567
+DF,Defender,36.0,Tkl%,% de dribladores desarmados,2.52,+,percentagem,"(Att − Lost) / Att × 100 (dribles enfrentados, tabela defensiva)",0.21,sim,nova,2.597938144329897
+DF,Defender,36.0,Recov,Recuperações,5.4,+,por 90,Recov / (Min / 90),0.64,não,nova,5.56701030927835
+DF,Defender,36.0,Blocks,Bloqueios,2.88,+,por 90,Blocks (tabela defensiva) / (Min / 90),0.38,sim,nova,2.9690721649484537
+DF,Defender,36.0,Clr,Alívios,3.6,+,por 90,Clr / (Min / 90),0.85,não,nova,3.711340206185567
+DF,Defender,36.0,Won,Duelos aéreos ganhos,4.32,+,por 90,Won / (Min / 90),0.82,não,anterior,4.453608247422681
+DF,Defender,36.0,Won%,% de duelos aéreos ganhos,2.88,+,percentagem,Won / (Won + Lost aéreos) × 100,0.52,sim,nova,2.9690721649484537
+DF,Disciplina e disponibilidade,5.0,CrdY,Cartões amarelos,1.25,-,por 90,CrdY / (Min / 90),0.05,sim,nova,1.288659793814433
+DF,Disciplina e disponibilidade,5.0,CrdR,Cartões vermelhos,0.75,-,por 90,CrdR / (Min / 90),0.01,sim,nova,0.7731958762886598
+DF,Disciplina e disponibilidade,5.0,MP,Jogos,0.75,+,total,MP (total da época),,n.a.,nova,0.0
+DF,Disciplina e disponibilidade,5.0,Starts,Jogos como titular,1.0,+,total,Starts (total da época),,n.a.,nova,0.0
+DF,Disciplina e disponibilidade,5.0,Min,Minutos,1.25,+,total,Min (total da época),,n.a.,nova,0.0
+MF,Finalizar,9.5,Gls,Golos,1.71,+,por 90,Gls / (Min / 90),0.4,sim,nova,1.7628865979381443
+MF,Finalizar,9.5,PK,Penáltis marcados,0.475,+,por 90,PK / (Min / 90),0.41,sim,nova,0.4896907216494845
+MF,Finalizar,9.5,xG,Golos esperados (xG),0.57,+,por 90,xG / (Min / 90),0.89,não,nova,0.5876288659793814
+MF,Finalizar,9.5,npxG,Golos esperados sem penáltis (npxG),2.09,+,por 90,npxG / (Min / 90),0.89,não,anterior,2.154639175257732
+MF,Finalizar,9.5,Sh,Remates,1.33,+,por 90,Sh / (Min / 90),0.77,não,nova,1.3711340206185567
+MF,Finalizar,9.5,SoT,Remates à baliza,0.665,+,por 90,SoT / (Min / 90),0.62,não,nova,0.6855670103092784
+MF,Finalizar,9.5,SoT%,% de remates à baliza,0.855,+,percentagem,SoT / Sh × 100,0.28,sim,nova,0.8814432989690721
+MF,Finalizar,9.5,G/Sh,Golos por remate,0.855,+,rácio,(Gls − PK) / Sh,0.18,sim,nova,0.8814432989690721
+MF,Finalizar,9.5,Att Pen,Toques na área adversária,0.95,+,por 90,Att Pen / (Min / 90),0.9,não,nova,0.979381443298969
+MF,Criar,23.75,Ast,Assistências,2.85,+,por 90,Ast / (Min / 90),0.24,sim,nova,2.9381443298969074
+MF,Criar,23.75,G+A,Golos + assistências,1.1875,+,por 90,G+A / (Min / 90),0.48,sim,nova,1.2242268041237114
+MF,Criar,23.75,xAG,Assistências esperadas (xAG),4.75,+,por 90,xAG / (Min / 90),0.82,não,anterior,4.896907216494846
+MF,Criar,23.75,KP,Passes para remate,2.85,+,por 90,KP / (Min / 90),0.73,não,nova,2.9381443298969074
+MF,Criar,23.75,PPA,Passes para a área,2.375,+,por 90,PPA / (Min / 90),0.73,não,nova,2.448453608247423
+MF,Criar,23.75,CrsPA,Cruzamentos para a área,1.425,+,por 90,CrsPA / (Min / 90),0.54,sim,nova,1.4690721649484537
+MF,Criar,23.75,TB,Passes em profundidade,1.6625,+,por 90,TB / (Min / 90),0.59,sim,nova,1.7139175257731958
+MF,Criar,23.75,SCA90,Ações que criam remate por 90,3.5625,+,por 90,SCA / (Min / 90),0.8,não,nova,3.672680412371134
+MF,Criar,23.75,GCA90,Ações que criam golo por 90,1.9,+,por 90,GCA / (Min / 90),0.43,sim,nova,1.958762886597938
+MF,Criar,23.75,PKwon,Penáltis ganhos,1.1875,+,por 90,PKwon / (Min / 90),0.11,sim,nova,1.2242268041237114
+MF,Progredir,23.75,PrgP,Passes progressivos,5.9375,+,por 90,PrgP / (Min / 90),0.86,não,anterior,6.121134020618556
+MF,Progredir,23.75,1/3,Passes para o último terço,4.275,+,por 90,1/3 / (Min / 90),0.91,não,nova,4.407216494845361
+MF,Progredir,23.75,PrgC,Conduções progressivas,5.9375,+,por 90,PrgC / (Min / 90),0.86,não,anterior,6.121134020618556
+MF,Progredir,23.75,CPA,Conduções para a área,2.85,+,por 90,CPA / (Min / 90),0.85,não,nova,2.9381443298969074
+MF,Progredir,23.75,PrgR,Receções progressivas,4.75,+,por 90,PrgR / (Min / 90),0.94,não,nova,4.896907216494846
+MF,Reter,19.0,Cmp%,% de passe certo,6.65,+,percentagem,Cmp / Att × 100,0.93,não,anterior,6.855670103092783
+MF,Reter,19.0,Succ,Dribles certos,4.75,+,por 90,Succ / (Min / 90),0.77,não,anterior,4.896907216494846
+MF,Reter,19.0,Succ%,% de dribles certos,2.85,+,percentagem,Succ / Att (dribles) × 100,0.4,sim,nova,2.9381443298969074
+MF,Reter,19.0,Mis+Dis,Bolas perdidas (Mis + Dis),4.75,-,por 90,(Mis + Dis) / (Min / 90),0.82,não,nova,4.896907216494846
+MF,Defender,19.0,Tkl+Int,Desarmes + interceções,3.8,+,por 90,Tkl+Int / (Min / 90),0.76,não,anterior,3.917525773195876
+MF,Defender,19.0,TklW,Desarmes ganhos,1.9,+,por 90,TklW / (Min / 90),0.58,sim,nova,1.958762886597938
+MF,Defender,19.0,Int,Interceções,1.9,+,por 90,Int / (Min / 90),0.63,não,nova,1.958762886597938
+MF,Defender,19.0,Tkl%,% de dribladores desarmados,1.33,+,percentagem,"(Att − Lost) / Att × 100 (dribles enfrentados, tabela defensiva)",0.29,sim,nova,1.3711340206185567
+MF,Defender,19.0,Recov,Recuperações,2.85,+,por 90,Recov / (Min / 90),0.67,não,anterior,2.9381443298969074
+MF,Defender,19.0,Blocks,Bloqueios,1.52,+,por 90,Blocks (tabela defensiva) / (Min / 90),0.5,sim,nova,1.5670103092783505
+MF,Defender,19.0,Clr,Alívios,1.9,+,por 90,Clr / (Min / 90),0.76,não,nova,1.958762886597938
+MF,Defender,19.0,Won,Duelos aéreos ganhos,2.28,+,por 90,Won / (Min / 90),0.82,não,nova,2.3505154639175254
+MF,Defender,19.0,Won%,% de duelos aéreos ganhos,1.52,+,percentagem,Won / (Won + Lost aéreos) × 100,0.46,sim,nova,1.5670103092783505
+MF,Disciplina e disponibilidade,5.0,CrdY,Cartões amarelos,1.25,-,por 90,CrdY / (Min / 90),0.13,sim,nova,1.288659793814433
+MF,Disciplina e disponibilidade,5.0,CrdR,Cartões vermelhos,0.75,-,por 90,CrdR / (Min / 90),0.02,sim,nova,0.7731958762886598
+MF,Disciplina e disponibilidade,5.0,MP,Jogos,0.75,+,total,MP (total da época),,n.a.,nova,0.0
+MF,Disciplina e disponibilidade,5.0,Starts,Jogos como titular,1.0,+,total,Starts (total da época),,n.a.,nova,0.0
+MF,Disciplina e disponibilidade,5.0,Min,Minutos,1.25,+,total,Min (total da época),,n.a.,nova,0.0
+FW,Finalizar,33.25,Gls,Golos,5.985,+,por 90,Gls / (Min / 90),0.4,sim,nova,6.170103092783505
+FW,Finalizar,33.25,PK,Penáltis marcados,1.6625,+,por 90,PK / (Min / 90),0.4,sim,nova,1.7139175257731958
+FW,Finalizar,33.25,xG,Golos esperados (xG),1.995,+,por 90,xG / (Min / 90),0.86,não,nova,2.056701030927835
+FW,Finalizar,33.25,npxG,Golos esperados sem penáltis (npxG),7.315,+,por 90,npxG / (Min / 90),0.85,não,anterior,7.541237113402062
+FW,Finalizar,33.25,Sh,Remates,4.655,+,por 90,Sh / (Min / 90),0.62,não,anterior,4.798969072164948
+FW,Finalizar,33.25,SoT,Remates à baliza,2.3275,+,por 90,SoT / (Min / 90),0.46,sim,nova,2.399484536082474
+FW,Finalizar,33.25,SoT%,% de remates à baliza,2.9925,+,percentagem,SoT / Sh × 100,0.06,sim,nova,3.0850515463917527
+FW,Finalizar,33.25,G/Sh,Golos por remate,2.9925,+,rácio,(Gls − PK) / Sh,0.16,sim,nova,3.0850515463917527
+FW,Finalizar,33.25,Att Pen,Toques na área adversária,3.325,+,por 90,Att Pen / (Min / 90),0.8,não,nova,3.4278350515463916
+FW,Criar,23.75,Ast,Assistências,2.85,+,por 90,Ast / (Min / 90),0.2,sim,nova,2.9381443298969074
+FW,Criar,23.75,G+A,Golos + assistências,1.1875,+,por 90,G+A / (Min / 90),0.38,sim,nova,1.2242268041237114
+FW,Criar,23.75,xAG,Assistências esperadas (xAG),4.75,+,por 90,xAG / (Min / 90),0.79,não,anterior,4.896907216494846
+FW,Criar,23.75,KP,Passes para remate,2.85,+,por 90,KP / (Min / 90),0.68,não,nova,2.9381443298969074
+FW,Criar,23.75,PPA,Passes para a área,2.375,+,por 90,PPA / (Min / 90),0.79,não,nova,2.448453608247423
+FW,Criar,23.75,CrsPA,Cruzamentos para a área,1.425,+,por 90,CrsPA / (Min / 90),0.65,não,nova,1.4690721649484537
+FW,Criar,23.75,TB,Passes em profundidade,1.6625,+,por 90,TB / (Min / 90),0.53,sim,nova,1.7139175257731958
+FW,Criar,23.75,SCA90,Ações que criam remate por 90,3.5625,+,por 90,SCA / (Min / 90),0.79,não,nova,3.672680412371134
+FW,Criar,23.75,GCA90,Ações que criam golo por 90,1.9,+,por 90,GCA / (Min / 90),0.35,sim,nova,1.958762886597938
+FW,Criar,23.75,PKwon,Penáltis ganhos,1.1875,+,por 90,PKwon / (Min / 90),0.0,sim,nova,1.2242268041237114
+FW,Progredir,19.0,PrgP,Passes progressivos,4.75,+,por 90,PrgP / (Min / 90),0.87,não,anterior,4.896907216494846
+FW,Progredir,19.0,1/3,Passes para o último terço,3.42,+,por 90,1/3 / (Min / 90),0.81,não,nova,3.5257731958762886
+FW,Progredir,19.0,PrgC,Conduções progressivas,4.75,+,por 90,PrgC / (Min / 90),0.91,não,anterior,4.896907216494846
+FW,Progredir,19.0,CPA,Conduções para a área,2.28,+,por 90,CPA / (Min / 90),0.86,não,nova,2.3505154639175254
+FW,Progredir,19.0,PrgR,Receções progressivas,3.8,+,por 90,PrgR / (Min / 90),0.9,não,nova,3.917525773195876
+FW,Reter,9.5,Cmp%,% de passe certo,3.325,+,percentagem,Cmp / Att × 100,0.86,não,anterior,3.4278350515463916
+FW,Reter,9.5,Succ,Dribles certos,2.375,+,por 90,Succ / (Min / 90),0.83,não,nova,2.448453608247423
+FW,Reter,9.5,Succ%,% de dribles certos,1.425,+,percentagem,Succ / Att (dribles) × 100,0.28,sim,nova,1.4690721649484537
+FW,Reter,9.5,Mis+Dis,Bolas perdidas (Mis + Dis),2.375,-,por 90,(Mis + Dis) / (Min / 90),0.73,não,nova,2.448453608247423
+FW,Defender,9.5,Tkl+Int,Desarmes + interceções,1.9,+,por 90,Tkl+Int / (Min / 90),0.77,não,nova,1.958762886597938
+FW,Defender,9.5,TklW,Desarmes ganhos,0.95,+,por 90,TklW / (Min / 90),0.63,não,nova,0.979381443298969
+FW,Defender,9.5,Int,Interceções,0.95,+,por 90,Int / (Min / 90),0.48,sim,nova,0.979381443298969
+FW,Defender,9.5,Tkl%,% de dribladores desarmados,0.665,+,percentagem,"(Att − Lost) / Att × 100 (dribles enfrentados, tabela defensiva)",0.35,sim,nova,0.6855670103092784
+FW,Defender,9.5,Recov,Recuperações,1.425,+,por 90,Recov / (Min / 90),0.75,não,anterior,1.4690721649484537
+FW,Defender,9.5,Blocks,Bloqueios,0.76,+,por 90,Blocks (tabela defensiva) / (Min / 90),0.54,sim,nova,0.7835051546391752
+FW,Defender,9.5,Clr,Alívios,0.95,+,por 90,Clr / (Min / 90),0.67,não,nova,0.979381443298969
+FW,Defender,9.5,Won,Duelos aéreos ganhos,1.14,+,por 90,Won / (Min / 90),0.93,não,nova,1.1752577319587627
+FW,Defender,9.5,Won%,% de duelos aéreos ganhos,0.76,+,percentagem,Won / (Won + Lost aéreos) × 100,0.57,sim,nova,0.7835051546391752
+FW,Disciplina e disponibilidade,5.0,CrdY,Cartões amarelos,1.25,-,por 90,CrdY / (Min / 90),0.36,sim,nova,1.288659793814433
+FW,Disciplina e disponibilidade,5.0,CrdR,Cartões vermelhos,0.75,-,por 90,CrdR / (Min / 90),0.01,sim,nova,0.7731958762886598
+FW,Disciplina e disponibilidade,5.0,MP,Jogos,0.75,+,total,MP (total da época),,n.a.,nova,0.0
+FW,Disciplina e disponibilidade,5.0,Starts,Jogos como titular,1.0,+,total,Starts (total da época),,n.a.,nova,0.0
+FW,Disciplina e disponibilidade,5.0,Min,Minutos,1.25,+,total,Min (total da época),,n.a.,nova,0.0
+GK,Resultado,25.0,GA90,Golos sofridos por 90,15.0,-,por 90,GA / (Min na baliza / 90),0.44,sim,nova,15.0
+GK,Volume de trabalho,5.0,Saves,Defesas,2.5,+,por 90,Saves / (Min na baliza / 90),0.5,sim,nova,2.5
+GK,Defender remates,40.0,Save%,% de defesas,15.0,+,percentagem,(SoTA − (GA − PKA)) / SoTA × 100,0.13,sim,nova,15.0
+GK,Resultado,25.0,CS%,% de jogos sem sofrer,10.0,+,percentagem,CS / jogos como titular na baliza × 100,0.32,sim,nova,10.0
+GK,Defender remates,40.0,PKsv,Penáltis defendidos,5.0,+,por 90,PKsv / (Min na baliza / 90),0.04,sim,nova,5.0
+GK,Volume de trabalho,5.0,PSxG,Golos esperados pós-remate,2.5,+,por 90,PSxG / (Min na baliza / 90),0.73,não,nova,2.5
+GK,Defender remates,40.0,PSxG+/-,Golos evitados face ao esperado,20.0,+,por 90,PSxG+/- / (Min na baliza / 90),0.0,sim,anterior,20.0
+GK,Distribuição,10.0,Cmp%_stats_keeper_adv,% de passes longos certos,10.0,+,percentagem,Cmp / Att (passes longos) × 100,0.54,sim,anterior,10.0
+GK,Jogo aéreo e saída,20.0,Stp%,% de cruzamentos intercetados,10.0,+,percentagem,Stp / Opp × 100,0.51,sim,anterior,10.0
+GK,Jogo aéreo e saída,20.0,#OPA/90,Ações fora da área por 90,10.0,+,por 90,#OPA / (Min na baliza / 90),0.77,não,anterior,10.0

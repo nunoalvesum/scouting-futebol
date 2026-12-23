@@ -1,0 +1,29 @@
+# Protótipo e m2: o que está igual e o que mudou
+
+Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sabe; o grupo deve confirmar as decisões assinaladas.
+
+## Como no m2
+| Vista | No protótipo |
+|---|---|
+| V1 Filtros | Posição, minutos, custo, número de jogadores, métricas e percentil mínimo de cada uma. Quem não tem valor não é afastado pelo custo |
+| V2 Dispersão | Escala logarítmica, medianas, zona verde, anel no selecionado e cartão. Os sem valor ficam numa lista à parte, com o motivo |
+| V3 Tabela | Percentil, valor por 90 minutos e cor. Seleção ligada à V2. Aviso nos guarda-redes |
+| V4 a V7 Análise | Um ou dois jogadores, radar com eixos fixos, tabela com diferenças e cinco semelhantes com custo |
+| E1 a E7 Lista curta | Cartões, dispersão de leitura, ficha com radar, barras, observações e cartões |
+| Ligação entre as duas dimensões | As métricas e a razão ficam na ficha. Os filtros e os pesos são copiados no envio e a lista não muda se o Rui continuar a explorar |
+| Exportação | Ficheiro HTML com a lista, o gráfico e as fichas |
+
+## O que o m2 deixou em aberto
+| Questão | No protótipo |
+|---|---|
+| Alterar os pesos | Sim. Cada métrica ativa pode valer de 0 a 3 vezes o peso do grupo |
+| Mostrar o rácio valor/esperado | Não |
+
+## Diferenças
+| O que mudou | Porquê |
+|---|---|
+| Os filtros abrem num painel lateral em vez de estarem sempre visíveis | Já estava assim na versão do Nuno. **O grupo deve dizer porquê** |
+| O rendimento pode usar só as métricas ativas ou todas | O m2 descreve as duas ideias (2.3 e 2.4). **O grupo deve decidir qual fica por omissão** |
+| A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são enviados ao mesmo tempo |
+| O radar aceita até dez métricas | Com mais, os nomes ficam ilegíveis |
+| Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
