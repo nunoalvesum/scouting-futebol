@@ -29,12 +29,14 @@ async function buscaHtml(f) {
   if (!r.ok) throw new Error(f);
   return (await r.text()).trimEnd();
 }
-async function juntaVistas(moldes) {
+/* Espera pelos dados antes de mostrar as vistas, para não aparecerem vazias */
+async function juntaVistas(moldes, dados) {
   const lugares = [...document.querySelectorAll('[data-vista]')];
   const [vistas, textos] = await Promise.all([
     Promise.all(lugares.map((e) => buscaHtml(e.dataset.vista))),
     Promise.all(moldes.map(buscaHtml)),
   ]);
+  await dados;
   lugares.forEach((e, k) => (e.outerHTML = vistas[k]));
   moldes.forEach((f, k) => (MOLDES[f] = textos[k]));
 }
@@ -44,7 +46,8 @@ const avisoPagina = (t) => document.body.insertAdjacentHTML('beforeend', `<div c
 async function arrancar({ moldes = [], ligar, mostrar, primeiraVez }) {
   let j;
   try {
-    [j] = await Promise.all([leDados(), juntaVistas(moldes)]);
+    const dados = leDados();
+    [j] = await Promise.all([dados, juntaVistas(moldes, dados)]);
   } catch (e) {
     avisoPagina(
       location.protocol === 'file:'
