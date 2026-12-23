@@ -5,11 +5,14 @@ AVI · MEGSI · Universidade do Minho · TP1, Grupo 1
 
 ## Abrir a aplicação
 
-Fazer duplo clique em `index.html`. Não precisa de instalação nem de internet.
+- **No computador:** abrir a pasta no VS Code, abrir o `index.html` e carregar em «Go Live» (extensão Live Server). Não precisa de internet.
+- **No site:** https://nunoalvesum.github.io/scouting-futebol/
+
+Com duplo clique no `index.html` não funciona, porque o navegador não deixa juntar os `.html` das vistas sem um servidor.
 
 ## Pastas
 
-Cada separador da aplicação tem a sua pasta, e cada vista tem o seu ficheiro, com o mesmo nome que tem no relatório (V1 a V7 e E1 a E7).
+Cada separador da aplicação tem a sua pasta, e cada vista tem a sua pasta, com o mesmo nome que tem no relatório (V1 a V7 e E1 a E7).
 
 | Pasta | O que tem |
 |---|---|
@@ -26,10 +29,12 @@ Dentro da pasta de cada separador:
 
 | Ficheiro | O que tem |
 |---|---|
-| `nome.html` | A página do separador |
-| `nome.css` | O aspeto do separador |
-| `V1_filtros.js`, `V2_dispersao.js`… | Uma vista por ficheiro |
+| `nome.html` | A página do separador, com o lugar de cada vista |
+| `nome.css` | O aspeto que é comum às vistas do separador |
 | `nome.js` | Junta as vistas do separador e arranca a página |
+| `V1_filtros/`, `V2_dispersao/`… | Uma pasta por vista, com o `.html`, o `.css` e o `.js` dela |
+
+Nas vistas que dependem do jogador (V4 e E1 a E7), o `.html` tem nomes entre chavetas, como `{{nome}}`, que o `.js` da vista preenche.
 
 A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas outras. As escolhas passam de uma página para a outra enquanto a janela estiver aberta. As contas do percentil e do rendimento estão em `comum/calculos.js`.
 
@@ -37,7 +42,7 @@ A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas ou
 
 1. Substituir os ficheiros da pasta `dados/`, sem mudar os nomes.
 2. Correr `pip install pandas` (só da primeira vez) e `python scripts/preparar_dados.py`.
-3. Abrir outra vez o `index.html`.
+3. Atualizar a página.
 
 ## Como se calcula
 

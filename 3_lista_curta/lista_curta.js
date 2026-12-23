@@ -226,4 +226,17 @@ window.addEventListener('resize', () => {
   requestAnimationFrame(fitDR);
   requestAnimationFrame(() => comCopia(fitLSC));
 });
-arrancar({ ligar: ligarLista, mostrar: renderLista });
+arrancar({
+  moldes: [
+    'E1_candidatos/E1_candidatos.html',
+    'E1_candidatos/E1_linha.html',
+    'E2_dispersao/E2_dispersao.html',
+    'E3_jogador/E3_jogador.html',
+    'E4_perfil/E4_perfil.html',
+    'E5_comparacao/E5_comparacao.html',
+    'E6_observacoes/E6_observacoes.html',
+    'E7_informacoes/E7_informacoes.html',
+  ],
+  ligar: ligarLista,
+  mostrar: renderLista,
+});

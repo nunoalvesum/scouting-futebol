@@ -1,0 +1,44 @@
+/* V7 · semelhantes */
+.sr {
+  padding: 0;
+  gap: 8px;
+  height: 40px;
+}
+#sim {
+  min-height: 120px;
+}
+.sr .av {
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+}
+.sr .who b {
+  font-size: 13px;
+}
+.sr .who span {
+  font-size: 11px;
+}
+.sr {
+  display: grid;
+  grid-template-columns: 34px 1fr 140px 44px 70px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line2);
+  cursor: pointer;
+}
+#sim {
+  padding-right: 14px;
+}
+html.mob #sim {
+  max-height: 300px;
+  overflow: auto;
+  padding-right: 4px;
+}
+html.mob .sr {
+  grid-template-columns: 30px minmax(0, 1fr) 54px 38px 58px;
+  gap: 8px;
+}
+.sr {
+  height: 46px;
+}

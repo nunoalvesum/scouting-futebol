@@ -1,0 +1,227 @@
+/* V3 · tabela */
+th .so {
+  color: var(--navy);
+}
+.tg {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid #b9c3cd;
+  margin: 0 auto;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.tg.on {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--mut);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.grad {
+  display: inline-block;
+  width: 120px;
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #f06264, #fff 50%, #4caf68);
+  border: 1px solid #d9dfe5;
+  vertical-align: -1px;
+  margin: 0 6px;
+}
+.btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.b1 {
+  flex: 1;
+  text-align: center;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  background: #fff;
+}
+.b2 {
+  flex: 1;
+  text-align: center;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 0;
+  background: var(--navy);
+  color: #fff;
+}
+.b1:disabled,
+.b2:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.main.h1 .pill {
+  min-width: 40px;
+}
+.main.h1 .who {
+  gap: 7px;
+}
+.main.h2 .pill {
+  min-width: 36px;
+}
+.main.h2 .pill b {
+  font-size: 13px;
+}
+.main.h2 .pill span {
+  font-size: 9px;
+}
+.main.h2 .who b,
+.main.h2 .who span {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.main.h3 .who b,
+.main.h3 .who span {
+  max-width: 118px;
+}
+.main.h3 .pill {
+  min-width: 33px;
+}
+.main.v2 .pill {
+  padding: 2px 0;
+}
+.main.v2 .btns button {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.main.v3 .pill span {
+  display: none;
+}
+html.mob .legend {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+html.mob .btns {
+  flex-direction: column;
+}
+html.mob #tWork th:nth-child(1),
+html.mob #tWork td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+  min-width: 34px;
+}
+html.mob #tWork th:nth-child(2),
+html.mob #tWork td:nth-child(2) {
+  position: sticky;
+  left: 34px;
+  z-index: 2;
+  background: #fff;
+  box-shadow: 6px 0 6px -4px rgba(16, 30, 40, 0.12);
+}
+html.mob #tWork thead th:nth-child(-n + 2) {
+  z-index: 3;
+}
+html.mob #tWork tr.sel td:nth-child(-n + 2) {
+  background: #eef2fb;
+}
+html.mob #tWork .who b,
+html.mob #tWork .who span {
+  max-width: 118px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.mob #tWork .av {
+  width: 28px;
+  height: 28px;
+  font-size: 10.5px;
+}
+html.mob #tWork .who b {
+  font-size: 12px;
+}
+html.mob #tWork .who span {
+  font-size: 10px;
+}
+html.mob #tWork .who b,
+html.mob #tWork .who span {
+  max-width: var(--nmw, 96px);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.mob #tWork .av {
+  width: 24px;
+  height: 24px;
+  font-size: 9.5px;
+}
+html.mob #tWork .who {
+  gap: 6px;
+}
+html.mob #tWork td {
+  padding: 5px 4px;
+}
+#tWork td:first-child,
+#tWork th:first-child,
+#tX td:first-child {
+  padding-left: 13px;
+}
+.rsz {
+  display: none;
+}
+html.mob .rsz {
+  display: block;
+  position: absolute;
+  right: -8px;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  touch-action: none;
+  cursor: col-resize;
+  z-index: 4;
+}
+html.mob .rsz::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 4px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 2px;
+  background: #b4bdc6;
+  box-shadow: 0 0 0 2px #fff;
+}
+html.mob .rsz.on::after {
+  background: var(--g5);
+}
+html.mob .jh {
+  max-width: calc(var(--nmw, 96px) + 30px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.mob .rsz {
+  width: 30px;
+  right: -12px;
+}
+html.mob .rsz::after {
+  left: 13px;
+}
+.btns button {
+  border-radius: 11px;
+}
+#tWork tbody tr {
+  transition: background 0.15s;
+}

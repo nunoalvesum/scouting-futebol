@@ -73,10 +73,14 @@ function ligarExploracao() {
   ligarV1();
   ligarV2();
   ligarV3();
+  let t;
+  window.addEventListener('resize', () => {
+    clearTimeout(t);
+    t = setTimeout(renderExplore, 150);
+  });
 }
-window.addEventListener('resize', () => {
-  clearTimeout(ligarExploracao.t);
-  ligarExploracao.t = setTimeout(renderExplore, 150);
+arrancar({
+  ligar: ligarExploracao,
+  mostrar: renderExplore,
+  primeiraVez: () => sdT(true), // na primeira entrada, o painel dos filtros abre sozinho
 });
-/* Na primeira entrada, o painel dos filtros abre sozinho */
-if (!arrancar({ ligar: ligarExploracao, mostrar: renderExplore })) sdT(true);

@@ -24,14 +24,27 @@ function renderV4({ a, b, P }) {
   const pc = (i, c, slot) =>
     i == null
       ? ''
-      : `<div class="pcard" style="border-top:3px solid ${c}"><div class="bigav" style="background:${c}">${ini(D[i].name)}</div><div class="nm"><b><em class="vt">V4</em>${esc(D[i].name)}</b><span>${esc(D[i].club)} · ${D[i].age} anos · ${posTxt(i)}</span></div>
- <div class="stt"><div><i>${fint(D[i].min)}</i>min</div><div><i>${D[i].value == null ? '—' : fmt(D[i].value) + ' M€'}</i>valor</div><div><i style="color:#1F6B42">${rend(i) ?? '—'}</i>rend.</div></div>
- <textarea class="rz" data-obs="${i}" placeholder="Razão da escolha (aparece na lista curta)…">${esc(fic(i).obs || '')}</textarea><div class="pick">${S.marked.has(i) ? '<span class="tag" style="background:#2547A8;color:#fff">✓ Marcado</span>' : `<button class="tag" data-mark="${i}" style="border:1px solid #2547A8;color:#2547A8;background:#fff">Marcar</button>`}<button class="swb" data-sw="${slot}">Trocar ▾</button>${slot ? '<button class="swb" data-tira="1" title="Ficar só com o primeiro">Retirar</button>' : ''}<input list="dl" placeholder="Escreva o nome…" data-slot="${slot}" style="display:none"></div></div>`;
+      : molde('V4_jogadores/V4_cartao.html', {
+          cor: c,
+          iniciais: ini(D[i].name),
+          nome: esc(D[i].name),
+          clube: esc(D[i].club),
+          idade: D[i].age,
+          posicao: posTxt(i),
+          minutos: fint(D[i].min),
+          valor: D[i].value == null ? '—' : fmt(D[i].value) + ' M€',
+          rendimento: rend(i) ?? '—',
+          i,
+          razao: esc(fic(i).obs || ''),
+          marcar: S.marked.has(i)
+            ? '<span class="tag" style="background:#2547A8;color:#fff">✓ Marcado</span>'
+            : `<button class="tag" data-mark="${i}" style="border:1px solid #2547A8;color:#2547A8;background:#fff">Marcar</button>`,
+          slot,
+          retirar: slot ? '<button class="swb" data-tira="1" title="Ficar só com o primeiro">Retirar</button>' : '',
+        });
   $('aCards').innerHTML =
     pc(a, '#2547A8', 0) +
-    (b != null
-      ? pc(b, '#8E3FB0', 1)
-      : `<div class="pcard pvz"><span>Análise de um só jogador.</span><div class="pick"><button class="swb" data-sw="1">+ Comparar com outro jogador</button><input list="dl" placeholder="Escreva o nome…" data-slot="1" style="display:none"></div></div>`) +
+    (b != null ? pc(b, '#8E3FB0', 1) : molde('V4_jogadores/V4_sem_comparacao.html')) +
     `<datalist id="dl">${names}</datalist>`;
 }
 function ligarV4() {

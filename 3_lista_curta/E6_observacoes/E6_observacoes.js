@@ -38,7 +38,11 @@ const notaHTML = (i) => {
     : `<i class="auto">Resumo automático:</i>${esc(obsShort(i))} <em class="falta">Razão por escrever</em>`;
 };
 const htmlE6 = (i) =>
-  `<div class="why"><em><span><b class="vt">E6</b>Observações</span> <span class="edp">✎ Editar</span></em><textarea data-obs="${i}" placeholder="Razão por escrever. Resumo automático: ${esc(obsDefault(i))}">${esc(getObs(i))}</textarea></div>`;
+  molde('E6_observacoes/E6_observacoes.html', {
+    i,
+    resumo: esc(obsDefault(i)),
+    razao: esc(getObs(i)),
+  });
 const fitTA = () =>
   requestAnimationFrame(() =>
     document.querySelectorAll('.why textarea').forEach((t) => {

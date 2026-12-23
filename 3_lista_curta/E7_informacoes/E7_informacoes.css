@@ -1,0 +1,44 @@
+/* E7 · informacoes */
+.ia {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+.ia div {
+  background: #f4f6f8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  position: relative;
+}
+.ia b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+}
+.ia span {
+  font-size: 12px;
+  color: var(--mut);
+}
+.cd2 {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 13px;
+  height: 18px;
+  border-radius: 2px;
+}
+.dright .ia {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+.dright .ia div {
+  padding: 6px 10px;
+}
+.dright .ia b {
+  font-size: 17px;
+}
+html.mob .dright .ia {
+  grid-template-columns: 1fr 1fr;
+}

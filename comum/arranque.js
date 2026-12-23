@@ -21,13 +21,39 @@ function ligarDica() {
     tip.style.top = e.clientY / Z + 14 + 'px';
   });
 }
+/* Cada vista tem o seu .html. Os que têm lugar fixo na página entram no sítio marcado com data-vista;
+   os que dependem do jogador são moldes, com {{nome}} nos sítios que o .js preenche. */
+const MOLDES = {};
+async function buscaHtml(f) {
+  const r = await fetch(f);
+  if (!r.ok) throw new Error(f);
+  return (await r.text()).trimEnd();
+}
+async function juntaVistas(moldes) {
+  const lugares = [...document.querySelectorAll('[data-vista]')];
+  const [vistas, textos] = await Promise.all([
+    Promise.all(lugares.map((e) => buscaHtml(e.dataset.vista))),
+    Promise.all(moldes.map(buscaHtml)),
+  ]);
+  lugares.forEach((e, k) => (e.outerHTML = vistas[k]));
+  moldes.forEach((f, k) => (MOLDES[f] = textos[k]));
+}
+const molde = (f, v = {}) => MOLDES[f].replace(/\{\{(\w+)\}\}/g, (_, n) => v[n] ?? '');
+const avisoPagina = (t) => document.body.insertAdjacentHTML('beforeend', `<div class="toast" style="display:block">${t}</div>`);
 /* Cada separador chama esta função no fim do seu ficheiro, com o que é preciso ligar e desenhar */
-function arrancar({ ligar, mostrar }) {
+async function arrancar({ moldes = [], ligar, mostrar, primeiraVez }) {
   const j = window.DADOS;
   if (!j) {
-    document.body.insertAdjacentHTML(
-      'beforeend',
-      '<div class="toast" style="display:block">Não foi possível carregar os dados (dados/dados.js).</div>',
+    avisoPagina('Não foi possível carregar os dados (dados/dados.js).');
+    return;
+  }
+  try {
+    await juntaVistas(moldes);
+  } catch (e) {
+    avisoPagina(
+      location.protocol === 'file:'
+        ? 'Abra a aplicação com o Live Server do VS Code («Go Live») ou pelo site. Com duplo clique o navegador não deixa juntar as vistas.'
+        : 'Não foi possível carregar uma das vistas: ' + e.message,
     );
     return;
   }
@@ -52,6 +78,7 @@ function arrancar({ ligar, mostrar }) {
   ligar();
   ligarDica();
   mostrar();
+  if (!continua && primeiraVez) primeiraVez();
   // carregar no separador onde já se está não faz nada
   document.querySelector('.tabs a.on').addEventListener('click', (e) => e.preventDefault());
   window.addEventListener('pagehide', guardaEscolhas);
@@ -59,5 +86,4 @@ function arrancar({ ligar, mostrar }) {
   window.addEventListener('pageshow', (e) => {
     if (e.persisted && leEscolhas()) mostrar();
   });
-  return continua;
 }

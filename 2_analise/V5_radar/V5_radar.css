@@ -1,0 +1,13 @@
+/* V5 · radar */
+.addb {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 10px;
+  border: 2px dashed var(--navy);
+  color: var(--navy);
+  background: #eef2fb;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}

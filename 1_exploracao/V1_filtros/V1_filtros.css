@@ -1,0 +1,332 @@
+/* V1 · filtros */
+.side {
+  background: var(--g7);
+  padding: 14px 12px;
+  position: sticky;
+  top: 46px;
+  height: calc(100vh / var(--z, 1) - 46px);
+  display: flex;
+  flex-direction: column;
+}
+#metList {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 60px;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+#metList::-webkit-scrollbar {
+  width: 6px;
+}
+#metList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+}
+.addm {
+  flex: none;
+  margin-top: 8px;
+}
+.side h3 {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 4px 2px 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.side h3 span {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+  color: var(--mint);
+}
+.f .hw {
+  position: relative;
+  margin-top: 6px;
+}
+.f .hw input {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 30px;
+}
+.dotm {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--g5);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.f.act {
+  box-shadow:
+    inset 3px 0 0 var(--g5),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.hist {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 22px;
+}
+.hist i {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+}
+.qk {
+  display: flex;
+  gap: 3px;
+}
+.qk button {
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mut);
+  border: 1px solid #d9dfe5;
+  border-radius: 5px;
+  padding: 1px 6px;
+  background: #fff;
+}
+.qk button.on {
+  background: var(--g7);
+  border-color: var(--g7);
+  color: #fff;
+}
+.stp {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  margin-top: 9px;
+  border: 1px solid #d9dfe5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.stp button {
+  border: 0;
+  background: #f4f6f8;
+  font-size: 16px;
+  color: var(--g7);
+  font-weight: 700;
+}
+.stp input {
+  border: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+  width: 100%;
+  padding: 5px 0;
+}
+.addm {
+  width: 100%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  padding: 9px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+html.mob .side {
+  position: fixed;
+  left: 0;
+  top: 46px;
+  bottom: 0;
+  height: auto;
+  width: min(300px, 84vw);
+  z-index: 40;
+  overflow-y: auto;
+  transform: translateX(-105%);
+  transition: transform 0.25s ease;
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.25);
+  padding: 12px;
+}
+html.mob .side.open {
+  transform: none;
+}
+html.mob #metList {
+  max-height: none;
+  overflow: visible;
+  flex: none;
+}
+.side {
+  position: fixed !important;
+  left: 0;
+  top: 46px;
+  bottom: 0;
+  height: auto !important;
+  width: 316px;
+  z-index: 40;
+  overflow-y: auto;
+  transform: translateX(-105%);
+  transition: transform 0.25s ease;
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.28);
+  padding: 14px 14px 18px;
+}
+.side.open {
+  transform: none;
+}
+.side #metList {
+  flex: none;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+html.mob .side #metList {
+  overflow-y: auto;
+}
+.side h3:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sdx {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  opacity: 0.8;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.sdx:hover {
+  opacity: 1;
+}
+.eo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+}
+.eo em {
+  font-style: normal;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--g7);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.eo select {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d9dfe5;
+  border-radius: 7px;
+  padding: 5px 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #fff;
+  color: var(--ink);
+}
+.eo select + select {
+  flex: 0 0 112px;
+}
+.eo {
+  position: relative;
+}
+.eox {
+  position: absolute;
+  right: -11px;
+  top: -17px;
+  border: 0;
+  background: transparent;
+  color: #9aa5b1;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.eox:hover {
+  color: #c0392b;
+}
+.eop {
+  display: block;
+  text-align: right;
+  padding-right: 14px;
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--mut2);
+}
+.eoadd {
+  margin-top: 8px;
+  width: 100%;
+  border: 1px dashed #9aa5b1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5560;
+  cursor: pointer;
+}
+html.mob .side {
+  width: min(300px, 86vw);
+}
+.pw {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 9px;
+  font-size: 11px;
+  color: var(--mut);
+}
+.pw b {
+  color: var(--g7);
+}
+.f .pw select {
+  width: auto;
+  margin: 0;
+  padding: 2px 5px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+.addm.rp {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  padding: 7px;
+}
+.sempos #eOrd,
+.sempos #addM {
+  display: none !important;
+}
+.mvz {
+  color: #ddebe3;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 4px 2px 6px;
+}
+.mvz button {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px;
+  background: var(--mint);
+  color: var(--g9);
+  font-weight: 700;
+}
+.rps {
+  display: flex;
+  gap: 8px;
+}
+.rps .addm {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 7px 4px;
+}
+.rps .addm:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sempos #limparM {
+  display: none;
+}

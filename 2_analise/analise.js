@@ -29,4 +29,8 @@ function ligarAnalise() {
   ligarV7();
 }
 window.addEventListener('resize', () => requestAnimationFrame(fitRadar));
-arrancar({ ligar: ligarAnalise, mostrar: renderAnalise });
+arrancar({
+  moldes: ['V4_jogadores/V4_cartao.html', 'V4_jogadores/V4_sem_comparacao.html'],
+  ligar: ligarAnalise,
+  mostrar: renderAnalise,
+});

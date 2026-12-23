@@ -1,0 +1,47 @@
+/* V2 · dispersao */
+.pc2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(135deg, #a9d9ba, #c3e5ce);
+  border: 1px solid #6db389;
+  border-radius: 10px;
+  padding: 5px 10px;
+  line-height: 1.2;
+}
+.pc2 b {
+  display: block;
+  font-size: 12.5px;
+}
+.pc2 span {
+  font-size: 10.5px;
+  color: #2f4f3e;
+}
+.pc2 .st {
+  display: flex;
+  gap: 10px;
+  margin-left: 6px;
+  padding-left: 10px;
+  border-left: 1px solid #6db389;
+}
+.pc2 .st div {
+  font-size: 9.5px;
+  color: #2f4f3e;
+  text-align: center;
+}
+.pc2 .st i {
+  display: block;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink);
+}
+html.mob #scCard {
+  min-height: 0 !important;
+}
+html.mob #selCard {
+  width: 100%;
+}
+html.mob .pc2 {
+  flex-wrap: wrap;
+}

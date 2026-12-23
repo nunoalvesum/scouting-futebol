@@ -1,0 +1,22 @@
+/* V6 · valores */
+#aTab td {
+  padding: 2px 6px;
+}
+#aTab .pill {
+  padding: 1px 0;
+  line-height: 1.05;
+}
+#aTab .pill b {
+  font-size: 12.5px;
+}
+#aTab .pill span {
+  font-size: 9.5px;
+}
+#aTab th {
+  padding: 4px 6px;
+}
+.df {
+  text-align: center;
+  font-weight: 700;
+  font-size: 12.5px;
+}

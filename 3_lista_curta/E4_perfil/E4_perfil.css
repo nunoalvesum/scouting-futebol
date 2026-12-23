@@ -1,0 +1,17 @@
+/* E4 · perfil */
+#dRadar {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+#dRadar svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none !important;
+}
+html.mob #dRadar {
+  height: 320px;
+  flex: none;
+}

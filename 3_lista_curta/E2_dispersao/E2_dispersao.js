@@ -1,0 +1,42 @@
+/* E2 · Rendimento × custo, com os candidatos assinalados */
+const htmlE2 = ({ lp, ptsL, R, mv, mr, hl, withV }) =>
+  molde('E2_dispersao/E2_dispersao.html', {
+    botoes: [
+      ['all', 'Todos'],
+      ['filt', 'Dentro dos filtros'],
+      ['cand', 'Só candidatos'],
+    ]
+      .map(([v, t]) => `<button data-lp="${v}" class="${lp === v ? 'on' : ''}">${t}</button>`)
+      .join(''),
+    grafico: scatterSVG(ptsL, R, mv, mr, {
+      w: 600,
+      h: 430,
+      hl,
+      labels: true,
+      shown: new Set(),
+      all: lp === 'cand' ? withV : null,
+    }),
+    outros: lp === 'all' ? 'Outros ' + POSN[S.pos][1] : 'Restantes filtrados',
+    medianas: lp === 'all' ? 'da posição' : 'dos filtrados',
+  });
+/* Ajusta a altura do gráfico ao espaço livre */
+function fitLSC() {
+  const row = document.querySelector('#listPage .lrow'),
+    l = $('lsc');
+  if (!row || !l || !S._lsc) return;
+  if (MOB()) {
+    row.style.height = '';
+    return;
+  }
+  const top = (row.getBoundingClientRect().top + scrollY) / Z;
+  const H = Math.max(380, innerHeight / Z - top - 16);
+  row.style.height = H + 'px';
+  const card = l.parentNode;
+  const leg = card.querySelector('.sleg');
+  const cs = getComputedStyle(card);
+  const avail =
+    card.clientHeight - (l.offsetTop - card.offsetTop) - (leg ? leg.offsetHeight + 10 : 0) - parseFloat(cs.paddingBottom);
+  const w = l.clientWidth;
+  const [a, b, c, d, hl, all] = S._lsc;
+  l.innerHTML = scatterSVG(a, b, c, d, { w, h: Math.max(260, avail - 4), hl, labels: true, shown: new Set(), all });
+}
