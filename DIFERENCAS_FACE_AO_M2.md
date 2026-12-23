@@ -22,9 +22,9 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 ## Diferenças
 | O que mudou | Porquê |
 |---|---|
-| Os filtros abrem num painel lateral em vez de estarem sempre visíveis | Já estava assim na versão do Nuno. **O grupo deve dizer porquê** |
-| Cada posição abre com um conjunto inicial de métricas (seis nos médios, por exemplo) | O m2 prevê esse conjunto, mas não o fixa. **O grupo deve confirmar as métricas de cada posição** |
+| Os filtros estão num painel lateral, aberto à entrada, em vez de sempre visíveis | O painel já era da versão do Nuno. **O grupo deve dizer porquê** |
+| A aplicação abre sem posição nem métricas escolhidas. O conjunto inicial de cada posição, que o m2 previa já carregado, passou a ser uma sugestão («Usar as métricas sugeridas») | Decisão do grupo, para ser o Rui a definir os critérios. **O grupo deve confirmar as métricas sugeridas de cada posição** |
 | A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são enviados ao mesmo tempo |
 | O radar aceita até dez métricas | Com mais, os nomes ficam ilegíveis |
 | Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
-| Botão «Limpar métricas», para o Rui começar do zero | Pedido do grupo. O conjunto inicial de cada posição mantém-se, como no m2 |
+| Botão «Limpar tudo» | Pedido do grupo, para voltar ao início |

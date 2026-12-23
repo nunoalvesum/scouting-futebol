@@ -6,10 +6,10 @@ const POSN={DF:['Defesa','defesas'],MF:['Médio','médios'],FW:['Avançado','ava
 let D=[];const LIM={boa:1800,razoavel:1350,ref:900};
 const LS={get(k,d){try{const v=localStorage.getItem('scouting2_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scouting2_'+k,JSON.stringify(v))}catch(e){}}};
 window.SC={get rendX(){return rendX},get pctE(){return pctE},get S(){return S},get D(){return D},get sem(){return semelhantes},get CAT(){return CAT}}; // para os testes
-const S={onlyNV:false,pos:LS.get('pos','MF'),minMin:LS.get('minMin',900),cost:LS.get('custo',100),top:LS.get('top',10),mets:LS.get('mets',{}),marked:new Set(LS.get('marked',[])),
+const S={onlyNV:false,pos:null,minMin:900,cost:100,top:10,mets:{DF:[],MF:[],FW:[],GK:[]},marked:new Set(),
  env:LS.get('env',{}),fic:LS.get('fic',{}),sel:null,sort:{k:'rend',d:-1},sort2:null,ana:[null,null],ref:1,open:new Set(),detail:null,o1:['rend',-1],o2:['value',1],o2on:true};
-for(const p in DEF)if(!S.mets[p])S.mets[p]=DEF[p].map(k=>({k,min:0,f:1}));
-const save=()=>{LS.set('pos',S.pos);LS.set('minMin',S.minMin);LS.set('custo',S.cost);LS.set('top',S.top);LS.set('mets',S.mets);LS.set('marked',[...S.marked].map(i=>D[i].id));LS.set('env',S.env);LS.set('fic',S.fic)};
+/* Cada entrada começa sem escolhas. Só ficam guardadas as listas enviadas e as fichas dos jogadores. */
+const save=()=>{LS.set('env',S.env);LS.set('fic',S.fic)};
 const $=id=>document.getElementById(id);
 const fmt=(x,d=1)=>x==null||isNaN(x)?'—':x.toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fint=x=>x==null?'—':Math.round(x).toLocaleString('pt-PT');
@@ -50,17 +50,19 @@ function median(a){a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return n
 /* ---------- exploração ---------- */
 function filtered(){const P=pool(S.pos);const cmax=costV(S.cost);const mets=S.mets[S.pos];
  return P.idx.filter(i=>{const r=D[i];if(S.onlyNV&&r.value!=null)return false;if(r.value!=null&&r.value>cmax)return false;for(const m of mets){if(m.min>0){const p=pctE(i,m.k);if(p==null||p<m.min)return false}}return true})}
-function renderSide(){$('fPos').value=S.pos;$('fMin').value=S.minMin;$('lMin').textContent='≥ '+fint(S.minMin);$('fCost').value=S.cost;const cv=costV(S.cost);$('lCost').textContent=cv===Infinity?'sem limite':'≤ '+fmt(cv,cv<10?1:0)+' M€';
+function renderSide(){$('fPos').value=S.pos||'';$('fMin').value=S.minMin;$('lMin').textContent='≥ '+fint(S.minMin);$('fCost').value=S.cost;const cv=costV(S.cost);$('lCost').textContent=cv===Infinity?'sem limite':'≤ '+fmt(cv,cv<10?1:0)+' M€';
  document.querySelectorAll('#qk button').forEach(b=>b.classList.toggle('on',String(S.top)===b.dataset.n));$('nVal').value=S.top==='all'?'Todos':S.top;
+ if(!S.pos){$('nAct').textContent='';$('metList').innerHTML='<div class="mvz">Escolha primeiro a posição.</div>';return}
  const P=pool(S.pos);const mets=S.mets[S.pos];$('nAct').textContent=mets.length+' ativas';
- $('metList').innerHTML=mets.map((m,j)=>{const v=P.sorted[m.k]||[];const bins=new Array(12).fill(0);
+ $('metList').innerHTML=!mets.length?'<div class="mvz">Ainda não escolheu métricas. Carregue em «+ Adicionar métrica» ou comece pelas sugeridas para esta posição.<button id="sug">Usar as métricas sugeridas</button></div>':mets.map((m,j)=>{const v=P.sorted[m.k]||[];const bins=new Array(12).fill(0);
   const lo=v.length?v[Math.floor(v.length*0.01)]:0,hi=v.length?v[Math.floor(v.length*0.99)-0]:1;const w=(hi-lo)/12||1;v.forEach(x=>{bins[Math.max(0,Math.min(11,Math.floor((x-lo)/w)))]++});const mx=Math.max(1,...bins);
   const thr=m.min>0&&v.length?v[Math.min(v.length-1,Math.floor(v.length*m.min/100))]:-Infinity;const inv=MET[m.k].inv;
   return `<div class="f act"><div class="fr"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0" title="${MET[m.k].label}"><i class="dotm"></i>${MET[m.k].label}</span><span style="display:flex;gap:6px;align-items:center"><em>≥ ${m.min}</em><button class="x" data-rm="${j}" title="Retirar">×</button></span></div><small>percentil mínimo${MET[m.k].rate?'':' · por 90 min'}</small>
   <div class="hw"><div class="hist">${bins.map((b,i)=>{const c=lo+(i+0.5)*w;const on=m.min===0||(inv?c<=v[Math.max(0,v.length-1-Math.floor(v.length*m.min/100))]:c>=thr);return `<i style="height:${3+b/mx*23}px;background:${on?'#3E9A68':'#DDE3E8'}"></i>`}).join('')}</div>
   <input type="range" min="0" max="95" step="5" value="${m.min}" data-mi="${j}" title="Arraste para definir o percentil mínimo"></div><div class="pw"><span>conta <b>${fmt(quota(S.pos,m.k),0)}%</b></span><label>Importância <select data-pf="${j}" title="Normal é o peso definido pelo grupo">${FORD.map(f=>[f,FNOME[f]]).map(([f,n])=>`<option value="${f}" ${+f===(m.f??1)?'selected':''}>${n}</option>`).join('')}</select></label></div></div>`}).join('');
  const cat=CAT[S.pos].map(m=>[m.k,m.label,m.fam]);$('addSel').innerHTML='<option value="">Escolher métrica…</option>'+cat.filter(m=>!mets.some(x=>x.k===m[0])).map(m=>`<option value="${m[0]}">${m[1]} (${m[2]})</option>`).join('')}
-function renderExplore(){renderSide();if((S.sel==null||D[S.sel].pos!==S.pos)){const m=[...S.marked].filter(i=>D[i].pos===S.pos);if(m.length)S.sel=m[0]}const P=pool(S.pos);const F=filtered();const keys=actK(S.pos);
+const semPos=()=>{document.body.classList.toggle('sempos',!S.pos);return !S.pos};
+function renderExplore(){renderSide();if(semPos())return;if((S.sel==null||D[S.sel].pos!==S.pos)){const m=[...S.marked].filter(i=>D[i].pos===S.pos);if(m.length)S.sel=m[0]}const P=pool(S.pos);const F=filtered();const keys=actK(S.pos);
  const R={};F.forEach(i=>R[i]=rendX(i));
  const withV=F.filter(i=>D[i].value!=null);const mv=median(withV.map(i=>D[i].value)),mr=median(withV.map(i=>R[i]));
  const meanV=withV.length?withV.reduce((a,i)=>a+D[i].value,0)/withV.length:null;const nq=withV.filter(i=>D[i].value<mv&&R[i]>mr).length;
@@ -147,7 +149,7 @@ window.addEventListener('resize',()=>{if(location.hash==='#lista')requestAnimati
 /* Semelhantes (V7): distância entre os percentis de todas as métricas da posição, sem pesos nem volume, sempre face aos jogadores com 900 minutos ou mais */
 function semelhantes(a,n){const ks=CAT[D[a].pos].map(m=>m.k);const v0=ks.map(k=>pctE(a,k,LIM.ref));
  return pool(D[a].pos,LIM.ref).idx.filter(i=>i!==a).map(i=>{let d=0,c=0;ks.forEach((k,j)=>{const p=pctE(i,k,LIM.ref);if(p!=null&&v0[j]!=null){d+=(p-v0[j])**2;c++}});return[i,c?Math.sqrt(d/c):999]}).sort((x,y)=>x[1]-y[1]).slice(0,n)}
-function renderAnalise(){const[a,b]=anaPair();if(a==null){$('aCards').innerHTML='<div class="empty card">Sem jogadores nesta posição.</div>';return}
+function renderAnalise(){if(semPos())return;const[a,b]=anaPair();if(a==null){$('aCards').innerHTML='<div class="empty card">Sem jogadores nesta posição.</div>';return}
  const keys=radarKeys(a);const P=pool(S.pos);$('aTitle').textContent=`Análise · ${D[a].name}${b!=null?' e '+D[b].name:''}`;$('aSub').textContent=`Percentis face aos ${POSN[S.pos][1]} com ≥ ${fint(S.minMin)} min · época 2024/25`;
  document.querySelectorAll('#refSeg button').forEach(x=>x.classList.toggle('on',+x.dataset.r===S.ref));
  const names=P.idx.map(i=>`<option value="${esc(D[i].name)} · ${esc(D[i].club)}">`).join('');
@@ -194,7 +196,7 @@ function cardHTML(i){const r=D[i];const k=radarKeys(i);const am=amostra(r.min);
  <div class="why"><em>Observações <span class="edp">✎ Editar</span></em><textarea data-obs="${i}" placeholder="Razão por escrever. Resumo automático: ${esc(obsDefault(i))}">${esc(getObs(i))}</textarea></div></div>`}
 const AVGK='Guarda-redes: a ordem por rendimento é pouco fiável, porque a maior parte do peso está em métricas pouco fiáveis numa só época. Leia os percentis de cada métrica.';
 const dataEnv=()=>{const e=S.env[S.pos];return e?new Date(e.data).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'};
-function renderLista(){const pg=$('listPage');if(S.detail!=null&&D[S.detail]){pg.classList.add('dmode');pg.innerHTML=detailHTML(S.detail);fitTA();requestAnimationFrame(fitDR);return}pg.classList.remove('dmode');
+function renderLista(){const pg=$('listPage');if(!S.pos){pg.innerHTML='<div class="card empty">Ainda não há nenhuma lista curta. Comece na Exploração: escolha a posição e as métricas e marque os candidatos.</div>';return}if(S.detail!=null&&D[S.detail]){pg.classList.add('dmode');pg.innerHTML=detailHTML(S.detail);fitTA();requestAnimationFrame(fitDR);return}pg.classList.remove('dmode');
  const L=listIdx();const P=pool(S.pos);const vals=L.map(i=>D[i].value).filter(x=>x!=null);
  const lp=S.lpts||'filt';const allV=P.idx.filter(i=>D[i].value!=null);const FSv=filtered().filter(i=>D[i].value!=null);const mkV=[...S.marked].filter(i=>D[i]&&D[i].pos===S.pos&&D[i].value!=null);const base=lp==='all'?allV:FSv;const withV=[...new Set([...base,...mkV])];const R={};[...allV,...mkV].forEach(i=>R[i]=rendX(i));const mv=median(base.map(i=>D[i].value)),mr=median(base.map(i=>R[i]));
  const meanV=withV.reduce((a,i)=>a+D[i].value,0)/Math.max(1,withV.length);const o=(id,[k,d])=>`<select data-o="${id}k">${[['rend','Rendimento'],['value','Valor'],['age','Idade'],['min','Minutos']].map(([v,t])=>`<option value="${v}" ${v===k?'selected':''}>${t}</option>`).join('')}</select><select data-o="${id}d"><option value="-1" ${d<0?'selected':''}>maior → menor</option><option value="1" ${d>0?'selected':''}>menor → maior</option></select>`;
@@ -250,13 +252,13 @@ async function doExport(){const html=comCopia(exportHTML);const a=document.creat
 /* ---------- eventos ---------- */
 function route(){const v=(location.hash||'#exploracao').slice(1);const ok=['exploracao','analise','lista'].includes(v)?v:'exploracao';
  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+ok));
- if(ok==='exploracao')renderExplore();else if(ok==='analise')renderAnalise();else renderLista();}
+ if(ok==='exploracao')renderExplore();else if(ok==='analise')renderAnalise();else{if(!S.pos){const u=Object.entries(S.env).sort((a,b)=>a[1].data<b[1].data?1:-1)[0];if(u)S.pos=u[0]}renderLista()}}
 function chkScr(){const h=document.documentElement;h.classList.remove('noscr');if(MOB())return;requestAnimationFrame(()=>{if(h.scrollHeight-innerHeight<=12)h.classList.add('noscr')})}
 function rerender(){save();route()}
 const guardaMets=k=>{for(const i of S.ana)if(i!=null)setFic(i,{k});renderAnalise()};
-function bind(){$('eOrd').addEventListener('change',e=>{const t=e.target.dataset.eo;if(!t)return;const n=t[0],w=t[1];const o=n==='1'?S.sort:S.sort2;if(w==='k')o.k=e.target.value;else o.d=+e.target.value;rerender()});$('eOrd').addEventListener('click',e=>{if(e.target.closest('#eo2add')){S.sort2={k:'value',d:1};rerender()}else if(e.target.closest('#eo2x')){S.sort2=null;rerender()}});const sdT=o=>{document.querySelector('.side').classList.toggle('open',o);$('fBack').classList.toggle('on',o)};document.addEventListener('click',e=>{if(e.target.closest('#fBtn'))sdT(true);else if(e.target.closest('#sdX'))sdT(false)});$('fBack').onclick=()=>sdT(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')sdT(false)});
+function bind(){$('eOrd').addEventListener('change',e=>{const t=e.target.dataset.eo;if(!t)return;const n=t[0],w=t[1];const o=n==='1'?S.sort:S.sort2;if(w==='k')o.k=e.target.value;else o.d=+e.target.value;rerender()});$('eOrd').addEventListener('click',e=>{if(e.target.closest('#eo2add')){S.sort2={k:'value',d:1};rerender()}else if(e.target.closest('#eo2x')){S.sort2=null;rerender()}});const sdT=o=>{document.querySelector('.side').classList.toggle('open',o);$('fBack').classList.toggle('on',o)};document.addEventListener('click',e=>{if(e.target.closest('.fbtn'))sdT(true);else if(e.target.closest('#sdX'))sdT(false)});window.abrirFiltros=sdT;$('fBack').onclick=()=>sdT(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')sdT(false)});
  window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
- $('fPos').onchange=e=>{S.pos=e.target.value;S.sel=null;S.sort={k:'rend',d:-1};S.open.clear();S.detail=null;rerender()};
+ $('fPos').onchange=e=>{S.pos=e.target.value||null;S.sel=null;S.sort={k:'rend',d:-1};S.open.clear();S.detail=null;rerender()};
  $('fMin').oninput=e=>{S.minMin=+e.target.value;$('lMin').textContent='≥ '+fint(S.minMin)};$('fMin').onchange=()=>rerender();
  $('fCost').oninput=e=>{S.cost=+e.target.value;const cv=costV(S.cost);$('lCost').textContent=cv===Infinity?'sem limite':'≤ '+fmt(cv,cv<10?1:0)+' M€'};$('fCost').onchange=()=>rerender();
  $('qk').onclick=e=>{const n=e.target.dataset.n;if(!n)return;S.top=n==='all'?'all':+n;rerender()};
@@ -264,8 +266,8 @@ function bind(){$('eOrd').addEventListener('change',e=>{const t=e.target.dataset
  $('nVal').onchange=e=>{const n=parseInt(e.target.value);S.top=isNaN(n)||n<1?'all':n;rerender()};
  $('metList').addEventListener('input',e=>{const j=e.target.dataset.mi;if(j==null)return;S.mets[S.pos][j].min=+e.target.value;e.target.closest('.f').querySelector('em').textContent='≥ '+e.target.value});
  $('metList').addEventListener('change',e=>{const pf=e.target.dataset.pf;if(pf!=null){S.mets[S.pos][pf].f=+e.target.value;rerender();return}if(e.target.dataset.mi!=null)rerender()});
- $('limpar').onclick=()=>{S.mets[S.pos]=[];S.sort={k:'rend',d:-1};S.sort2=null;rerender();toast('Escolha as métricas em «+ Adicionar métrica».')};
- $('repor').onclick=()=>{S.mets[S.pos]=DEF[S.pos].map(k=>({k,min:0,f:1}));S.minMin=900;S.cost=100;S.sort={k:'rend',d:-1};S.sort2=null;rerender();toast('Critérios repostos.')};
+ $('limpar').onclick=()=>{S.pos=null;S.mets={DF:[],MF:[],FW:[],GK:[]};S.minMin=900;S.cost=100;S.top=10;S.onlyNV=false;S.marked.clear();S.ana=[null,null];S.sel=null;S.sort={k:'rend',d:-1};S.sort2=null;rerender()};
+ $('metList').addEventListener('click',e=>{if(e.target.id==='sug'){S.mets[S.pos]=DEF[S.pos].map(k=>({k,min:0,f:1}));rerender()}});
  $('metList').addEventListener('click',e=>{const j=e.target.dataset.rm;if(j==null)return;S.mets[S.pos].splice(+j,1);if(S.sort.k!=='rend'&&!actK(S.pos).includes(S.sort.k))S.sort={k:'rend',d:-1};rerender()});
  $('addM').onclick=()=>{const s=$('addSel');s.style.display=s.style.display==='block'?'none':'block'};
  $('addSel').onchange=e=>{if(!e.target.value)return;S.mets[S.pos].push({k:e.target.value,min:0,f:1});e.target.style.display='none';rerender()};
@@ -303,7 +305,7 @@ function bind(){$('eOrd').addEventListener('change',e=>{const t=e.target.dataset
 function init(){const j=window.DADOS;if(!j){document.body.insertAdjacentHTML('beforeend','<div class="toast" style="display:block">Não foi possível carregar os dados (js/dados.js).</div>');return}
  D=j.rows.map(r=>{const o={};j.cols.forEach((c,k)=>o[c]=r[k]);return o});D.forEach((r,i)=>IDX[r.id]=i);
  for(const p in j.metricas){CAT[p]=j.metricas[p];WB[p]={};for(const m of CAT[p]){MET[m.k]=m;WB[p][m.k]=m.w}}
- S.marked=new Set([...S.marked].map(x=>IDX[x]).filter(i=>i!=null));bind();route();}
+ bind();route();if((location.hash||'#exploracao')==='#exploracao')window.abrirFiltros(true);}
 let Z=1;const MOB=()=>window.innerWidth<820;function fit(){const m=MOB();document.documentElement.classList.toggle('mob',m);Z=m?1:Math.max(0.55,Math.min(1,window.innerWidth/1640));document.documentElement.style.zoom=Z;document.documentElement.style.setProperty('--z',Z)}
 window.addEventListener('resize',()=>{fit();chkScr();clearTimeout(fit.t);fit.t=setTimeout(()=>{if((location.hash||'#exploracao')==='#exploracao'&&D.length)renderExplore()},150)});fit();
 
@@ -320,7 +322,7 @@ window.addEventListener('resize',()=>{fit();chkScr();clearTimeout(fit.t);fit.t=s
  const end=()=>{if(!t)return;t.h.classList.remove('on');if(t.cur)LS.set('nmw',Math.round(t.cur));t=null;window._rszT=Date.now()};document.addEventListener('touchend',end,true);document.addEventListener('touchcancel',end,true)})();
 function fitML(){const m=$('metList');if(!m)return;const c=[...m.children];if(c.length<=4){m.style.maxHeight='none';return}const r0=c[0].getBoundingClientRect(),r3=c[3].getBoundingClientRect();m.style.maxHeight=((r3.bottom-r0.top)/(MOB()?1:Z)+2)+'px'}
 {const f=window.renderExplore;window.renderExplore=function(){const r=f.apply(this,arguments);fitML();return r}}
-document.addEventListener('click',e=>{if(e.target.closest('#fBtn'))requestAnimationFrame(fitML)});
+document.addEventListener('click',e=>{if(e.target.closest('.fbtn'))requestAnimationFrame(fitML)});
 function fitLSC(){const row=document.querySelector('#listPage .lrow'),l=$('lsc');if(!row||!l||!S._lsc)return;if(MOB()){row.style.height='';return}
  const top=(row.getBoundingClientRect().top+scrollY)/Z;const H=Math.max(380,innerHeight/Z-top-16);row.style.height=H+'px';
  const card=l.parentNode;const leg=card.querySelector('.sleg');const cs=getComputedStyle(card);const avail=card.clientHeight-(l.offsetTop-card.offsetTop)-(leg?leg.offsetHeight+10:0)-parseFloat(cs.paddingBottom);

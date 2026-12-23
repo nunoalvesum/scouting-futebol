@@ -15,7 +15,7 @@
 
 <section class="view" id="v-exploracao"><div class="wrap">
 <aside class="side"><h3><div><i class="v1t">V1 · </i>Filtros</div><button class="sdx" id="sdX" title="Fechar">×</button></h3>
-<div class="f"><div class="fr"><span>Posição</span></div><select id="fPos"><option value="DF">Defesa</option><option value="MF">Médio</option><option value="FW">Avançado</option><option value="GK">Guarda-redes</option></select></div>
+<div class="f"><div class="fr"><span>Posição</span></div><select id="fPos"><option value="">Escolher posição…</option><option value="DF">Defesa</option><option value="MF">Médio</option><option value="FW">Avançado</option><option value="GK">Guarda-redes</option></select></div>
 <div class="f"><div class="fr"><span>Minutos mínimos</span><em id="lMin"></em></div><input type="range" id="fMin" min="0" max="2500" step="50"></div>
 <div class="f"><div class="fr"><span>Custo máximo</span><em id="lCost"></em></div><input type="range" id="fCost" min="0" max="100" step="1"><small>valor de mercado (Transfermarkt)</small></div>
 <div class="f"><div class="fr"><span>Mostrar</span><span class="qk" id="qk"><button data-n="3">Top 3</button><button data-n="10">Top 10</button><button data-n="all">Todos</button></span></div>
@@ -23,9 +23,10 @@
 <div class="f" id="eOrd"></div>
 <h3 style="margin-top:18px">Métricas da posição <span id="nAct"></span></h3>
 <div id="metList"></div>
-<button class="addm" id="addM">+ Adicionar métrica</button><select class="addsel" id="addSel"></select><div class="rps"><button class="addm rp" id="limpar">Limpar métricas</button><button class="addm rp" id="repor">Repor critérios</button></div>
+<button class="addm" id="addM">+ Adicionar métrica</button><select class="addsel" id="addSel"></select><button class="addm rp" id="limpar">Limpar tudo</button>
 </aside>
 <main class="main"><div class="fback" id="fBack"></div>
+<div class="card empty ini"><p>Escolha a posição e as métricas para ver os jogadores.</p><button class="fbtn" id="fBtn0">Abrir filtros</button></div>
 <div class="kpis" id="kpis"></div>
 <div class="ctx" id="ctx"></div>
 <div class="row2">
@@ -41,7 +42,7 @@
 
 </main></div></section>
 
-<section class="view" id="v-analise"><div class="page apg">
+<section class="view" id="v-analise"><div class="page apg"><div class="card empty ini">Escolha primeiro a posição, nos filtros da Exploração.</div>
 <div class="hd"><div><h1 id="aTitle">Análise</h1><p id="aSub"></p></div><div class="ord"><span>Referência</span><div class="seg" id="refSeg"><button data-r="1" class="on">Média da posição</button><button data-r="0">Nenhuma</button></div></div></div>
 <div class="pcs" id="aCards"></div>
 <div class="grid3">

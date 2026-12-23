@@ -33,7 +33,7 @@ Fazer duplo clique em `index.html`. Não precisa de instalação nem de internet
 - **Semelhantes:** 100 menos a distância (raiz da média dos quadrados das diferenças) entre os percentis de todas as métricas, sem pesos, face aos jogadores com 900 minutos ou mais.
 - **Qualidade da amostra:** boa (1.800 minutos ou mais), razoável (1.350 a 1.799) e curta (900 a 1.349). Abaixo de 900 há um aviso.
 
-Os filtros, os candidatos, as razões e a lista curta ficam guardados no navegador.
+A aplicação abre sempre sem escolhas. As listas curtas enviadas e as fichas dos jogadores ficam guardadas no navegador.
 
 ## Fontes
 
