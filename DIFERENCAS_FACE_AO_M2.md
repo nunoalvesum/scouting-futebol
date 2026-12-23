@@ -16,7 +16,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 ## O que o m2 deixou em aberto
 | Questão | No protótipo |
 |---|---|
-| Alterar os pesos | Sim. Cada métrica ativa pode valer de 0 a 3 vezes o peso do grupo |
+| Alterar os pesos | Sim. Escreve-se a percentagem de cada métrica (0 a 95) e as restantes ajustam-se para somar 100%. O ↺ volta ao peso do grupo |
 | Mostrar o rácio valor/esperado | Não |
 
 ## Diferenças
