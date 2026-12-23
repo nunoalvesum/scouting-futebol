@@ -205,14 +205,8 @@ html.mob .kpis {
 .chip {
   border-radius: 999px;
 }
-.sempos .ini {
-  display: block !important;
-}
 .sempos .kpis,
 .sempos .ctx,
-.sempos .row2,
-.sempos .apg > .hd,
-.sempos .apg > .pcs,
-.sempos .apg > .grid3 {
+.sempos .row2 {
   display: none !important;
 }

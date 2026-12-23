@@ -81,3 +81,9 @@ html.mob .rcol > .card {
   flex: none !important;
   overflow-x: auto !important;
 }
+/* sem posição escolhida, mostra só o aviso */
+.sempos .apg > .hd,
+.sempos .apg > .pcs,
+.sempos .apg > .grid3 {
+  display: none !important;
+}

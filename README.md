@@ -5,10 +5,11 @@ AVI · MEGSI · Universidade do Minho · TP1, Grupo 1
 
 ## Abrir a aplicação
 
-- **No computador:** abrir a pasta no VS Code, abrir o `index.html` e carregar em «Go Live» (extensão Live Server). Não precisa de internet.
+- **No VS Code:** abrir a pasta, abrir o `index.html` e carregar no ícone do globo, em cima à direita. Não precisa de extensões nem de internet.
+- **No Chrome ou no Edge, a partir do computador:** com a extensão Live Server do VS Code, carregar em «Go Live». Também não precisa de internet.
 - **No site:** https://nunoalvesum.github.io/scouting-futebol/
 
-Com duplo clique no `index.html` não funciona, porque o navegador não deixa ler os CSV nem juntar os `.html` das vistas sem um servidor.
+Com duplo clique no `index.html` não funciona, porque o Chrome e o Edge não deixam ler os CSV nem juntar os `.html` das vistas sem um servidor.
 
 ## Pastas
 

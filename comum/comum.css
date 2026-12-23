@@ -721,6 +721,9 @@ html.mob .k span {
 .ini {
   display: none !important;
 }
+.sempos .ini {
+  display: block !important;
+}
 .ini p {
   margin-bottom: 12px;
 }
