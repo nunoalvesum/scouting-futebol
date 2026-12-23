@@ -6,60 +6,61 @@
 <title>Scouting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="comum/comum.css">
+<link rel="stylesheet" href="1_exploracao/exploracao.css">
+<link rel="stylesheet" href="2_analise/analise.css">
+<link rel="stylesheet" href="3_lista_curta/lista_curta.css">
 </head>
 <body>
 <div class="appbar"><div class="logo"><i>◆</i>Scouting</div>
 <nav class="tabs"><a href="#exploracao" data-v="exploracao">Exploração</a><a href="#analise" data-v="analise">Análise</a><a href="#lista" data-v="lista">Lista curta</a></nav>
 <div class="user"><span><b>Rui</b> · analista de recrutamento</span><img src="img/rui.jpg" alt=""></div></div>
 
-<section class="view" id="v-exploracao"><div class="wrap">
-<aside class="side"><h3><div><em class="vt">V1</em>Filtros</div><button class="sdx" id="sdX" title="Fechar">×</button></h3>
-<div class="f"><div class="fr"><span>Posição</span></div><select id="fPos"><option value="">Escolher posição…</option><option value="DF">Defesa</option><option value="MF">Médio</option><option value="FW">Avançado</option><option value="GK">Guarda-redes</option></select></div>
-<div class="f" id="fFuncB"><div class="fr"><span>Função</span></div><select id="fFunc"></select><small id="fFuncN"></small></div>
-<div class="f"><div class="fr"><span>Minutos mínimos</span><em id="lMin"></em></div><input type="range" id="fMin" min="0" max="2500" step="50"></div>
-<div class="f"><div class="fr"><span>Custo máximo</span><em id="lCost"></em></div><input type="range" id="fCost" min="0" max="100" step="1"><small>valor de mercado (Transfermarkt)</small></div>
-<div class="f"><div class="fr"><span>Mostrar</span><span class="qk" id="qk"><button data-n="3">Top 3</button><button data-n="10">Top 10</button><button data-n="all">Todos</button></span></div>
-<div class="stp"><button id="nMinus">−</button><input id="nVal" type="text" inputmode="numeric"><button id="nPlus">+</button></div></div>
-<div class="f" id="eOrd"></div>
-<h3 style="margin-top:18px">Métricas da posição <span id="nAct"></span></h3>
-<div id="metList"></div>
-<button class="addm" id="addM">+ Adicionar métrica</button><select class="addsel" id="addSel"></select><div class="rps"><button class="addm rp" id="limparM">Limpar métricas</button><button class="addm rp" id="limpar">Limpar critérios</button></div>
-</aside>
-<main class="main"><div class="fback" id="fBack"></div>
-<div class="card empty ini"><p>Escolha a posição e as métricas para ver os jogadores.</p><button class="fbtn" id="fBtn0">Abrir filtros</button></div>
-<div class="kpis" id="kpis"></div>
-<div class="ctx" id="ctx"></div>
-<div class="row2">
-<div class="lcol"><section class="card" style="flex:1"><div class="ch"><h2><em>V3</em>Tabela de trabalho</h2><span class="s" id="tInfo"></span></div>
-<div class="tscroll"><table id="tWork"></table></div>
-<div class="warn" id="gkW" style="display:none">A ordem dos guarda-redes é pouco fiável: a maior parte do peso está em métricas pouco fiáveis numa só época. Leia os percentis de cada métrica.</div><div class="legend"><span>Percentil 0<span class="grad"></span>100</span><span>Célula: percentil (grande) e valor por 90 min</span></div>
-<div class="btns"><button class="b1" id="goAna">Analisar 2 marcados</button><button class="b2" id="goList">Ver a lista curta →</button></div></section><section class="card" id="xCard" style="display:none"><div class="ch"><h2 style="font-size:14px">Marcados fora desta vista</h2><span class="s">desmarque na caixa para os tirar da lista</span></div><table id="tX"></table></section></div>
-<section class="card" id="scCard"><div class="ch" style="align-items:flex-start"><div><h2><em>V2</em>Rendimento × custo</h2><div class="s" id="sInfo"></div></div><div id="selCard"></div></div>
-<div id="scatter"></div>
-<div class="sleg"><span><i style="background:var(--navy)"></i>Marcados</span><span><i style="background:#59636E"></i>Na tabela</span><span><i style="background:#C9D0D8"></i>Restantes filtrados</span><span><i style="border:2px solid var(--navy)"></i>Selecionado</span></div>
-<div class="warn" id="noVal"></div></section>
-</div>
+<!-- O conteúdo de cada separador está na pasta dele, no ficheiro .html.js -->
+<div id="separadores"></div>
 
-</main></div></section>
-
-<section class="view" id="v-analise"><div class="page apg"><div class="card empty ini">Escolha primeiro a posição, nos filtros da Exploração.</div>
-<div class="hd"><div><h1 id="aTitle">Análise</h1><p id="aSub"></p></div><div class="ord"><span>Referência</span><div class="seg" id="refSeg"><button data-r="1" class="on">Média da posição</button><button data-r="0">Nenhuma</button></div></div></div>
-<div class="pcs" id="aCards"></div>
-<div class="grid3">
-<section class="card"><div class="ch"><h2><em>V5</em>Perfil em percentis</h2><span class="s">ordem dos eixos fixa · escala 0–100</span></div>
-<div id="radar"></div><div class="rlg" id="rlg"></div>
-
-<div class="mets" id="aMets"></div><button class="addb" id="aAdd">+ Adicionar métrica</button><select class="addsel" id="aAddSel" style="display:none;border:1px solid #D9DFE5;max-width:320px"></select></section>
-<div class="rcol">
-<section class="card" style="flex:none"><div class="ch"><h2><em>V6</em>Valores e percentis</h2><span class="s">percentil (grande) · valor por 90 min · a soma dá o mesmo peso a todas</span></div><table id="aTab"></table>
-</section>
-<section class="card" style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column"><div class="ch"><h2><em>V7</em><span id="simT">Semelhantes</span></h2><span class="s">perfil em todas as métricas, face a ≥ 900 min · clique para comparar</span></div><div id="sim" style="flex:1;min-height:0;overflow-y:auto"></div></section>
-</div></div></div></section>
-
-<section class="view" id="v-lista"><div class="page" id="listPage"></div></section>
 <div class="tip" id="tip"></div><div class="toast" id="toast"></div>
 
-<script src="js/dados.js"></script>
-<script src="js/app.js"></script>
+<!-- Dados e peças comuns -->
+<script src="dados/dados.js"></script>
+<script src="comum/estado.js"></script>
+<script src="comum/formatar.js"></script>
+<script src="comum/calculos.js"></script>
+<script src="comum/metricas.js"></script>
+<script src="comum/ficha.js"></script>
+<script src="comum/grafico_dispersao.js"></script>
+<script src="comum/grafico_radar.js"></script>
+<script src="comum/ajuste_ecra.js"></script>
+
+<!-- 1. Exploração -->
+<script src="1_exploracao/exploracao.html.js"></script>
+<script src="1_exploracao/V1_filtros.js"></script>
+<script src="1_exploracao/V2_dispersao.js"></script>
+<script src="1_exploracao/V3_tabela.js"></script>
+<script src="1_exploracao/largura_coluna.js"></script>
+<script src="1_exploracao/exploracao.js"></script>
+
+<!-- 2. Análise -->
+<script src="2_analise/analise.html.js"></script>
+<script src="2_analise/V4_jogadores.js"></script>
+<script src="2_analise/V5_radar.js"></script>
+<script src="2_analise/V6_valores.js"></script>
+<script src="2_analise/V7_semelhantes.js"></script>
+<script src="2_analise/analise.js"></script>
+
+<!-- 3. Lista curta -->
+<script src="3_lista_curta/lista_curta.html.js"></script>
+<script src="3_lista_curta/E1_candidatos.js"></script>
+<script src="3_lista_curta/E2_dispersao.js"></script>
+<script src="3_lista_curta/E3_jogador.js"></script>
+<script src="3_lista_curta/E4_perfil.js"></script>
+<script src="3_lista_curta/E5_comparacao.js"></script>
+<script src="3_lista_curta/E6_observacoes.js"></script>
+<script src="3_lista_curta/E7_informacoes.js"></script>
+<script src="3_lista_curta/exportar.js"></script>
+<script src="3_lista_curta/ficha_resumida.js"></script>
+<script src="3_lista_curta/lista_curta.js"></script>
+
+<!-- Arranque (tem de ser o último) -->
+<script src="comum/arranque.js"></script>
 </body></html>

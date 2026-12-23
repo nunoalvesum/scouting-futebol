@@ -1,0 +1,27 @@
+/* Separador Análise: escolhe os jogadores e entrega-os às vistas V4, V5, V6 e V7 */
+function renderAnalise() {
+  if (semPos()) return;
+  const [a, b] = anaPair();
+  if (a == null) {
+    $('aCards').innerHTML = '<div class="empty card">Sem jogadores nesta posição.</div>';
+    return;
+  }
+  const keys = radarKeys(a);
+  const P = pool(S.pos);
+  $('aTitle').textContent = `Análise · ${D[a].name}${b != null ? ' e ' + D[b].name : ''}`;
+  $('aSub').textContent = `Percentis face aos ${POSN[S.pos][1]} com ≥ ${fint(S.minMin)} min · época 2024/25`;
+  document.querySelectorAll('#refSeg button').forEach((x) => x.classList.toggle('on', +x.dataset.r === S.ref));
+  const va = keys.map((k) => pct(a, k)),
+    vb = b != null ? keys.map((k) => pct(b, k)) : null,
+    mean = keys.map((k) => meanPct(S.pos, k));
+  renderV4({ a, b, P });
+  renderV5({ a, b, keys, va, vb, mean });
+  renderV6({ a, b, keys, va, vb });
+  renderV7({ a });
+  requestAnimationFrame(fitRadar);
+}
+function ligarAnalise() {
+  ligarV4();
+  ligarV5();
+  ligarV7();
+}

@@ -1,0 +1,226 @@
+/* Separador Lista curta: guarda a cópia dos filtros no envio e junta as vistas E1 e E2 ou, no detalhe, E3 a E7 */
+/* Ao enviar, guarda-se uma cópia dos filtros e dos pesos. Tudo na lista curta é calculado com essa cópia, mesmo que o Rui continue a explorar. */
+function enviar() {
+  const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
+  S.env[S.pos] = {
+    minMin: S.minMin,
+    cost: S.cost,
+    func: S.func,
+    mets: JSON.parse(JSON.stringify(S.mets[S.pos])),
+    ids: ids.map((i) => D[i].id),
+    data: new Date().toISOString(),
+  };
+  S.open.clear();
+  S.detail = null;
+  save();
+}
+function comCopia(fn) {
+  const e = S.env[S.pos];
+  const g = { func: S.func, minMin: S.minMin, cost: S.cost, mets: S.mets[S.pos], marked: S.marked, onlyNV: S.onlyNV };
+  if (e) {
+    S.func = e.func || '';
+    S.minMin = e.minMin;
+    S.cost = e.cost;
+    S.mets[S.pos] = e.mets;
+  }
+  S.marked = new Set(e ? e.ids.map((x) => IDX[x]).filter((i) => i != null) : []);
+  S.onlyNV = false;
+  try {
+    return fn();
+  } finally {
+    S.func = g.func;
+    S.minMin = g.minMin;
+    S.cost = g.cost;
+    S.mets[S.pos] = g.mets;
+    S.marked = g.marked;
+    S.onlyNV = g.onlyNV;
+  }
+}
+const dataEnv = () => {
+  const e = S.env[S.pos];
+  return e
+    ? new Date(e.data).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+    : '—';
+};
+function renderLista() {
+  const pg = $('listPage');
+  if (!S.pos) {
+    pg.innerHTML =
+      '<div class="card empty">Ainda não há nenhuma lista curta. Comece na Exploração: escolha a posição e as métricas e marque os candidatos.</div>';
+    return;
+  }
+  if (S.detail != null && D[S.detail]) {
+    pg.classList.add('dmode');
+    pg.innerHTML = detailHTML(S.detail);
+    fitTA();
+    requestAnimationFrame(fitDR);
+    return;
+  }
+  pg.classList.remove('dmode');
+  const L = listIdx();
+  const P = pool(S.pos);
+  const vals = L.map((i) => D[i].value).filter((x) => x != null);
+  const lp = S.lpts || 'filt';
+  const allV = P.idx.filter((i) => D[i].value != null);
+  const FSv = filtered().filter((i) => D[i].value != null);
+  const mkV = [...S.marked].filter((i) => D[i] && D[i].pos === S.pos && D[i].value != null);
+  const base = lp === 'all' ? allV : FSv;
+  const withV = [...new Set([...base, ...mkV])];
+  const R = {};
+  [...allV, ...mkV].forEach((i) => (R[i] = rendX(i)));
+  const mv = median(base.map((i) => D[i].value)),
+    mr = median(base.map((i) => R[i]));
+  const meanV = withV.reduce((a, i) => a + D[i].value, 0) / Math.max(1, withV.length);
+  const o = (id, [k, d]) =>
+    `<select data-o="${id}k">${[
+      ['rend', 'Rendimento'],
+      ['value', 'Valor'],
+      ['age', 'Idade'],
+      ['min', 'Minutos'],
+    ]
+      .map(([v, t]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${t}</option>`)
+      .join(
+        '',
+      )}</select><select data-o="${id}d"><option value="-1" ${d < 0 ? 'selected' : ''}>maior → menor</option><option value="1" ${d > 0 ? 'selected' : ''}>menor → maior</option></select>`;
+  const ord = `<div class="ord"><span>Ordenar</span><div class="oc"><em>1</em>${o(1, S.o1)}</div>${S.o2on ? `<div class="opw"><small>(opcional)</small><div class="oc"><em>2</em>${o(2, S.o2)}</div></div><button class="xx" id="o2x" title="Retirar">×</button>` : `<button class="tag" id="o2add" style="border:1px dashed #9AA5B1;background:#fff">+ segundo critério</button>`}</div>`;
+  if (!L.length) {
+    pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>Lista a apresentar ao Carlos, diretor desportivo · época 2024/25</p></div></div><div class="card empty">Ainda não enviou ${POSN[S.pos][1]} para a lista curta. Na Exploração, marque os candidatos na tabela de trabalho e carregue em «Enviar».</div>`;
+    return;
+  }
+  const hl = new Set([...S.open]);
+  const cv = costV(S.cost);
+  const ptsL = lp === 'cand' ? mkV : withV;
+  S._lsc = [ptsL, R, mv, mr, hl, lp === 'cand' ? withV : null];
+  const rng = vals.length
+    ? (vals.length > 1 ? fmt(Math.min(...vals)) + ' – ' + fmt(Math.max(...vals)) : fmt(vals[0])) + ' M€'
+    : 'sem valor';
+  const ftc = [...S.mets[S.pos].filter((m) => m.min > 0).map((m) => MET[m.k].label.toLowerCase() + ' ≥ ' + m.min)];
+  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''} · ${rng} · para a reunião com o Carlos, diretor desportivo</p></div><button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
+ <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><b>Como se chegou aqui:</b> ${grupo()} com ≥ ${fint(S.minMin)} min${cv === Infinity ? '' : ' e ≤ ' + fmt(cv, cv < 10 ? 1 : 0) + ' M€'}${ftc.length ? ' · ' + ftc.join(', ') : ''} · rendimento = ${rendDesc(S.pos)} · cópia feita no envio, em ${dataEnv()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
+ <div class="lrow">${htmlE1(L)}
+ ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
+ ${
+   S.open.size
+     ? `<div class="cards" style="grid-template-columns:repeat(${Math.min(4, Math.max(2, S.open.size))},minmax(0,1fr))">${L.filter(
+         (i) => S.open.has(i),
+       )
+         .map(cardHTML)
+         .join('')}</div>`
+     : ''
+ }
+ `;
+  fitTA();
+}
+/* Jogador em detalhe (E3 a E7) */
+function detailHTML(i) {
+  const r = D[i];
+  const keys = radarKeys(i);
+  const vals = keys.map((k) => pct(i, k)),
+    mean = keys.map((k) => meanPct(r.pos, k));
+  const am = amostra(r.min);
+  const fi = footImg(r.foot);
+  S._dr = [keys, [[vals, '#2547A8']], mean];
+  return `<div class="dpg"><div class="card dcard"><button class="back" id="back">← Voltar à lista curta</button>
+ ${htmlE3(i, r, am, fi)}
+ <div class="two">${htmlE4(r)}
+ <div class="dright">${htmlE5(r, keys, vals, mean)}
+ ${htmlE6(i)}
+ ${htmlE7(r)}</div></div></div>
+ <div class="foot2" style="margin-top:8px"><span></span><button class="exb" id="exp">${expIcon()} Exportar lista</button></div></div>`;
+}
+function ligarLista() {
+  const lp = $('listPage');
+  lp.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('#exp')) {
+      doExport();
+      return;
+    }
+    if (t.closest('#back')) {
+      S.detail = null;
+      route();
+      return;
+    }
+    if (t.closest('#ordB')) {
+      S.ordOpen = !S.ordOpen;
+      renderLista();
+      return;
+    }
+    if (t.closest('#o2x')) {
+      S.o2on = false;
+      renderLista();
+      return;
+    }
+    if (t.closest('#o2add')) {
+      S.o2on = true;
+      renderLista();
+      return;
+    }
+    const um = t.closest('[data-unmark]');
+    if (um) {
+      const i = +um.dataset.unmark;
+      S.marked.delete(i);
+      S.open.delete(i);
+      const ev = S.env[S.pos];
+      ev.ids = ev.ids.filter((x) => x !== D[i].id);
+      save();
+      renderLista();
+      toast(D[i].name + ' saiu da lista curta.');
+      return;
+    }
+    const det = t.closest('[data-det]');
+    if (det) {
+      S.detail = +det.dataset.det;
+      route();
+      window.scrollTo(0, 0);
+      return;
+    }
+    const cl = t.closest('[data-close]');
+    if (cl) {
+      S.open.delete(+cl.dataset.close);
+      renderLista();
+      return;
+    }
+    const pt = t.closest('.pt');
+    const tr = t.closest('[data-open]');
+    const i = pt ? +pt.dataset.i : tr ? +tr.dataset.open : null;
+    if (i != null && S.env[S.pos] && S.env[S.pos].ids.includes(D[i].id)) {
+      if (pt) {
+        S.detail = i;
+        route();
+        window.scrollTo(0, 0);
+      } else {
+        S.open.has(i) ? S.open.delete(i) : S.open.add(i);
+        renderLista();
+      }
+    }
+    const lpb = t.closest('[data-lp]');
+    if (lpb) {
+      S.lpts = lpb.dataset.lp;
+      renderLista();
+    }
+  });
+  lp.addEventListener('change', (e) => {
+    const o = e.target.dataset.o;
+    if (!o) return;
+    const n = +o[0],
+      f = o[1];
+    const tgt = n === 1 ? S.o1 : S.o2;
+    if (f === 'k') tgt[0] = e.target.value;
+    else tgt[1] = +e.target.value;
+    renderLista();
+  });
+  lp.addEventListener('input', (e) => {
+    const i = e.target.dataset.obs;
+    if (i == null) return;
+    e.target.style.height = 'auto';
+    e.target.style.height = e.target.scrollHeight + 4 + 'px';
+    setFic(+i, { obs: e.target.value });
+  });
+  document.addEventListener('click', (e) => {
+    if (S.ordOpen && !e.target.closest('.ordw') && location.hash === '#lista') {
+      S.ordOpen = false;
+      renderLista();
+    }
+  });
+}

@@ -1,4 +1,4 @@
-"""Converte os CSV da análise do m2 no ficheiro que a aplicação lê (js/dados.js).
+"""Converte os CSV da análise do m2 no ficheiro que a aplicação lê (dados/dados.js).
 
 Correr só quando os CSV da pasta "dados" mudarem:
     pip install pandas
@@ -96,7 +96,7 @@ t = pd.DataFrame(colunas).astype(object)
 t = t.where(t.notna(), None)
 saida = {"cols": list(t.columns), "rows": t.values.tolist(), "metricas": metricas}
 texto = json.dumps(saida, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-(RAIZ / "js" / "dados.js").write_text("window.DADOS=" + texto + ";\n", encoding="utf-8")
+(DADOS / "dados.js").write_text("window.DADOS=" + texto + ";\n", encoding="utf-8")
 
 campo = jog["posicao_principal"] != "GK"
 print(f"Sem função: {int((funcao.isna() & campo).sum())} jogadores de campo, "

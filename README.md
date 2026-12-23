@@ -9,15 +9,29 @@ Fazer duplo clique em `index.html`. Não precisa de instalação nem de internet
 
 ## Pastas
 
+Cada separador da aplicação tem a sua pasta, e cada vista tem o seu ficheiro, com o mesmo nome que tem no relatório (V1 a V7 e E1 a E7).
+
 | Pasta | O que tem |
 |---|---|
-| `index.html` | A página, com os três separadores |
-| `css/` | O aspeto |
-| `js/app.js` | O funcionamento: filtros, percentis, rendimento, gráficos e lista curta |
-| `js/dados.js` | Os dados que a aplicação lê. **Gerado pelo script, não editar à mão** |
-| `dados/` | Os CSV da análise do m2 |
-| `scripts/preparar_dados.py` | Transforma os CSV em `js/dados.js` |
+| `index.html` | A barra do topo e a lista dos ficheiros a carregar, por ordem |
+| `1_exploracao/` | V1 filtros, V2 dispersão e V3 tabela de trabalho |
+| `2_analise/` | V4 jogadores, V5 radar, V6 valores e percentis e V7 semelhantes |
+| `3_lista_curta/` | E1 candidatos, E2 dispersão, E3 a E7 jogador em detalhe, e a exportação |
+| `comum/` | O que serve mais do que um separador: contas, gráficos, formatação, aspeto comum e arranque |
+| `dados/` | Os CSV da análise do m2 e o `dados.js`, que a aplicação lê. **O `dados.js` é gerado pelo script, não editar à mão** |
+| `scripts/preparar_dados.py` | Transforma os CSV em `dados/dados.js` |
 | `img/` | Imagens |
+
+Dentro da pasta de cada separador:
+
+| Ficheiro | O que tem |
+|---|---|
+| `nome.html.js` | O HTML do separador |
+| `nome.css` | O aspeto do separador |
+| `V1_filtros.js`, `V2_dispersao.js`… | Uma vista por ficheiro |
+| `nome.js` | Junta as vistas do separador |
+
+O HTML está em ficheiros `.html.js` porque, ao abrir a página com duplo clique, o navegador não deixa carregar ficheiros `.html` soltos. As contas do percentil e do rendimento estão em `comum/calculos.js`.
 
 ## Mudar os dados
 
