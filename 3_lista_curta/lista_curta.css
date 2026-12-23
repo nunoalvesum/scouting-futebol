@@ -162,6 +162,17 @@
   border-radius: 6px;
   padding: 2px;
 }
+.why p {
+  padding: 2px 3px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #2f3b36;
+  text-align: justify;
+  white-space: pre-line;
+}
+.why p.auto {
+  color: #7a8591;
+}
 .why textarea:focus {
   outline: none;
   border-color: #a9d6b8;
