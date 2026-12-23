@@ -1,11 +1,15 @@
 /* Separador Exploração: faz as contas uma vez e entrega-as ao resumo e às vistas V1, V2 e V3 */
-const semPos = () => {
-  document.body.classList.toggle('sempos', !S.pos);
-  return !S.pos;
-};
 function renderExplore() {
   renderSide();
-  if (semPos()) return;
+  if (!semPos()) renderVistas();
+  chkScr();
+  fitML();
+}
+function rerender() {
+  save();
+  renderExplore();
+}
+function renderVistas() {
   if (S.sel == null || D[S.sel].pos !== S.pos) {
     const m = [...S.marked].filter((i) => D[i].pos === S.pos);
     if (m.length) S.sel = m[0];
@@ -70,3 +74,9 @@ function ligarExploracao() {
   ligarV2();
   ligarV3();
 }
+window.addEventListener('resize', () => {
+  clearTimeout(ligarExploracao.t);
+  ligarExploracao.t = setTimeout(renderExplore, 150);
+});
+/* Na primeira entrada, o painel dos filtros abre sozinho */
+if (!arrancar({ ligar: ligarExploracao, mostrar: renderExplore })) sdT(true);

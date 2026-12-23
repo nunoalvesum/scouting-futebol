@@ -19,9 +19,5 @@ function fit() {
 window.addEventListener('resize', () => {
   fit();
   chkScr();
-  clearTimeout(fit.t);
-  fit.t = setTimeout(() => {
-    if ((location.hash || '#exploracao') === '#exploracao' && D.length) renderExplore();
-  }, 150);
 });
 fit();

@@ -102,12 +102,6 @@ button {
   object-fit: cover;
   box-shadow: 0 0 0 2px var(--mint);
 }
-.view {
-  display: none;
-}
-.view.on {
-  display: block;
-}
 .f {
   background: #fff;
   border-radius: 10px;

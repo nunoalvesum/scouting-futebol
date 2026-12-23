@@ -78,6 +78,21 @@ function renderV3({ F, keys, R }) {
   $('goList').title = keys.length ? '' : 'Escolha primeiro pelo menos uma métrica';
   return shown;
 }
+/* Ao enviar, guarda-se uma cópia dos filtros e dos pesos. Tudo na lista curta é calculado com essa cópia, mesmo que o Rui continue a explorar. */
+function enviar() {
+  const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
+  S.env[S.pos] = {
+    minMin: S.minMin,
+    cost: S.cost,
+    func: S.func,
+    mets: JSON.parse(JSON.stringify(S.mets[S.pos])),
+    ids: ids.map((i) => D[i].id),
+    data: new Date().toISOString(),
+  };
+  S.open.clear();
+  S.detail = null;
+  save();
+}
 function ligarV3() {
   $('tWork').addEventListener('click', (e) => {
     const th = e.target.closest('th.sort');
@@ -121,10 +136,10 @@ function ligarV3() {
   $('goAna').onclick = () => {
     const m = [...S.marked].filter((i) => D[i].pos === S.pos);
     S.ana = [m[0], m[1] ?? null];
-    location.hash = '#analise';
+    location.href = '../2_analise/analise.html';
   };
   $('goList').onclick = () => {
     enviar();
-    location.hash = '#lista';
+    location.href = '../3_lista_curta/lista_curta.html';
   };
 }

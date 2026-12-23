@@ -1,6 +1,9 @@
 /* Separador Análise: escolhe os jogadores e entrega-os às vistas V4, V5, V6 e V7 */
 function renderAnalise() {
-  if (semPos()) return;
+  if (!semPos()) renderVistas();
+  chkScr();
+}
+function renderVistas() {
   const [a, b] = anaPair();
   if (a == null) {
     $('aCards').innerHTML = '<div class="empty card">Sem jogadores nesta posição.</div>';
@@ -25,3 +28,5 @@ function ligarAnalise() {
   ligarV5();
   ligarV7();
 }
+window.addEventListener('resize', () => requestAnimationFrame(fitRadar));
+arrancar({ ligar: ligarAnalise, mostrar: renderAnalise });

@@ -13,7 +13,7 @@ Cada separador da aplicação tem a sua pasta, e cada vista tem o seu ficheiro, 
 
 | Pasta | O que tem |
 |---|---|
-| `index.html` | A barra do topo e a lista dos ficheiros a carregar, por ordem |
+| `index.html` | A porta de entrada: abre logo a Exploração |
 | `1_exploracao/` | V1 filtros, V2 dispersão e V3 tabela de trabalho |
 | `2_analise/` | V4 jogadores, V5 radar, V6 valores e percentis e V7 semelhantes |
 | `3_lista_curta/` | E1 candidatos, E2 dispersão, E3 a E7 jogador em detalhe, e a exportação |
@@ -26,12 +26,12 @@ Dentro da pasta de cada separador:
 
 | Ficheiro | O que tem |
 |---|---|
-| `nome.html.js` | O HTML do separador |
+| `nome.html` | A página do separador |
 | `nome.css` | O aspeto do separador |
 | `V1_filtros.js`, `V2_dispersao.js`… | Uma vista por ficheiro |
-| `nome.js` | Junta as vistas do separador |
+| `nome.js` | Junta as vistas do separador e arranca a página |
 
-O HTML está em ficheiros `.html.js` porque, ao abrir a página com duplo clique, o navegador não deixa carregar ficheiros `.html` soltos. As contas do percentil e do rendimento estão em `comum/calculos.js`.
+A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas outras. As escolhas passam de uma página para a outra enquanto a janela estiver aberta. As contas do percentil e do rendimento estão em `comum/calculos.js`.
 
 ## Mudar os dados
 

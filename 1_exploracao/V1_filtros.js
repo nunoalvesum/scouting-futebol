@@ -139,7 +139,6 @@ function ligarV1() {
     if (e.target.closest('.fbtn')) sdT(true);
     else if (e.target.closest('#sdX')) sdT(false);
   });
-  window.abrirFiltros = sdT;
   $('fBack').onclick = () => sdT(false);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') sdT(false);

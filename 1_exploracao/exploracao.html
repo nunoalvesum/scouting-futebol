@@ -1,8 +1,22 @@
-/* HTML do separador. Está num ficheiro .js para a página abrir com duplo clique: o navegador não deixa juntar ficheiros .html soltos sem um servidor. */
-document.getElementById('separadores').insertAdjacentHTML(
-  'beforeend',
-  `
-<section class="view" id="v-exploracao"><div class="wrap">
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scouting · Exploração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/comum.css">
+<link rel="stylesheet" href="exploracao.css">
+</head>
+<body>
+<!-- Barra do topo (igual nas três páginas) -->
+<div class="appbar"><div class="logo"><i>◆</i>Scouting</div>
+<nav class="tabs"><a href="exploracao.html" class="on">Exploração</a><a href="../2_analise/analise.html">Análise</a><a href="../3_lista_curta/lista_curta.html">Lista curta</a></nav>
+<div class="user"><span><b>Rui</b> · analista de recrutamento</span><img src="../img/rui.jpg" alt=""></div></div>
+
+<!-- Exploração -->
+<section id="v-exploracao"><div class="wrap">
 <aside class="side"><h3><div><em class="vt">V1</em>Filtros</div><button class="sdx" id="sdX" title="Fechar">×</button></h3>
 <div class="f"><div class="fr"><span>Posição</span></div><select id="fPos"><option value="">Escolher posição…</option><option value="DF">Defesa</option><option value="MF">Médio</option><option value="FW">Avançado</option><option value="GK">Guarda-redes</option></select></div>
 <div class="f" id="fFuncB"><div class="fr"><span>Função</span></div><select id="fFunc"></select><small id="fFuncN"></small></div>
@@ -31,5 +45,28 @@ document.getElementById('separadores').insertAdjacentHTML(
 </div>
 
 </main></div></section>
-`,
-);
+
+<div class="tip" id="tip"></div><div class="toast" id="toast"></div>
+
+<!-- Dados e peças comuns -->
+<script src="../dados/dados.js"></script>
+<script src="../comum/estado.js"></script>
+<script src="../comum/formatar.js"></script>
+<script src="../comum/calculos.js"></script>
+<script src="../comum/metricas.js"></script>
+<script src="../comum/ficha.js"></script>
+<script src="../comum/grafico_dispersao.js"></script>
+<script src="../comum/grafico_radar.js"></script>
+<script src="../comum/ajuste_ecra.js"></script>
+<script src="../comum/arranque.js"></script>
+
+<!-- Vistas deste separador -->
+<script src="V1_filtros.js"></script>
+<script src="V2_dispersao.js"></script>
+<script src="V3_tabela.js"></script>
+<script src="largura_coluna.js"></script>
+
+<!-- Junta as vistas e arranca a página (tem de ser o último) -->
+<script src="exploracao.js"></script>
+</body>
+</html>

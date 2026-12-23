@@ -62,8 +62,6 @@ function ligarV5() {
     guardaMets([...k, e.target.value]);
   };
   try {
-    new ResizeObserver(() => {
-      if (location.hash === '#analise') fitRadar();
-    }).observe(document.getElementById('radar'));
+    new ResizeObserver(fitRadar).observe(document.getElementById('radar'));
   } catch (e) {}
 }

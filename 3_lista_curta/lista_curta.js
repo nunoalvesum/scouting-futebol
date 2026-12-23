@@ -1,19 +1,4 @@
 /* Separador Lista curta: guarda a cópia dos filtros no envio e junta as vistas E1 e E2 ou, no detalhe, E3 a E7 */
-/* Ao enviar, guarda-se uma cópia dos filtros e dos pesos. Tudo na lista curta é calculado com essa cópia, mesmo que o Rui continue a explorar. */
-function enviar() {
-  const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
-  S.env[S.pos] = {
-    minMin: S.minMin,
-    cost: S.cost,
-    func: S.func,
-    mets: JSON.parse(JSON.stringify(S.mets[S.pos])),
-    ids: ids.map((i) => D[i].id),
-    data: new Date().toISOString(),
-  };
-  S.open.clear();
-  S.detail = null;
-  save();
-}
 function comCopia(fn) {
   const e = S.env[S.pos];
   const g = { func: S.func, minMin: S.minMin, cost: S.cost, mets: S.mets[S.pos], marked: S.marked, onlyNV: S.onlyNV };
@@ -42,7 +27,20 @@ const dataEnv = () => {
     ? new Date(e.data).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
     : '—';
 };
+/* Tudo na lista curta é desenhado com a cópia dos filtros feita no envio */
 function renderLista() {
+  if (!S.pos) {
+    const u = Object.entries(S.env).sort((a, b) => (a[1].data < b[1].data ? 1 : -1))[0];
+    if (u) S.pos = u[0];
+  }
+  comCopia(desenhaLista);
+  chkScr();
+  requestAnimationFrame(() => {
+    comCopia(fitLSC);
+    chkScr();
+  });
+}
+function desenhaLista() {
   const pg = $('listPage');
   if (!S.pos) {
     pg.innerHTML =
@@ -138,7 +136,7 @@ function ligarLista() {
     }
     if (t.closest('#back')) {
       S.detail = null;
-      route();
+      renderLista();
       return;
     }
     if (t.closest('#ordB')) {
@@ -171,7 +169,7 @@ function ligarLista() {
     const det = t.closest('[data-det]');
     if (det) {
       S.detail = +det.dataset.det;
-      route();
+      renderLista();
       window.scrollTo(0, 0);
       return;
     }
@@ -187,7 +185,7 @@ function ligarLista() {
     if (i != null && S.env[S.pos] && S.env[S.pos].ids.includes(D[i].id)) {
       if (pt) {
         S.detail = i;
-        route();
+        renderLista();
         window.scrollTo(0, 0);
       } else {
         S.open.has(i) ? S.open.delete(i) : S.open.add(i);
@@ -218,9 +216,14 @@ function ligarLista() {
     setFic(+i, { obs: e.target.value });
   });
   document.addEventListener('click', (e) => {
-    if (S.ordOpen && !e.target.closest('.ordw') && location.hash === '#lista') {
+    if (S.ordOpen && !e.target.closest('.ordw')) {
       S.ordOpen = false;
       renderLista();
     }
   });
 }
+window.addEventListener('resize', () => {
+  requestAnimationFrame(fitDR);
+  requestAnimationFrame(() => comCopia(fitLSC));
+});
+arrancar({ ligar: ligarLista, mostrar: renderLista });

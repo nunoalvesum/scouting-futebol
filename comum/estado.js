@@ -1,5 +1,5 @@
 /* Estado da aplicação: o que o Rui escolheu, o que está guardado no navegador e os atalhos usados em todo o lado */
-const IMG = { R: 'img/pe_direito.png', L: 'img/pe_esquerdo.png', B: 'img/pes_ambos.png' };
+const IMG = { R: '../img/pe_direito.png', L: '../img/pe_esquerdo.png', B: '../img/pes_ambos.png' };
 /* As métricas, as famílias e os pesos vêm dos CSV da análise (ver scripts/preparar_dados.py) */
 const MET = {},
   CAT = {};
@@ -77,7 +77,49 @@ const S = {
   o2: ['value', 1],
   o2on: true,
 };
-/* Cada entrada começa sem escolhas. Só ficam guardadas as listas enviadas e as fichas dos jogadores. */
+/* As escolhas passam de separador para separador, mas só enquanto a janela estiver aberta.
+   Ao abrir de novo ou ao atualizar (F5), a aplicação começa sem escolhas. */
+const PASSA = [
+  'onlyNV',
+  'pos',
+  'func',
+  'minMin',
+  'cost',
+  'top',
+  'mets',
+  'sel',
+  'sort',
+  'sort2',
+  'ana',
+  'ref',
+  'detail',
+  'o1',
+  'o2',
+  'o2on',
+  'lpts',
+];
+function guardaEscolhas() {
+  const o = { marked: [...S.marked], open: [...S.open] };
+  for (const k of PASSA) o[k] = S[k];
+  try {
+    sessionStorage.setItem('scouting2_escolhas', JSON.stringify(o));
+  } catch (e) {}
+}
+function leEscolhas() {
+  S.env = LS.get('env', {});
+  S.fic = LS.get('fic', {});
+  try {
+    const o = JSON.parse(sessionStorage.getItem('scouting2_escolhas'));
+    if (!o) return false;
+    for (const k of PASSA) if (k in o) S[k] = o[k];
+    S.marked = new Set(o.marked);
+    S.open = new Set(o.open);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+/* Só ficam guardadas de vez as listas enviadas e as fichas dos jogadores. */
 const save = () => {
   LS.set('env', S.env);
   LS.set('fic', S.fic);

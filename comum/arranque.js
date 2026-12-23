@@ -1,23 +1,9 @@
-/* Arranque: lê os dados, liga os botões e mostra o separador escolhido. É o último ficheiro a carregar */
-function route() {
-  const v = (location.hash || '#exploracao').slice(1);
-  const ok = ['exploracao', 'analise', 'lista'].includes(v) ? v : 'exploracao';
-  document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === ok));
-  document.querySelectorAll('.view').forEach((x) => x.classList.toggle('on', x.id === 'v-' + ok));
-  if (ok === 'exploracao') renderExplore();
-  else if (ok === 'analise') renderAnalise();
-  else {
-    if (!S.pos) {
-      const u = Object.entries(S.env).sort((a, b) => (a[1].data < b[1].data ? 1 : -1))[0];
-      if (u) S.pos = u[0];
-    }
-    renderLista();
-  }
-}
-function rerender() {
-  save();
-  route();
-}
+/* Arranque de cada página: lê os dados e as escolhas feitas nos outros separadores, liga os botões e desenha as vistas */
+/* Sem posição escolhida, mostra só o aviso para a escolher */
+const semPos = () => {
+  document.body.classList.toggle('sempos', !S.pos);
+  return !S.pos;
+};
 /* Caixa com o nome do jogador ao passar por um ponto (V2 e E2) */
 function ligarDica() {
   const tip = $('tip');
@@ -35,17 +21,8 @@ function ligarDica() {
     tip.style.top = e.clientY / Z + 14 + 'px';
   });
 }
-function ligarTudo() {
-  ligarExploracao();
-  ligarAnalise();
-  ligarLista();
-  ligarDica();
-  window.addEventListener('hashchange', () => {
-    route();
-    window.scrollTo(0, 0);
-  });
-}
-function init() {
+/* Cada separador chama esta função no fim do seu ficheiro, com o que é preciso ligar e desenhar */
+function arrancar({ ligar, mostrar }) {
   const j = window.DADOS;
   if (!j) {
     document.body.insertAdjacentHTML(
@@ -70,46 +47,17 @@ function init() {
       FB[p][m.fam] = (FB[p][m.fam] || 0) + m.w;
     }
   }
-  ligarTudo();
-  route();
-  if ((location.hash || '#exploracao') === '#exploracao') window.abrirFiltros(true);
+  const nav = performance.getEntriesByType('navigation')[0];
+  const continua = !(nav && nav.type === 'reload') && leEscolhas();
+  ligar();
+  ligarDica();
+  mostrar();
+  // carregar no separador onde já se está não faz nada
+  document.querySelector('.tabs a.on').addEventListener('click', (e) => e.preventDefault());
+  window.addEventListener('pagehide', guardaEscolhas);
+  // botão «retroceder» do navegador
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && leEscolhas()) mostrar();
+  });
+  return continua;
 }
-window.addEventListener('resize', () => {
-  if (location.hash === '#lista') requestAnimationFrame(fitDR);
-  if (location.hash === '#analise') {
-    requestAnimationFrame(() => {
-      fitRadar();
-    });
-  }
-});
-['renderExplore', 'renderAnalise', 'renderLista'].forEach((n) => {
-  const f = window[n];
-  window[n] = function () {
-    const r = f.apply(this, arguments);
-    chkScr();
-    return r;
-  };
-});
-{
-  const f = window.renderExplore;
-  window.renderExplore = function () {
-    const r = f.apply(this, arguments);
-    fitML();
-    return r;
-  };
-}
-{
-  const f = window.renderLista;
-  window.renderLista = function () {
-    const r = comCopia(() => f.apply(this, arguments));
-    requestAnimationFrame(() => {
-      comCopia(fitLSC);
-      chkScr();
-    });
-    return r;
-  };
-}
-window.addEventListener('resize', () => {
-  if (location.hash === '#lista') requestAnimationFrame(() => comCopia(fitLSC));
-});
-init();
