@@ -74,3 +74,13 @@ html.mob .legend {
   flex-wrap: wrap;
   gap: 6px;
 }
+.df i {
+  font-style: normal;
+}
+html.mob .df i {
+  display: none;
+}
+html.mob #aTab th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
