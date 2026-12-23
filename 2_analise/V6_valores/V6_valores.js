@@ -2,11 +2,8 @@
 /* Total da época. As percentagens e os rácios não têm total */
 const esperados = ['xG', 'npxG', 'xAG', 'gk_PSxG', 'gk_PSxG+/-'];
 const naEpoca = (i, k) => (MET[k].rate || D[i][k] == null ? '—' : fmt((D[i][k] * D[i].min) / 90, esperados.includes(k) ? 1 : 0));
-/* Percentil em grande e, por baixo, o valor por 90 minutos (ou a percentagem, nas métricas que já o são) */
-function celula(i, k) {
-  if (!MET[k].rate) return cell(i, k).replace('</span>', ' por 90</span>');
-  return MET[k].label.startsWith('%') ? cell(i, k).replace('</span>', '%</span>') : cell(i, k);
-}
+/* A célula é a da V3. Nas métricas que já são percentagens, junta-se o % ao valor */
+const celula = (i, k) => (MET[k].label.startsWith('%') ? cell(i, k).replace('</span>', '%</span>') : cell(i, k));
 /* Com dois jogadores não há coluna para o total da época, que aparece ao passar o rato */
 const comDica = (i, k) => (MET[k].rate ? celula(i, k) : celula(i, k).replace('<td>', `<td title="Na época: ${naEpoca(i, k)}">`));
 function renderV6({ a, b, keys, va, vb }) {
