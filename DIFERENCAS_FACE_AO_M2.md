@@ -27,4 +27,4 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são enviados ao mesmo tempo |
 | O radar aceita até dez métricas | Com mais, os nomes ficam ilegíveis |
 | Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
-| Botão «Limpar tudo» | Pedido do grupo, para voltar ao início |
+| Botões «Limpar métricas» e «Limpar tudo» | Pedido do grupo. O primeiro tira só as métricas, o segundo volta ao início |

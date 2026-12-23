@@ -53,7 +53,7 @@ function filtered(){const P=pool(S.pos);const cmax=costV(S.cost);const mets=S.me
 function renderSide(){$('fPos').value=S.pos||'';$('fMin').value=S.minMin;$('lMin').textContent='≥ '+fint(S.minMin);$('fCost').value=S.cost;const cv=costV(S.cost);$('lCost').textContent=cv===Infinity?'sem limite':'≤ '+fmt(cv,cv<10?1:0)+' M€';
  document.querySelectorAll('#qk button').forEach(b=>b.classList.toggle('on',String(S.top)===b.dataset.n));$('nVal').value=S.top==='all'?'Todos':S.top;
  if(!S.pos){$('nAct').textContent='';$('metList').innerHTML='<div class="mvz">Escolha primeiro a posição.</div>';return}
- const P=pool(S.pos);const mets=S.mets[S.pos];$('nAct').textContent=mets.length+' ativas';
+ const P=pool(S.pos);const mets=S.mets[S.pos];$('nAct').textContent=mets.length+' ativas';$('limparM').disabled=!mets.length;
  $('metList').innerHTML=!mets.length?'<div class="mvz">Ainda não escolheu métricas. Carregue em «+ Adicionar métrica» ou comece pelas sugeridas para esta posição.<button id="sug">Usar as métricas sugeridas</button></div>':mets.map((m,j)=>{const v=P.sorted[m.k]||[];const bins=new Array(12).fill(0);
   const lo=v.length?v[Math.floor(v.length*0.01)]:0,hi=v.length?v[Math.floor(v.length*0.99)-0]:1;const w=(hi-lo)/12||1;v.forEach(x=>{bins[Math.max(0,Math.min(11,Math.floor((x-lo)/w)))]++});const mx=Math.max(1,...bins);
   const thr=m.min>0&&v.length?v[Math.min(v.length-1,Math.floor(v.length*m.min/100))]:-Infinity;const inv=MET[m.k].inv;
@@ -266,6 +266,7 @@ function bind(){$('eOrd').addEventListener('change',e=>{const t=e.target.dataset
  $('nVal').onchange=e=>{const n=parseInt(e.target.value);S.top=isNaN(n)||n<1?'all':n;rerender()};
  $('metList').addEventListener('input',e=>{const j=e.target.dataset.mi;if(j==null)return;S.mets[S.pos][j].min=+e.target.value;e.target.closest('.f').querySelector('em').textContent='≥ '+e.target.value});
  $('metList').addEventListener('change',e=>{const pf=e.target.dataset.pf;if(pf!=null){S.mets[S.pos][pf].f=+e.target.value;rerender();return}if(e.target.dataset.mi!=null)rerender()});
+ $('limparM').onclick=()=>{S.mets[S.pos]=[];S.sort={k:'rend',d:-1};S.sort2=null;rerender()};
  $('limpar').onclick=()=>{S.pos=null;S.mets={DF:[],MF:[],FW:[],GK:[]};S.minMin=900;S.cost=100;S.top=10;S.onlyNV=false;S.marked.clear();S.ana=[null,null];S.sel=null;S.sort={k:'rend',d:-1};S.sort2=null;rerender()};
  $('metList').addEventListener('click',e=>{if(e.target.id==='sug'){S.mets[S.pos]=DEF[S.pos].map(k=>({k,min:0,f:1}));rerender()}});
  $('metList').addEventListener('click',e=>{const j=e.target.dataset.rm;if(j==null)return;S.mets[S.pos].splice(+j,1);if(S.sort.k!=='rend'&&!actK(S.pos).includes(S.sort.k))S.sort={k:'rend',d:-1};rerender()});
