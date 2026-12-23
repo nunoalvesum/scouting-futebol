@@ -2,6 +2,11 @@
 const nvCount = (F, W) => F.length - W.length;
 function renderV2({ F, keys, R, withV, mv, mr, shown }) {
   $('sInfo').textContent = withV.length + ' ' + POSN[S.pos][1] + ' com valor';
+  // o cartão vem antes, porque o espaço que ocupa conta para a altura do gráfico
+  $('selCard').innerHTML =
+    S.sel != null && D[S.sel].pos === S.pos
+      ? `<div class="pc2"><div class="av m" style="width:26px;height:26px;font-size:10px">${ini(D[S.sel].name)}</div><div><b>${esc(D[S.sel].name)}</b><span>${esc(D[S.sel].club)} · ${D[S.sel].age} anos</span></div><div class="st"><div><i>${fint(D[S.sel].min)}</i>min</div><div><i>${D[S.sel].value == null ? '—' : fmt(D[S.sel].value) + ' M€'}</i>valor</div><div><i style="color:#14532D">${rend(S.sel) ?? '—'}</i>rend.</div></div></div>`
+      : '';
   const sct = $('scatter').getBoundingClientRect().top / Z + window.scrollY / Z;
   const tH = document.querySelector('.lcol>.card').getBoundingClientRect().height / Z;
   const sh = Math.round(
@@ -27,10 +32,6 @@ function renderV2({ F, keys, R, withV, mv, mr, shown }) {
     const tc = document.querySelector('.lcol>.card');
     if (tc) $('scCard').style.minHeight = MOB() ? '0' : tc.offsetHeight + 'px';
   });
-  $('selCard').innerHTML =
-    S.sel != null && D[S.sel].pos === S.pos
-      ? `<div class="pc2"><div class="av m" style="width:26px;height:26px;font-size:10px">${ini(D[S.sel].name)}</div><div><b>${esc(D[S.sel].name)}</b><span>${esc(D[S.sel].club)} · ${D[S.sel].age} anos</span></div><div class="st"><div><i>${fint(D[S.sel].min)}</i>min</div><div><i>${D[S.sel].value == null ? '—' : fmt(D[S.sel].value) + ' M€'}</i>valor</div><div><i style="color:#14532D">${rend(S.sel) ?? '—'}</i>rend.</div></div></div>`
-      : '';
 }
 function ligarV2() {
   $('scatter').addEventListener('click', (e) => {
