@@ -15,6 +15,13 @@ const guardaCartoes = (sim) => {
   for (const i of S.ana) if (i != null) setFic(i, { cartoes: sim });
   renderAnalise();
 };
+/* Menu de adicionar métrica: à esquerda as famílias, à direita as métricas da família escolhida */
+let famAberta = null;
+const verFamilia = (f) => {
+  famAberta = f;
+  for (const b of $('aAddFam').children) b.classList.toggle('on', b.dataset.fam === f);
+  for (const l of $('aAddLista').children) l.hidden = l.dataset.de !== f;
+};
 function renderV5({ a, b, keys, va, vb, mean }) {
   const ser = [[va, '#2547A8'], ...(vb ? [[vb, '#8E3FB0']] : [])],
     rm = S.ref ? mean : null;
@@ -27,21 +34,15 @@ function renderV5({ a, b, keys, va, vb, mean }) {
     'Na ficha: ' +
     keys.map((k) => etiqueta(k, MET[k].label, short(k))).join('') +
     (comCartoes(a) ? etiqueta(CARTOES, 'cartões', 'Cartões') : '');
-  const livres = CAT[S.pos].filter((m) => !keys.includes(m.k) && !DISCIPLINA.includes(m.k)),
-    opcao = (k, nome) => `<button data-am="${k}">${nome}</button>`,
-    grupo = (nome, opcoes) => `<div><b>${nome}</b>${opcoes}</div>`;
-  $('aAddLista').innerHTML =
-    [...new Set(livres.map((m) => m.fam))]
-      .map((f) =>
-        grupo(
-          f,
-          livres
-            .filter((m) => m.fam === f)
-            .map((m) => opcao(m.k, m.label))
-            .join(''),
-        ),
-      )
-      .join('') + (comCartoes(a) ? '' : grupo('Disciplina', opcao(CARTOES, 'Cartões amarelos e vermelhos')));
+  const grupos = {};
+  for (const m of CAT[S.pos]) if (!keys.includes(m.k) && !DISCIPLINA.includes(m.k)) (grupos[m.fam] ??= []).push([m.k, m.label]);
+  if (!comCartoes(a)) grupos.Disciplina = [[CARTOES, 'Cartões amarelos e vermelhos']];
+  const familias = Object.keys(grupos);
+  $('aAddFam').innerHTML = familias.map((f) => `<button data-fam="${f}">${f}</button>`).join('');
+  $('aAddLista').innerHTML = familias
+    .map((f) => `<div data-de="${f}">${grupos[f].map(([k, nome]) => `<button data-am="${k}">${nome}</button>`).join('')}</div>`)
+    .join('');
+  verFamilia(familias.includes(famAberta) ? famAberta : familias[0]);
 }
 const guardaMets = (k) => {
   for (const i of S.ana) if (i != null) setFic(i, { k });
@@ -81,6 +82,11 @@ function ligarV5() {
     if (e.key === 'Escape') abrir(false);
   });
   $('aAddMenu').onclick = (e) => {
+    const f = e.target.dataset.fam;
+    if (f) {
+      verFamilia(f);
+      return;
+    }
     const m = e.target.dataset.am;
     if (!m) return;
     abrir(false);
