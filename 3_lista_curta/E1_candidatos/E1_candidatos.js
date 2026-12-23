@@ -39,7 +39,6 @@ const htmlE1 = (L) =>
         rendimento: rv ?? '—',
         valor: r.value == null ? '—' : fmt(r.value) + ' M€',
         nota: notaHTML(i),
-        ficha: on ? fichaResumida(i) : '',
       });
     }).join(''),
   });

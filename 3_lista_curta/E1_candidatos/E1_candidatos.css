@@ -317,26 +317,6 @@ html.mob .lct1 {
   color: #b4442e;
   border: 1px solid #f6cfc5;
 }
-/* cartão aberto, com a ficha resumida dentro */
 .lc {
   flex: none;
-}
-.lc.on {
-  flex-wrap: wrap;
-}
-.lcf {
-  flex: 0 0 100%;
-  padding-top: 4px;
-  border-top: 1px solid var(--line2);
-  cursor: default;
-}
-.lcr {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin-top: 12px;
-  font-size: 12.5px;
-  color: #3b4651;
 }

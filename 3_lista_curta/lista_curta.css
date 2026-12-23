@@ -359,3 +359,81 @@ html.mob .ordp {
 .warn.gk {
   margin: 8px 0 0;
 }
+/* fichas dos candidatos abertos */
+.cards {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.cd {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--yel);
+  border-radius: 14px;
+  padding: 10px 16px 12px;
+}
+.cdt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.cdn {
+  flex: 1;
+  min-width: 150px;
+}
+.cdn b {
+  display: block;
+  font-size: 16px;
+}
+.cdn span,
+.cdv span {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.cdv {
+  text-align: right;
+  line-height: 1.15;
+}
+.cdv b {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+}
+.cda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cdb .mt {
+  margin-top: 5px;
+}
+.cdb .bw {
+  height: 7px;
+  margin-top: 2px;
+}
+.cdb .bf {
+  height: 7px;
+}
+.cdb .mid {
+  height: 13px;
+}
+.cdo .why {
+  margin-top: 8px;
+}
+.un {
+  margin-top: 7px;
+  font-size: 12.5px;
+  color: #3b4651;
+}
+.cards.uma .cdc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+}
+html.mob .cards {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html.mob .cards.uma .cdc {
+  display: block;
+}

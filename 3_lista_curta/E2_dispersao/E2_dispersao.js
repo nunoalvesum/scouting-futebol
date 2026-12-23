@@ -29,7 +29,10 @@ function fitLSC() {
     return;
   }
   const top = (row.getBoundingClientRect().top + scrollY) / Z;
-  const H = Math.max(380, innerHeight / Z - top - 16);
+  // com fichas abertas, a lista e o gráfico encolhem para elas caberem no mesmo ecrã
+  const f = document.querySelector('#listPage .cards');
+  const fichas = f ? f.getBoundingClientRect().height / Z + 14 : 0;
+  const H = Math.max(f ? 300 : 380, innerHeight / Z - top - 16 - fichas);
   row.style.height = H + 'px';
   const card = l.parentNode;
   const leg = card.querySelector('.sleg');
@@ -38,5 +41,12 @@ function fitLSC() {
     card.clientHeight - (l.offsetTop - card.offsetTop) - (leg ? leg.offsetHeight + 10 : 0) - parseFloat(cs.paddingBottom);
   const w = l.clientWidth;
   const [a, b, c, d, hl, all] = S._lsc;
-  l.innerHTML = scatterSVG(a, b, c, d, { w, h: Math.max(260, avail - 4), hl, labels: true, shown: new Set(), all });
+  l.innerHTML = scatterSVG(a, b, c, d, {
+    w,
+    h: Math.max(fichas ? 190 : 260, avail - 4),
+    hl,
+    labels: true,
+    shown: new Set(),
+    all,
+  });
 }
