@@ -27,14 +27,21 @@ function renderV5({ a, b, keys, va, vb, mean }) {
     'Na ficha: ' +
     keys.map((k) => etiqueta(k, MET[k].label, short(k))).join('') +
     (comCartoes(a) ? etiqueta(CARTOES, 'cartões', 'Cartões') : '');
-  const cat = CAT[S.pos].map((m) => [m.k, m.label, m.fam]);
-  $('aAddSel').innerHTML =
-    '<option value="">Escolher métrica…</option>' +
-    cat
-      .filter((m) => !keys.includes(m[0]) && !DISCIPLINA.includes(m[0]))
-      .map((m) => `<option value="${m[0]}">${m[1]}</option>`)
-      .join('') +
-    (comCartoes(a) ? '' : `<option value="${CARTOES}">Cartões amarelos e vermelhos</option>`);
+  const livres = CAT[S.pos].filter((m) => !keys.includes(m.k) && !DISCIPLINA.includes(m.k)),
+    opcao = (k, nome) => `<button data-am="${k}">${nome}</button>`,
+    grupo = (nome, opcoes) => `<div><b>${nome}</b>${opcoes}</div>`;
+  $('aAddLista').innerHTML =
+    [...new Set(livres.map((m) => m.fam))]
+      .map((f) =>
+        grupo(
+          f,
+          livres
+            .filter((m) => m.fam === f)
+            .map((m) => opcao(m.k, m.label))
+            .join(''),
+        ),
+      )
+      .join('') + (comCartoes(a) ? '' : grupo('Disciplina', opcao(CARTOES, 'Cartões amarelos e vermelhos')));
 }
 const guardaMets = (k) => {
   for (const i of S.ana) if (i != null) setFic(i, { k });
@@ -62,14 +69,22 @@ function ligarV5() {
     }
     guardaMets(k);
   });
-  $('aAdd').onclick = () => {
-    const s = $('aAddSel');
-    s.style.display = s.style.display === 'block' ? 'none' : 'block';
+  const abrir = (sim) => {
+    $('aAddMenu').hidden = !sim;
+    $('aAdd').setAttribute('aria-expanded', sim);
   };
-  $('aAddSel').onchange = (e) => {
-    if (!e.target.value) return;
-    if (e.target.value === CARTOES) {
-      e.target.style.display = 'none';
+  $('aAdd').onclick = () => abrir($('aAddMenu').hidden);
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.addw')) abrir(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') abrir(false);
+  });
+  $('aAddMenu').onclick = (e) => {
+    const m = e.target.dataset.am;
+    if (!m) return;
+    abrir(false);
+    if (m === CARTOES) {
       guardaCartoes(true);
       return;
     }
@@ -78,8 +93,7 @@ function ligarV5() {
       toast('No máximo dez métricas na ficha.');
       return;
     }
-    e.target.style.display = 'none';
-    guardaMets([...k, e.target.value]);
+    guardaMets([...k, m]);
   };
   try {
     new ResizeObserver(fitRadar).observe(document.getElementById('radar'));

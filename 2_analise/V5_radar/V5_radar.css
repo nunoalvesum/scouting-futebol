@@ -1,8 +1,5 @@
 /* V5 · radar */
 .addb {
-  align-self: flex-start;
-  display: inline-block;
-  margin-top: 10px;
   border: 2px dashed var(--navy);
   color: var(--navy);
   background: #eef2fb;
@@ -10,4 +7,69 @@
   padding: 8px 16px;
   font-size: 13px;
   font-weight: 700;
+}
+.addb:hover,
+.addb[aria-expanded='true'] {
+  background: #dfe7f9;
+}
+/* menu que abre por cima do botão, sem mexer no radar */
+.addw {
+  position: relative;
+  align-self: flex-start;
+  margin-top: 10px;
+}
+.addm {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: max-content;
+  max-width: min(680px, calc(100vw - 48px));
+  max-height: 68vh;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #d9dfe5;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(16, 30, 40, 0.18);
+  padding: 14px 10px 10px;
+}
+.addm section {
+  columns: 3;
+  column-gap: 10px;
+}
+.addm[hidden] {
+  display: none;
+}
+.addm div {
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+.addm b {
+  display: block;
+  padding: 0 8px 4px;
+  font-size: 11px;
+  color: var(--mut);
+}
+.addm button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+}
+.addm button:hover,
+.addm button:focus-visible {
+  background: #e6f2ea;
+  color: var(--g7);
+}
+html.mob .addm section {
+  columns: 1;
+}
+html.mob .addm {
+  max-height: 40vh;
 }
