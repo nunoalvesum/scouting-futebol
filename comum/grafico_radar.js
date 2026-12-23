@@ -1,4 +1,14 @@
 /* Gráfico de radar, usado na V5 e na E4 */
+/* Parte um nome em linhas com, no máximo, este número de letras (sem partir palavras) */
+function emLinhas(texto, max) {
+  const ls = [];
+  for (const w of texto.split(' ')) {
+    const u = ls.length - 1;
+    if (u >= 0 && (ls[u] + ' ' + w).length <= max) ls[u] += ' ' + w;
+    else ls.push(w);
+  }
+  return ls;
+}
 function radarSVG(keys, series, mean, W = 600, H = 500) {
   const cx = W / 2,
     cy = H / 2,
@@ -41,22 +51,17 @@ function radarSVG(keys, series, mean, W = 600, H = 500) {
     const a = Math.abs(c) < 0.2 ? 'middle' : c > 0 ? 'start' : 'end';
     const ty = Math.abs(c) < 0.2 ? (Math.sin(ang[i]) < 0 ? -6 : 10) : 0;
     const L0 = nar ? short(k) : MET[k].label;
-    let ls = [L0];
-    if (L0.length > 20) {
-      const ws = L0.split(' ');
-      let c = '';
-      ls = [];
-      for (const w of ws) {
-        if (c && (c + ' ' + w).length > 18 && ls.length < 2) {
-          ls.push(c);
-          c = w;
-        } else c = c ? c + ' ' + w : w;
-      }
-      ls.push(c);
-    }
-    const xx = x.toFixed(1);
-    const lab = ls.map((t, j) => `<tspan x="${xx}" dy="${j ? 14 : ty - (ls.length - 1) * 7}">${esc(t)}</tspan>`).join('');
-    s += `<text x="${x}" y="${y + 4}" text-anchor="${a}" font-size="12.5" font-weight="600" fill="#3B4651">${lab}</text>`;
+    // o nome tem de caber entre o eixo e a margem: 7,3 é a largura aproximada de uma letra
+    const espaco = a === 'middle' ? 2 * Math.min(x, W - x) : a === 'start' ? W - x : x;
+    const cabem = Math.floor((espaco - 4) / 7.3);
+    const ls = L0.length > 20 || L0.length > cabem ? emLinhas(L0, Math.min(a === 'middle' ? 26 : 18, cabem)) : [L0];
+    // se ainda assim passar da margem, empurra-se para dentro
+    const larg = Math.max(...ls.map((t) => t.length)) * 7.3;
+    const px = a === 'start' ? Math.min(x, W - larg) : a === 'end' ? Math.max(x, larg) : x;
+    const alto = y + 4 + ty - (ls.length - 1) * 7;
+    const py = Math.max(12, Math.min(alto, H - 5 - (ls.length - 1) * 14));
+    const lab = ls.map((t, j) => `<tspan x="${px.toFixed(1)}" dy="${j ? 14 : 0}">${esc(t)}</tspan>`).join('');
+    s += `<text x="${px}" y="${py}" text-anchor="${a}" font-size="12.5" font-weight="600" fill="#3B4651">${lab}</text>`;
   });
   return s + '</svg>';
 }
