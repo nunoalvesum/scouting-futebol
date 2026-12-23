@@ -45,3 +45,29 @@ html.mob #selCard {
 html.mob .pc2 {
   flex-wrap: wrap;
 }
+/* o cartão tem sempre o mesmo tamanho: um nome ou clube comprido é cortado com reticências */
+html:not(.mob) #scCard h2 {
+  white-space: nowrap;
+}
+html:not(.mob) #selCard {
+  flex: 0 1 356px;
+  min-width: 0;
+}
+.pc2 .quem {
+  flex: 1;
+  min-width: 0;
+}
+.pc2 .quem b,
+.pc2 .quem span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pc2 .av,
+.pc2 .st {
+  flex-shrink: 0;
+}
+.pc2 .st i {
+  white-space: nowrap;
+}
