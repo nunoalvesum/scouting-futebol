@@ -28,7 +28,9 @@ const dataEnv = () => {
     : '—';
 };
 /* Tudo na lista curta é desenhado com a cópia dos filtros feita no envio */
-function renderLista() {
+/* O argumento é o jogador que se acabou de abrir, para a lista rolar até ele ficar todo à vista */
+function renderLista(aberto = null) {
+  const y = document.querySelector('.lcl')?.scrollTop ?? 0;
   if (!S.pos) {
     const u = Object.entries(S.env).sort((a, b) => (a[1].data < b[1].data ? 1 : -1))[0];
     if (u) S.pos = u[0];
@@ -38,6 +40,10 @@ function renderLista() {
   requestAnimationFrame(() => {
     comCopia(fitLSC);
     chkScr();
+    const l = document.querySelector('.lcl');
+    if (!l) return;
+    l.scrollTop = y;
+    if (aberto != null) l.querySelector(`[data-open="${aberto}"]`)?.scrollIntoView({ block: 'nearest' });
   });
 }
 function desenhaLista() {
@@ -96,15 +102,6 @@ function desenhaLista() {
  <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><b>Como se chegou aqui:</b> ${grupo()} com ≥ ${fint(S.minMin)} min${cv === Infinity ? '' : ' e ≤ ' + fmt(cv, cv < 10 ? 1 : 0) + ' M€'}${ftc.length ? ' · ' + ftc.join(', ') : ''} · rendimento = ${rendDesc(S.pos)} · cópia feita no envio, em ${dataEnv()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1(L)}
  ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
- ${
-   S.open.size
-     ? `<div class="cards" style="grid-template-columns:repeat(${Math.min(4, Math.max(2, S.open.size))},minmax(0,1fr))">${L.filter(
-         (i) => S.open.has(i),
-       )
-         .map(cardHTML)
-         .join('')}</div>`
-     : ''
- }
  `;
 }
 /* Jogador em detalhe (E3 a E7) */
@@ -171,12 +168,7 @@ function ligarLista() {
       window.scrollTo(0, 0);
       return;
     }
-    const cl = t.closest('[data-close]');
-    if (cl) {
-      S.open.delete(+cl.dataset.close);
-      renderLista();
-      return;
-    }
+    if (t.closest('.lcf')) return; // dentro da ficha aberta não fecha
     const pt = t.closest('.pt');
     const tr = t.closest('[data-open]');
     const i = pt ? +pt.dataset.i : tr ? +tr.dataset.open : null;
@@ -187,7 +179,7 @@ function ligarLista() {
         window.scrollTo(0, 0);
       } else {
         S.open.has(i) ? S.open.delete(i) : S.open.add(i);
-        renderLista();
+        renderLista(S.open.has(i) ? i : null);
       }
     }
     const lpb = t.closest('[data-lp]');

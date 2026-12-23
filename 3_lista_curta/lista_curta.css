@@ -51,27 +51,6 @@
   gap: 16px;
   align-items: stretch;
 }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 16px;
-}
-.cd {
-  position: relative;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--yel);
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-.tl {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 10px;
-  margin: -4px -4px 6px 0;
-}
 .vd {
   display: inline-flex;
   align-items: center;
@@ -84,45 +63,8 @@
   padding: 4px 9px;
   border: 0;
 }
-.chd {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.chd b {
-  font-size: 17px;
-  display: block;
-}
-.chd span {
-  font-size: 12.5px;
-  color: var(--mut);
-}
-.kv {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 12px 0 8px;
-}
-.kv div {
-  font-size: 11.5px;
-  color: var(--mut);
-  line-height: 1.3;
-}
-.kv i {
-  display: block;
-  font-style: normal;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--ink);
-}
 .mt {
   margin-top: 8px;
-}
-.un {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: #3b4651;
-  line-height: 1.4;
 }
 .dot {
   display: inline-block;
@@ -260,9 +202,6 @@ html.mob .lrow {
 }
 html.mob .lrow > .card {
   overflow-x: auto;
-}
-html.mob .cards {
-  grid-template-columns: minmax(0, 1fr) !important;
 }
 html.mob .foot2 {
   flex-wrap: wrap;

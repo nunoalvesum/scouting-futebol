@@ -9,7 +9,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | V2 Dispersão | Escala logarítmica, medianas, zona verde, anel no selecionado e cartão. Os sem valor ficam numa lista à parte, com o motivo |
 | V3 Tabela | Percentil, valor por 90 minutos e cor. Seleção ligada à V2. Aviso nos guarda-redes |
 | V4 a V7 Análise | Um ou dois jogadores, radar com eixos fixos, tabela com diferenças e cinco semelhantes com custo |
-| E1 a E7 Lista curta | Cartões, dispersão de leitura, ficha com radar, barras, observações e cartões |
+| E1 a E7 Lista curta | Cartões que abrem no próprio lugar, dispersão de leitura, ficha com radar, barras, observações e cartões |
 | Ligação entre as duas dimensões | As métricas e a razão ficam na ficha. Os filtros e os pesos são copiados no envio e a lista não muda se o Rui continuar a explorar |
 | Exportação | Ficheiro HTML com a lista, o gráfico e as fichas |
 
