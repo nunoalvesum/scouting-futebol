@@ -44,7 +44,7 @@ function exportHTML() {
       })
       .join(
         '',
-      )}<div style="font-size:12px;margin-top:8px;color:#3B4651">${fint(r.mp)} jogos (${fint(r.starts)} a titular) · ${fint(r.gls)} golos · ${fint(r.ast)} assistências · ${fint(r.crdy)} amarelos · ${fint(r.crdr)} vermelhos</div><div class="why"><b>Observações</b>${notaHTML(i)}</div></div>`;
+      )}<div style="font-size:12px;margin-top:8px;color:#3B4651">${fint(r.mp)} jogos (${fint(r.starts)} a titular) · ${fint(r.gls)} golos · ${fint(r.ast)} assistências${comCartoes(i) ? ` · ${fint(r.crdy)} amarelos · ${fint(r.crdr)} vermelhos` : ''}</div><div class="why"><b>Observações</b>${notaHTML(i)}</div></div>`;
   };
   return `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Lista curta · ${POSN[S.pos][0]}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>
  <div class="hd"><b>Scouting · Lista curta</b><span>Preparada por Rui (analista de recrutamento) para a reunião com Carlos (diretor desportivo) · época 2024/25</span></div>

@@ -4,6 +4,8 @@ const setFic = (i, o) => {
   S.fic[D[i].id] = { ...fic(i), ...o };
   save();
 };
+/* Os cartões (E7) aparecem na ficha, a não ser que o Rui os retire na Análise */
+const comCartoes = (i) => fic(i).cartoes !== false;
 function radarKeys(i) {
   const pos = D[i].pos;
   const g = fic(i).k;

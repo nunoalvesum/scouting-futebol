@@ -1,8 +1,5 @@
 /* V5 · radar */
 .addb {
-  align-self: flex-start;
-  display: inline-block;
-  margin-top: 10px;
   border: 2px dashed var(--navy);
   color: var(--navy);
   background: #eef2fb;
@@ -10,4 +7,25 @@
   padding: 8px 16px;
   font-size: 13px;
   font-weight: 700;
+}
+.v5b {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 10px;
+}
+.v5c {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3b4651;
+  cursor: pointer;
+}
+.v5c input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--g7);
 }

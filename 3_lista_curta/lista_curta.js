@@ -121,7 +121,7 @@ function detailHTML(i) {
  <div class="two">${htmlE4(r)}
  <div class="dright">${htmlE5(r, keys, vals, mean)}
  ${htmlE6(i)}
- ${htmlE7(r)}</div></div></div>
+ ${comCartoes(i) ? htmlE7(r) : ''}</div></div></div>
  <div class="foot2" style="margin-top:8px"><span></span><button class="exb" id="exp">${expIcon()} Exportar lista</button></div></div>`;
 }
 function ligarLista() {

@@ -17,6 +17,7 @@ function renderV5({ a, b, keys, va, vb, mean }) {
     `<span><i style="background:#2547A8"></i>${esc(D[a].name)}</span>${b != null ? `<span><i style="background:#8E3FB0"></i>${esc(D[b].name)}</span>` : ''}${S.ref ? '<span><i style="background:#F3B562;opacity:.6"></i>Média da posição</span>' : ''}`;
   $('aMets').innerHTML =
     'Na ficha: ' + keys.map((k) => `<span title="Retirar ${MET[k].label}" data-tm="${k}"><i>${short(k)}</i> ×</span>`).join('');
+  $('aCart').checked = comCartoes(a);
   const cat = CAT[S.pos].map((m) => [m.k, m.label, m.fam]);
   $('aAddSel').innerHTML =
     '<option value="">Escolher métrica…</option>' +
@@ -47,6 +48,9 @@ function ligarV5() {
     }
     guardaMets(k);
   });
+  $('aCart').onchange = (e) => {
+    for (const i of S.ana) if (i != null) setFic(i, { cartoes: e.target.checked });
+  };
   $('aAdd').onclick = () => {
     const s = $('aAddSel');
     s.style.display = s.style.display === 'block' ? 'none' : 'block';
