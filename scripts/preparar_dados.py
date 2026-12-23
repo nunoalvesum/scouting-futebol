@@ -59,6 +59,8 @@ FUNCOES_DA_POSICAO = {
     "GK": set(),
 }
 funcao = jog["tm_subposicao"].map(FUNCAO)
+# Os defesas que o Transfermarkt dá como médios ala são os alas das equipas com três centrais: contam como laterais.
+funcao = funcao.mask((jog["posicao_principal"] == "DF") & (funcao == "Médio ala"), "Lateral")
 coerente = [f in FUNCOES_DA_POSICAO[p] for f, p in zip(funcao, jog["posicao_principal"])]
 funcao = funcao.where(coerente)
 
