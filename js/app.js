@@ -59,7 +59,7 @@ const grupo=()=>POSN[S.pos][1]+(S.func?` (só ${FPL[S.func]})`:'');
 /* Filtro opcional: não muda os percentis, que continuam a ser face à posição toda */
 function renderFunc(){const f=$('fFuncB');const on=S.pos&&S.pos!=='GK';f.style.display=on?'':'none';if(!on)return;const P=pool(S.pos),c={};let s=0;for(const i of P.idx){const x=D[i].func;if(x)c[x]=(c[x]||0)+1;else s++}
  $('fFunc').innerHTML='<option value="">Todas</option>'+Object.entries(c).filter(([k,n])=>n>=5||k===S.func).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<option value="${k}" ${k===S.func?'selected':''}>${k} (${n})</option>`).join('');
- $('fFuncN').textContent=S.func?`função atual no Transfermarkt · ${s} sem essa informação ficam de fora`:'opcional · função atual no Transfermarkt'}
+ $('fFuncN').textContent=S.func?`função atual no Transfermarkt · ${s} sem função atribuída ficam de fora`:'opcional · função atual no Transfermarkt'}
 function filtered(){const P=pool(S.pos);const cmax=costV(S.cost);const mets=S.mets[S.pos];
  return P.idx.filter(i=>{if(S.func&&D[i].func!==S.func)return false;const r=D[i];if(S.onlyNV&&r.value!=null)return false;if(r.value!=null&&r.value>cmax)return false;for(const m of mets){if(m.min>0){const p=pctE(i,m.k);if(p==null||p<m.min)return false}}return true})}
 function renderSide(){$('fPos').value=S.pos||'';renderFunc();$('fMin').value=S.minMin;$('lMin').textContent='≥ '+fint(S.minMin);$('fCost').value=S.cost;const cv=costV(S.cost);$('lCost').textContent=cv===Infinity?'sem limite':'≤ '+fmt(cv,cv<10?1:0)+' M€';

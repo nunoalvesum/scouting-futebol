@@ -50,6 +50,18 @@ FUNCAO = {
     "Second Striker": "Segundo avançado", "Centre-Forward": "Ponta de lança",
 }
 
+# Cada posição só aceita as suas funções. Nos outros casos (por exemplo, um defesa no FBref que o
+# Transfermarkt dá como extremo) as duas fontes não concordam e o jogador fica sem função.
+FUNCOES_DA_POSICAO = {
+    "DF": {"Central", "Lateral"},
+    "MF": {"Médio defensivo", "Médio centro", "Médio ofensivo"},
+    "FW": {"Extremo", "Segundo avançado", "Ponta de lança"},
+    "GK": set(),
+}
+funcao = jog["tm_subposicao"].map(FUNCAO)
+coerente = [f in FUNCOES_DA_POSICAO[p] for f, p in zip(funcao, jog["posicao_principal"])]
+funcao = funcao.where(coerente)
+
 colunas = {
     "id": jog["id_jogador"],
     "name": jog["jogador"],
@@ -57,7 +69,7 @@ colunas = {
     "comp": jog["liga"].str.split(n=1).str[1],
     "pos": jog["posicao_principal"],
     "pos2": jog["posicao_secundaria"],
-    "func": jog["tm_subposicao"].map(FUNCAO),
+    "func": funcao,
     "age": jog["idade"],
     "nat": jog["nacionalidade"].str.split().str[-1],
     "mp": jog["MP"],
@@ -84,5 +96,8 @@ saida = {"cols": list(t.columns), "rows": t.values.tolist(), "metricas": metrica
 texto = json.dumps(saida, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 (RAIZ / "js" / "dados.js").write_text("window.DADOS=" + texto + ";\n", encoding="utf-8")
 
+campo = jog["posicao_principal"] != "GK"
+print(f"Sem função: {int((funcao.isna() & campo).sum())} jogadores de campo, "
+      f"{int((funcao.isna() & campo & jog['tm_subposicao'].notna()).sum())} por as fontes não concordarem")
 print(f"{len(t)} jogadores, {t['value'].notna().sum()} com valor de mercado, "
       f"{ {p: len(m) for p, m in metricas.items()} } métricas por posição")
