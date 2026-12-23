@@ -13,30 +13,29 @@ function obsDefault(i) {
   const a = amostra(D[i].min)[0];
   return `Destaca-se em ${minuscula(MET[t[0]].label)} (melhor que ${mq(t[1])}% dos ${POSN[D[i].pos][1]})${ps[1] ? ` e ${minuscula(MET[ps[1][0]].label)} (${ps[1][1]}%)` : ''}. O ponto menos forte é ${minuscula(MET[w[0]].label)} (${w[1]}%). Amostra ${a.toLowerCase()}, com ${fint(D[i].min)} minutos.`;
 }
-function obsShort(i) {
-  const k = radarKeys(i);
-  const ps = k
-    .map((x) => [x, pct(i, x)])
+/* Até dois pontos fortes (acima da média) e o mais fraco, um por linha, com a percentagem à direita */
+function pontosHTML(i) {
+  const ps = radarKeys(i)
+    .map((k) => [k, pct(i, k)])
     .filter((x) => x[1] != null)
     .sort((a, b) => b[1] - a[1]);
   if (!ps.length) return '';
-  const sh = (x) => minuscula(MET[x].label);
-  const t = ps.slice(0, 2).filter((x) => x[1] >= 50),
-    w = ps[ps.length - 1];
+  const fraco = ps[ps.length - 1];
+  const fortes = ps.slice(0, 2).filter((x) => x[1] >= 50 && x !== fraco);
+  const linhaDe = (tipo, seta, dica, [k, p]) =>
+    `<div class="pt2 ${tipo}" title="${dica}: melhor que ${mq(p)}% dos ${POSN[D[i].pos][1]}"><i>${seta}</i><span>${MET[k].label}</span><b>${mq(p)}%</b></div>`;
   return (
-    (t.length ? 'Forte em ' + t.map((x) => sh(x[0]) + ' (' + x[1] + '%)').join(' e ') : 'Sem pontos acima da média') +
-    ' · mais fraco em ' +
-    sh(w[0]) +
-    ' (' +
-    w[1] +
-    '%).'
+    (fortes.length
+      ? fortes.map((x) => linhaDe('forte', '↑', 'Ponto forte', x)).join('')
+      : '<div class="pt2"><i></i><span>Sem pontos acima da média</span></div>') + linhaDe('fraco', '↓', 'Ponto mais fraco', fraco)
   );
 }
 const getObs = (i) => (fic(i).obs || '').trim();
 /* Nota do cartão (E1) e da exportação: a razão do Rui, ou o aviso de que falta, e por baixo os pontos fortes e o mais fraco */
 const notaHTML = (i) => {
   const o = getObs(i);
-  return `<span>${o ? `<i>Rui:</i>${esc(o)}` : `<em class="falta">${analisado(i) ? 'Razão por escrever' : 'Sem análise: razão e métricas por escolher'}</em>`}</span><span>${esc(obsShort(i))}</span>`;
+  const falta = analisado(i) ? 'Razão por escrever' : 'Sem análise: razão e métricas por escolher';
+  return `<div class="nr1">${o ? `<i>Rui:</i>${esc(o)}` : `<em class="falta">${falta}</em>`}</div>${pontosHTML(i)}`;
 };
 /* Só para ler, na ficha resumida e no jogador em detalhe: a razão escreve-se na Análise (V4) */
 const textoObs = (i) => {

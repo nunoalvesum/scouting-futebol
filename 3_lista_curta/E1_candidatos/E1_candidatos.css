@@ -176,12 +176,25 @@ html.mob .lct1 {
 .lobs {
   font-size: 12.5px !important;
 }
-.lobs > span {
-  display: block;
+.lobs .nr1 {
+  margin-bottom: 5px;
 }
-.lobs > span + span {
-  margin-top: 3px;
-  color: #66727e;
+.pt2 {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 6px;
+  align-items: center;
+  padding: 3px 0;
+  border-top: 1px solid var(--line);
+}
+.lobs .pt2 i {
+  margin: 0;
+}
+.lobs .forte :is(i, b) {
+  color: #1f7a4d;
+}
+.lobs .fraco :is(i, b) {
+  color: #b4442e;
 }
 .btc {
   display: flex;
