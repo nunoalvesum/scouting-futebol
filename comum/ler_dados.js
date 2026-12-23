@@ -31,7 +31,7 @@ function leCsv(texto) {
   return linhas.map((l) => Object.fromEntries(nomes.map((n, k) => [n, l[k]])));
 }
 async function buscaCsv(f) {
-  const r = await fetch(PASTA + f);
+  const r = await fetch(PASTA + f, { cache: 'no-cache' });
   if (!r.ok) throw new Error(f);
   return leCsv(await r.text());
 }

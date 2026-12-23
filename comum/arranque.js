@@ -25,7 +25,7 @@ function ligarDica() {
    os que dependem do jogador são moldes, com {{nome}} nos sítios que o .js preenche. */
 const MOLDES = {};
 async function buscaHtml(f) {
-  const r = await fetch(f);
+  const r = await fetch(f, { cache: 'no-cache' });
   if (!r.ok) throw new Error(f);
   return (await r.text()).trimEnd();
 }

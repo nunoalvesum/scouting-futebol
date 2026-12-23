@@ -2,10 +2,8 @@
 /* Total da época. As percentagens e os rácios não têm total */
 const esperados = ['xG', 'npxG', 'xAG', 'gk_PSxG', 'gk_PSxG+/-'];
 const naEpoca = (i, k) => (MET[k].rate || D[i][k] == null ? '—' : fmt((D[i][k] * D[i].min) / 90, esperados.includes(k) ? 1 : 0));
-/* A célula é a da V3. Nas métricas que já são percentagens, junta-se o % ao valor */
-const celula = (i, k) => (MET[k].label.startsWith('%') ? cell(i, k).replace('</span>', '%</span>') : cell(i, k));
 /* Com dois jogadores não há coluna para o total da época, que aparece ao passar o rato */
-const comDica = (i, k) => (MET[k].rate ? celula(i, k) : celula(i, k).replace('<td>', `<td title="Na época: ${naEpoca(i, k)}">`));
+const comDica = (i, k) => (MET[k].rate ? cell(i, k) : cell(i, k).replace('<td>', `<td title="Na época: ${naEpoca(i, k)}">`));
 function renderV6({ a, b, keys, va, vb }) {
   let wa = 0,
     wb = 0,
@@ -29,7 +27,7 @@ function renderV6({ a, b, keys, va, vb }) {
               ? `<span style="color:#2547A8">A +${p1 - p2}</span>`
               : `<span style="color:#8E3FB0">B +${p2 - p1}</span>`
           : '—';
-      return `<tr><td style="font-weight:600">${MET[k].label}</td>${b == null ? `<td class="c nr">${naEpoca(a, k)}</td>${celula(a, k)}` : comDica(a, k) + comDica(b, k) + `<td class="df">${d}</td>`}</tr>`;
+      return `<tr><td style="font-weight:600">${MET[k].label}</td>${b == null ? `<td class="c nr">${naEpoca(a, k)}</td>${cell(a, k)}` : comDica(a, k) + comDica(b, k) + `<td class="df">${d}</td>`}</tr>`;
     })
     .join('');
   const n = keys.length;

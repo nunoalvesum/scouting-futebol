@@ -24,3 +24,53 @@
   font-size: 13.5px;
   font-weight: 700;
 }
+/* a mesma legenda da V3 */
+.legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--mut);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.grad {
+  display: inline-block;
+  width: 120px;
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #f06264, #fff 50%, #4caf68);
+  border: 1px solid #d9dfe5;
+  vertical-align: -1px;
+  margin: 0 6px;
+}
+html.mob .legend {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* legenda igual à da V3 */
+.legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--mut);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.grad {
+  display: inline-block;
+  width: 120px;
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #f06264, #fff 50%, #4caf68);
+  border: 1px solid #d9dfe5;
+  vertical-align: -1px;
+  margin: 0 6px;
+}
+html.mob .legend {
+  flex-wrap: wrap;
+  gap: 6px;
+}
