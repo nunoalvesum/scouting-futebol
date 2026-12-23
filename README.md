@@ -6,7 +6,7 @@ AVI · MEGSI · Universidade do Minho · TP1, Grupo 1
 ## Abrir a aplicação
 
 - **No VS Code:** abrir a pasta, abrir o `index.html` e carregar no ícone do globo, em cima à direita. Não precisa de extensões nem de internet.
-- **No Chrome ou no Edge, a partir do computador:** com a extensão Live Server do VS Code, carregar em «Go Live». Também não precisa de internet.
+- **No Edge:** duplo clique em `abrir_app_no_edge.bat` (Windows, com o Python instalado). Deixar aberta a janela preta enquanto se usa a app. Não precisa de internet.
 - **No site:** https://nunoalvesum.github.io/scouting-futebol/
 
 Com duplo clique no `index.html` não funciona, porque o Chrome e o Edge não deixam ler os CSV nem juntar os `.html` das vistas sem um servidor.
@@ -18,6 +18,7 @@ Cada separador da aplicação tem a sua pasta, e cada vista tem a sua pasta, com
 | Pasta | O que tem |
 |---|---|
 | `index.html` | A porta de entrada: abre logo a Exploração |
+| `abrir_app_no_edge.bat` | Abre a app no Edge, em `localhost` |
 | `1_exploracao/` | V1 filtros, V2 dispersão e V3 tabela de trabalho |
 | `2_analise/` | V4 jogadores, V5 radar, V6 valores e percentis e V7 semelhantes |
 | `3_lista_curta/` | E1 candidatos, E2 dispersão, E3 a E7 jogador em detalhe, e a exportação |
