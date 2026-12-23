@@ -79,8 +79,8 @@ function ligarExploracao() {
     t = setTimeout(renderExplore, 150);
   });
 }
-arrancar({
-  ligar: ligarExploracao,
-  mostrar: renderExplore,
-  primeiraVez: () => sdT(true), // na primeira entrada, o painel dos filtros abre sozinho
-});
+function mostrarExploracao() {
+  renderExplore();
+  if (!S.pos) sdT(true); // sem posição escolhida, os filtros abrem sozinhos
+}
+arrancar({ ligar: ligarExploracao, mostrar: mostrarExploracao });

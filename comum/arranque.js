@@ -29,33 +29,67 @@ async function buscaHtml(f) {
   if (!r.ok) throw new Error(f);
   return (await r.text()).trimEnd();
 }
-/* Espera pelos dados antes de mostrar as vistas, para não aparecerem vazias */
-async function juntaVistas(moldes, dados) {
-  const lugares = [...document.querySelectorAll('[data-vista]')];
-  const [vistas, textos] = await Promise.all([
-    Promise.all(lugares.map((e) => buscaHtml(e.dataset.vista))),
-    Promise.all(moldes.map(buscaHtml)),
-  ]);
-  await dados;
-  lugares.forEach((e, k) => (e.outerHTML = vistas[k]));
-  moldes.forEach((f, k) => (MOLDES[f] = textos[k]));
+/* O que já foi lido (dados e .html das vistas) fica em memória enquanto a janela está aberta, para mudar de separador
+   sem esperar. Ao atualizar a página (F5), volta-se a ler tudo dos ficheiros. */
+const MEMORIA = {
+  le(k) {
+    try {
+      return JSON.parse(sessionStorage.getItem('scouting2_' + k));
+    } catch (e) {
+      return null;
+    }
+  },
+  guarda(k, v) {
+    try {
+      sessionStorage.setItem('scouting2_' + k, JSON.stringify(v));
+    } catch (e) {}
+  },
+  esquece() {
+    for (const k of ['dados', 'html']) sessionStorage.removeItem('scouting2_' + k);
+  },
+};
+/* Os jogadores guardam-se em linhas, sem repetir o nome das colunas, para ocupar menos espaço */
+function guardaDados({ metricas, jogadores }) {
+  const cols = Object.keys(jogadores[0]);
+  MEMORIA.guarda('dados', { metricas, cols, linhas: jogadores.map((r) => cols.map((c) => r[c])) });
+}
+function dadosEmMemoria() {
+  const m = MEMORIA.le('dados');
+  return m && { metricas: m.metricas, jogadores: m.linhas.map((l) => Object.fromEntries(m.cols.map((c, k) => [c, l[k]]))) };
+}
+/* Põe cada vista no seu lugar */
+function juntaVistas(moldes, html) {
+  document.querySelectorAll('[data-vista]').forEach((e) => (e.outerHTML = html[e.dataset.vista]));
+  for (const f of moldes) MOLDES[f] = html[f];
 }
 const molde = (f, v = {}) => MOLDES[f].replace(/\{\{(\w+)\}\}/g, (_, n) => v[n] ?? '');
 const avisoPagina = (t) => document.body.insertAdjacentHTML('beforeend', `<div class="toast" style="display:block">${t}</div>`);
 /* Cada separador chama esta função no fim do seu ficheiro, com o que é preciso ligar e desenhar */
-async function arrancar({ moldes = [], ligar, mostrar, primeiraVez }) {
-  let j;
-  try {
-    const dados = leDados();
-    [j] = await Promise.all([dados, juntaVistas(moldes, dados)]);
-  } catch (e) {
-    avisoPagina(
-      location.protocol === 'file:'
-        ? 'Abra a aplicação com o Live Server do VS Code («Go Live») ou pelo site. Com duplo clique o navegador não deixa ler os dados nem juntar as vistas.'
-        : 'Não foi possível carregar um ficheiro: ' + e.message,
-    );
-    return;
+async function arrancar({ moldes = [], ligar, mostrar }) {
+  const nav = performance.getEntriesByType('navigation')[0];
+  const atualizou = !!nav && nav.type === 'reload';
+  if (atualizou) MEMORIA.esquece();
+  const html = MEMORIA.le('html') || {};
+  const faltam = [...[...document.querySelectorAll('[data-vista]')].map((e) => e.dataset.vista), ...moldes].filter(
+    (f) => !html[f],
+  );
+  let j = dadosEmMemoria();
+  const leu = !j;
+  if (leu || faltam.length) {
+    try {
+      const [d, textos] = await Promise.all([j || leDados(), Promise.all(faltam.map(buscaHtml))]);
+      j = d;
+      faltam.forEach((f, k) => (html[f] = textos[k]));
+    } catch (e) {
+      avisoPagina(
+        location.protocol === 'file:'
+          ? 'Com duplo clique o navegador não deixa ler os dados. Abra a aplicação com o ficheiro abrir_app_no_edge.bat, pelo VS Code ou pelo site.'
+          : 'Não foi possível carregar um ficheiro: ' + e.message,
+      );
+      return;
+    }
   }
+  juntaVistas(moldes, html);
   D = j.jogadores;
   D.forEach((r, i) => (IDX[r.id] = i));
   for (const p in j.metricas) {
@@ -68,15 +102,16 @@ async function arrancar({ moldes = [], ligar, mostrar, primeiraVez }) {
       FB[p][m.fam] = (FB[p][m.fam] || 0) + m.w;
     }
   }
-  const nav = performance.getEntriesByType('navigation')[0];
-  const continua = !(nav && nav.type === 'reload') && leEscolhas();
+  if (!atualizou) leEscolhas();
   ligar();
   ligarDica();
   mostrar();
-  if (!continua && primeiraVez) primeiraVez();
   // carregar no separador onde já se está não faz nada
   document.querySelector('.tabs a.on').addEventListener('click', (e) => e.preventDefault());
   window.addEventListener('pagehide', guardaEscolhas);
+  // guarda no fim, para não atrasar o que se vê
+  if (faltam.length) MEMORIA.guarda('html', html);
+  if (leu) setTimeout(() => guardaDados(j), 50);
   // botão «retroceder» do navegador
   window.addEventListener('pageshow', (e) => {
     if (e.persisted && leEscolhas()) mostrar();

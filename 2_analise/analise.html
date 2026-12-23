@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scouting · Análise</title>
+<!-- Só mostra a página depois de correr tudo até ao #fim, para não piscar ao mudar de separador -->
+<link rel="expect" href="#fim" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../comum/comum.css">
@@ -52,5 +54,6 @@
 
 <!-- Junta as vistas e arranca a página (tem de ser o último) -->
 <script src="analise.js"></script>
+<div id="fim"></div>
 </body>
 </html>

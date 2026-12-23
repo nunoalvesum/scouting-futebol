@@ -37,7 +37,7 @@ Dentro da pasta de cada separador:
 
 Nas vistas que dependem do jogador (V4 e E1 a E7), o `.html` tem nomes entre chavetas, como `{{nome}}`, que o `.js` da vista preenche.
 
-A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas outras. As escolhas passam de uma página para a outra enquanto a janela estiver aberta. As contas do percentil e do rendimento estão em `comum/calculos.js`.
+A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas outras. As escolhas passam de uma página para a outra enquanto a janela estiver aberta. Os dados e o HTML das vistas também ficam em memória, para mudar de separador depressa: depois de mudar um CSV ou um `.html`, atualizar a página com F5. As contas do percentil e do rendimento estão em `comum/calculos.js`.
 
 ## Mudar os dados
 
