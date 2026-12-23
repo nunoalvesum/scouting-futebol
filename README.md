@@ -37,7 +37,7 @@ Dentro da pasta de cada separador:
 
 Nas vistas que dependem do jogador (V4 e E1 a E7), o `.html` tem nomes entre chavetas, como `{{nome}}`, que o `.js` da vista preenche.
 
-A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas outras. As escolhas passam de uma página para a outra enquanto a janela estiver aberta. Os dados e o HTML das vistas também ficam em memória, para mudar de separador depressa: depois de mudar um CSV ou um `.html`, atualizar a página com F5. As contas do percentil e do rendimento estão em `comum/calculos.js`.
+A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas outras. As escolhas mantêm-se ao mudar de página e ao atualizar (F5), enquanto a janela estiver aberta. Os dados e o HTML das vistas também ficam em memória, para mudar de separador depressa: depois de mudar um CSV ou um `.html`, atualizar a página com F5. As contas do percentil e do rendimento estão em `comum/calculos.js`.
 
 ## Mudar os dados
 
@@ -53,7 +53,7 @@ Substituir os CSV da pasta `dados/`, sem mudar os nomes, e atualizar a página.
 - **Função:** filtro opcional (extremo, lateral, ponta de lança…), a partir da subposição do Transfermarkt, que é a atual e não a da época 2024-25. Não muda os percentis nem os pesos, que são sempre por posição.
 - **Qualidade da amostra:** boa (1.800 minutos ou mais), razoável (1.350 a 1.799) e curta (900 a 1.349). Abaixo de 900 há um aviso.
 
-A aplicação abre sempre sem escolhas. As listas curtas enviadas e as fichas dos jogadores ficam guardadas no navegador.
+Numa janela nova, a aplicação abre sem escolhas. As listas curtas enviadas e as fichas dos jogadores ficam guardadas no navegador.
 
 ## Fontes
 

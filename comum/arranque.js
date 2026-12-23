@@ -67,8 +67,7 @@ const avisoPagina = (t) => document.body.insertAdjacentHTML('beforeend', `<div c
 /* Cada separador chama esta função no fim do seu ficheiro, com o que é preciso ligar e desenhar */
 async function arrancar({ moldes = [], ligar, mostrar }) {
   const nav = performance.getEntriesByType('navigation')[0];
-  const atualizou = !!nav && nav.type === 'reload';
-  if (atualizou) MEMORIA.esquece();
+  if (nav && nav.type === 'reload') MEMORIA.esquece();
   const html = MEMORIA.le('html') || {};
   const faltam = [...[...document.querySelectorAll('[data-vista]')].map((e) => e.dataset.vista), ...moldes].filter(
     (f) => !html[f],
@@ -100,7 +99,7 @@ async function arrancar({ moldes = [], ligar, mostrar }) {
       WB[p][m.k] = m.w;
     }
   }
-  if (!atualizou) leEscolhas();
+  leEscolhas();
   ligar();
   ligarDica();
   mostrar();

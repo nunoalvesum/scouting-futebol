@@ -77,29 +77,17 @@ const S = {
   o2: ['value', 1],
   o2on: true,
 };
-/* As escolhas passam de separador para separador, mas só enquanto a janela estiver aberta.
-   Ao abrir de novo ou ao atualizar (F5), a aplicação começa sem escolhas. */
-const PASSA = [
-  'onlyNV',
-  'pos',
-  'func',
-  'minMin',
-  'cost',
-  'top',
-  'mets',
-  'sel',
-  'sort',
-  'sort2',
-  'ana',
-  'ref',
-  'detail',
-  'o1',
-  'o2',
-  'o2on',
-  'lpts',
-];
+/* As escolhas mantêm-se ao mudar de separador e ao atualizar a página (F5), enquanto a janela estiver aberta.
+   Numa janela nova, a aplicação começa sem escolhas. */
+const PASSA = ['onlyNV', 'pos', 'func', 'minMin', 'cost', 'top', 'mets', 'sort', 'sort2', 'ref', 'o1', 'o2', 'o2on', 'lpts'];
+/* Os jogadores guardam-se pelo código e não pela linha, para não se trocarem se os CSV mudarem */
+const codigo = (i) => (i == null ? null : D[i].id);
+const linha = (id) => IDX[id] ?? null;
+const linhas = (ids) => new Set(ids.map(linha).filter((i) => i != null));
 function guardaEscolhas() {
-  const o = { marked: [...S.marked], open: [...S.open] };
+  const o = { marked: [...S.marked].map(codigo), open: [...S.open].map(codigo), ana: S.ana.map(codigo) };
+  o.sel = codigo(S.sel);
+  o.detail = codigo(S.detail);
   for (const k of PASSA) o[k] = S[k];
   try {
     sessionStorage.setItem('scouting2_escolhas', JSON.stringify(o));
@@ -112,8 +100,12 @@ function leEscolhas() {
     const o = JSON.parse(sessionStorage.getItem('scouting2_escolhas'));
     if (!o) return false;
     for (const k of PASSA) if (k in o) S[k] = o[k];
-    S.marked = new Set(o.marked);
-    S.open = new Set(o.open);
+    for (const p in S.mets) S.mets[p] = S.mets[p].filter((m) => CAT[p].some((c) => c.k === m.k));
+    S.marked = linhas(o.marked);
+    S.open = linhas(o.open);
+    S.ana = o.ana.map(linha);
+    S.sel = linha(o.sel);
+    S.detail = linha(o.detail);
     return true;
   } catch (e) {
     return false;
