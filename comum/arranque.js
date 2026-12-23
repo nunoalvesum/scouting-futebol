@@ -42,26 +42,18 @@ const molde = (f, v = {}) => MOLDES[f].replace(/\{\{(\w+)\}\}/g, (_, n) => v[n] 
 const avisoPagina = (t) => document.body.insertAdjacentHTML('beforeend', `<div class="toast" style="display:block">${t}</div>`);
 /* Cada separador chama esta função no fim do seu ficheiro, com o que é preciso ligar e desenhar */
 async function arrancar({ moldes = [], ligar, mostrar, primeiraVez }) {
-  const j = window.DADOS;
-  if (!j) {
-    avisoPagina('Não foi possível carregar os dados (dados/dados.js).');
-    return;
-  }
+  let j;
   try {
-    await juntaVistas(moldes);
+    [j] = await Promise.all([leDados(), juntaVistas(moldes)]);
   } catch (e) {
     avisoPagina(
       location.protocol === 'file:'
-        ? 'Abra a aplicação com o Live Server do VS Code («Go Live») ou pelo site. Com duplo clique o navegador não deixa juntar as vistas.'
-        : 'Não foi possível carregar uma das vistas: ' + e.message,
+        ? 'Abra a aplicação com o Live Server do VS Code («Go Live») ou pelo site. Com duplo clique o navegador não deixa ler os dados nem juntar as vistas.'
+        : 'Não foi possível carregar um ficheiro: ' + e.message,
     );
     return;
   }
-  D = j.rows.map((r) => {
-    const o = {};
-    j.cols.forEach((c, k) => (o[c] = r[k]));
-    return o;
-  });
+  D = j.jogadores;
   D.forEach((r, i) => (IDX[r.id] = i));
   for (const p in j.metricas) {
     CAT[p] = j.metricas[p];

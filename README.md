@@ -8,7 +8,7 @@ AVI · MEGSI · Universidade do Minho · TP1, Grupo 1
 - **No computador:** abrir a pasta no VS Code, abrir o `index.html` e carregar em «Go Live» (extensão Live Server). Não precisa de internet.
 - **No site:** https://nunoalvesum.github.io/scouting-futebol/
 
-Com duplo clique no `index.html` não funciona, porque o navegador não deixa juntar os `.html` das vistas sem um servidor.
+Com duplo clique no `index.html` não funciona, porque o navegador não deixa ler os CSV nem juntar os `.html` das vistas sem um servidor.
 
 ## Pastas
 
@@ -20,9 +20,8 @@ Cada separador da aplicação tem a sua pasta, e cada vista tem a sua pasta, com
 | `1_exploracao/` | V1 filtros, V2 dispersão e V3 tabela de trabalho |
 | `2_analise/` | V4 jogadores, V5 radar, V6 valores e percentis e V7 semelhantes |
 | `3_lista_curta/` | E1 candidatos, E2 dispersão, E3 a E7 jogador em detalhe, e a exportação |
-| `comum/` | O que serve mais do que um separador: contas, gráficos, formatação, aspeto comum e arranque |
-| `dados/` | Os CSV da análise do m2 e o `dados.js`, que a aplicação lê. **O `dados.js` é gerado pelo script, não editar à mão** |
-| `scripts/preparar_dados.py` | Transforma os CSV em `dados/dados.js` |
+| `comum/` | O que serve mais do que um separador: leitura dos CSV, contas, gráficos, formatação, aspeto comum e arranque |
+| `dados/` | Os CSV que saem dos notebooks da análise. A aplicação lê-os diretamente |
 | `img/` | Imagens |
 
 Dentro da pasta de cada separador:
@@ -40,9 +39,7 @@ A barra do topo repete-se nas três páginas: se mudar numa, tem de mudar nas ou
 
 ## Mudar os dados
 
-1. Substituir os ficheiros da pasta `dados/`, sem mudar os nomes.
-2. Correr `pip install pandas` (só da primeira vez) e `python scripts/preparar_dados.py`.
-3. Atualizar a página.
+Substituir os CSV da pasta `dados/`, sem mudar os nomes, e atualizar a página.
 
 ## Como se calcula
 

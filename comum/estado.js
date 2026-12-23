@@ -1,6 +1,6 @@
 /* Estado da aplicação: o que o Rui escolheu, o que está guardado no navegador e os atalhos usados em todo o lado */
 const IMG = { R: '../img/pe_direito.png', L: '../img/pe_esquerdo.png', B: '../img/pes_ambos.png' };
-/* As métricas, as famílias e os pesos vêm dos CSV da análise (ver scripts/preparar_dados.py) */
+/* As métricas, as famílias e os pesos vêm dos CSV da análise (ver comum/ler_dados.js) */
 const MET = {},
   CAT = {};
 const DEF = {
