@@ -53,9 +53,7 @@ const meanPct = (pos, k) => {
 const actK = (pos) => S.mets[pos].map((m) => m.k);
 /* Rendimento = média ponderada dos percentis. As métricas sem valor ficam de fora e o peso delas reparte-se pelas outras. */
 const WB = {};
-const FNOME = { 0: 'não conta', 0.5: 'metade', 1: 'normal', 1.5: '1,5 vezes', 2: 'dobro', 3: 'triplo' };
-const FORD = [0, 0.5, 1, 1.5, 2, 3];
-/* Peso de uma métrica: o que o grupo definiu no CSV para a posição, vezes a importância escolhida pelo Rui */
+/* Peso de uma métrica: o que o grupo definiu no CSV para a posição, vezes o fator que resulta da percentagem escrita pelo Rui (1 se não mexeu) */
 function peso(pos, k) {
   const m = S.mets[pos].find((x) => x.k === k);
   return WB[pos][k] * (m ? (m.f ?? 1) : 1);
@@ -85,6 +83,18 @@ const quota = (pos, k) => {
   const t = actK(pos).reduce((a, x) => a + peso(pos, x), 0);
   return t ? (peso(pos, k) / t) * 100 : 0;
 };
+/* Percentagem que a métrica teria com os pesos do grupo, entre as métricas ativas */
+const quotaGrupo = (pos, k) => {
+  const t = actK(pos).reduce((a, x) => a + WB[pos][x], 0);
+  return t ? (WB[pos][k] / t) * 100 : 0;
+};
+/* O Rui escreve a percentagem de uma métrica; as outras repartem o resto na proporção que já tinham */
+function mudaQuota(pos, k, q) {
+  const outras = actK(pos).reduce((a, x) => (x === k ? a : a + peso(pos, x)), 0);
+  if (!outras) return;
+  const t = Math.max(0, Math.min(95, q)) / 100;
+  S.mets[pos].find((x) => x.k === k).f = (t * outras) / ((1 - t) * WB[pos][k]);
+}
 const rendDesc = (pos) =>
   `média ponderada dos percentis em ${actK(pos).length} métricas da posição` +
   (S.mets[pos].some((m) => (m.f ?? 1) !== 1) ? ' (pesos alterados pelo Rui)' : '');

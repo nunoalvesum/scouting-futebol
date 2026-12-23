@@ -276,15 +276,40 @@ html.mob .side {
   font-size: 11px;
   color: var(--mut);
 }
-.pw b {
-  color: var(--g7);
-}
-.f .pw select {
-  width: auto;
-  margin: 0;
-  padding: 2px 5px;
-  font-size: 11px;
+.pn {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 3px;
+  padding: 1px 6px;
+  border: 1px solid #cfd8d3;
   border-radius: 6px;
+  color: var(--g7);
+  font-weight: 700;
+  cursor: text;
+}
+.pn:hover,
+.pn:focus-within {
+  border-color: var(--g7);
+}
+.f .pn input {
+  width: 19px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: right;
+}
+.pg button {
+  margin-left: 4px;
+  padding: 0 3px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--g7);
+  cursor: pointer;
 }
 .addm.rp {
   border-style: solid;

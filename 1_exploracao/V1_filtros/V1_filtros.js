@@ -1,4 +1,4 @@
-/* V1 · Filtros: posição, função, minutos, custo, métricas, importância e ordenação */
+/* V1 · Filtros: posição, função, minutos, custo, métricas, pesos e ordenação */
 /* Filtro opcional: não muda os percentis, que continuam a ser face à posição toda */
 function renderFunc() {
   const f = $('fFuncB');
@@ -61,11 +61,11 @@ function renderSide() {
       return `<i style="height:${3 + (b / mx) * 23}px;background:${on ? '#3E9A68' : '#DDE3E8'}"></i>`;
     })
     .join('')}</div>
-  <input type="range" min="0" max="95" step="5" value="${m.min}" data-mi="${j}" title="Arraste para definir o percentil mínimo"></div><div class="pw"><span>conta <b>${fmt(quota(S.pos, m.k), 0)}%</b></span><label>Importância <select data-pf="${j}" title="Normal é o peso definido pelo grupo">${FORD.map(
-    (f) => [f, FNOME[f]],
-  )
-    .map(([f, n]) => `<option value="${f}" ${+f === (m.f ?? 1) ? 'selected' : ''}>${n}</option>`)
-    .join('')}</select></label></div></div>`;
+  <input type="range" min="0" max="95" step="5" value="${m.min}" data-mi="${j}" title="Arraste para definir o percentil mínimo"></div><div class="pw"><label>conta <span class="pn"><input type="text" inputmode="numeric" maxlength="3" data-pf="${j}" value="${fmt(quota(S.pos, m.k), 0)}" ${mets.length < 2 ? 'disabled' : ''} title="Clique para mudar o peso (0 a 95). As outras métricas ajustam-se para somar 100%" aria-label="Peso de ${MET[m.k].label}, em percentagem">%</span></label>${
+            (m.f ?? 1) !== 1
+              ? `<span class="pg">grupo ${fmt(quotaGrupo(S.pos, m.k), 0)}%<button data-rp="${j}" title="Voltar ao peso do grupo" aria-label="Voltar ao peso do grupo">↺</button></span>`
+              : ''
+          }</div></div>`;
         })
         .join('');
   const cat = CAT[S.pos].map((m) => [m.k, m.label, m.fam]);
@@ -192,8 +192,16 @@ function ligarV1() {
   $('metList').addEventListener('change', (e) => {
     const pf = e.target.dataset.pf;
     if (pf != null) {
-      S.mets[S.pos][pf].f = +e.target.value;
-      rerender();
+      const q = parseInt(e.target.value);
+      const k = S.mets[S.pos][pf].k;
+      // se não for um número ou for o mesmo, fica como estava
+      if (!isNaN(q) && q !== Math.round(quota(S.pos, k))) mudaQuota(S.pos, k, q);
+      // espera pelo clique que tirou o cursor da caixa e, se foi noutra percentagem, deixa o cursor lá
+      setTimeout(() => {
+        const n = document.activeElement?.dataset?.pf;
+        rerender();
+        if (n != null) $('metList').querySelector(`[data-pf="${n}"]`)?.focus();
+      }, 150);
       return;
     }
     if (e.target.dataset.mi != null) rerender();
@@ -224,6 +232,18 @@ function ligarV1() {
       S.mets[S.pos] = DEF[S.pos].map((k) => ({ k, min: 0, f: 1 }));
       rerender();
     }
+  });
+  $('metList').addEventListener('focusin', (e) => {
+    if (e.target.dataset.pf != null) e.target.select();
+  });
+  $('metList').addEventListener('keydown', (e) => {
+    if (e.target.dataset.pf != null && e.key === 'Enter') e.target.blur();
+  });
+  $('metList').addEventListener('click', (e) => {
+    const j = e.target.dataset.rp;
+    if (j == null) return;
+    S.mets[S.pos][j].f = 1;
+    rerender();
   });
   $('metList').addEventListener('click', (e) => {
     const j = e.target.dataset.rm;
