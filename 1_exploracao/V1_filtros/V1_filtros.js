@@ -7,11 +7,9 @@ function renderFunc() {
   if (!on) return;
   const P = pool(S.pos),
     c = {};
-  let s = 0;
   for (const i of P.idx) {
     const x = D[i].func;
     if (x) c[x] = (c[x] || 0) + 1;
-    else s++;
   }
   $('fFunc').innerHTML =
     '<option value="">Todas</option>' +
@@ -20,9 +18,6 @@ function renderFunc() {
       .sort((a, b) => b[1] - a[1])
       .map(([k, n]) => `<option value="${k}" ${k === S.func ? 'selected' : ''}>${k} (${n})</option>`)
       .join('');
-  $('fFuncN').textContent = S.func
-    ? `função atual no Transfermarkt · ${s} sem função atribuída ficam de fora`
-    : 'opcional · função atual no Transfermarkt';
 }
 function renderSide() {
   $('fPos').value = S.pos || '';
