@@ -727,3 +727,44 @@ html.mob .k span {
 .ini p {
   margin-bottom: 12px;
 }
+/* Transição suave ao mudar de separador: a barra do topo fica parada e o conteúdo muda aos poucos.
+   Nos navegadores que não a conhecem, a página muda como antes. */
+@view-transition {
+  navigation: auto;
+  types: separador;
+}
+html:active-view-transition-type(separador) .appbar {
+  view-transition-name: barra;
+}
+/* na Lista curta, estas partes só se animam em separado ao abrir a ficha */
+html:active-view-transition-type(separador) :is(.lrow > .card, .cd) {
+  view-transition-name: none !important;
+}
+html:active-view-transition-type(separador)::view-transition-group(*),
+html:active-view-transition-type(separador)::view-transition-old(barra),
+html:active-view-transition-type(separador)::view-transition-new(barra) {
+  animation-duration: 0.3s;
+}
+html:active-view-transition-type(separador)::view-transition-old(root) {
+  animation: separador-sai 0.14s ease-in both;
+}
+html:active-view-transition-type(separador)::view-transition-new(root) {
+  animation: separador-entra 0.3s 0.08s ease-out both;
+}
+@keyframes separador-sai {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes separador-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* quem pediu menos movimento no computador não vê a transição */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
