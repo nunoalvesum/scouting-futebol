@@ -48,10 +48,11 @@ function ajustaLista(y, aberto) {
   l.scrollTop = y;
   if (aberto != null && !MOB()) l.querySelector(`[data-open="${aberto}"]`)?.scrollIntoView({ block: 'nearest' });
 }
-/* Abrir e fechar fichas com uma transição: a lista e o gráfico mudam de tamanho enquanto a ficha sobe ou desce */
+/* Abrir, trocar e fechar a ficha com uma transição: a lista e o gráfico mudam de tamanho enquanto a ficha sobe ou desce */
 function abreFecha(i) {
   const abre = !S.open.has(i);
-  abre ? S.open.add(i) : S.open.delete(i);
+  S.open.clear(); // só uma ficha aberta de cada vez
+  if (abre) S.open.add(i);
   const fim = () => {
     // no telemóvel não cabe tudo no ecrã, por isso a página vai até à ficha
     if (abre && MOB())
@@ -60,7 +61,7 @@ function abreFecha(i) {
   if (!document.startViewTransition || MOB() || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     renderLista(i);
     fim();
-  } else document.startViewTransition(() => renderLista(i));
+  } else document.startViewTransition(() => renderLista(i)).ready.catch(() => {}); // cliques seguidos saltam a transição anterior
 }
 function desenhaLista() {
   const pg = $('listPage');
@@ -118,7 +119,7 @@ function desenhaLista() {
  <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><b>Como se chegou aqui:</b> ${grupo()} com ≥ ${fint(S.minMin)} min${cv === Infinity ? '' : ' e ≤ ' + fmt(cv, cv < 10 ? 1 : 0) + ' M€'}${ftc.length ? ' · ' + ftc.join(', ') : ''} · rendimento = ${rendDesc(S.pos)} · cópia feita no envio, em ${dataEnv()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1(L)}
  ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
- ${fichasAbertas(L)}
+ ${fichaAberta(L)}
  `;
 }
 /* Jogador em detalhe (E3 a E7) */

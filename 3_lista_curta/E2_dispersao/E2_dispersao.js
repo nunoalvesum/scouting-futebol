@@ -29,7 +29,7 @@ function fitLSC() {
     return;
   }
   const top = (row.getBoundingClientRect().top + scrollY) / Z;
-  // com fichas abertas, a lista e o gráfico encolhem para elas caberem no mesmo ecrã
+  // com uma ficha aberta, a lista e o gráfico encolhem para ela caber no mesmo ecrã
   const f = document.querySelector('#listPage .cards');
   const fichas = f ? f.getBoundingClientRect().height / Z + 14 : 0;
   const H = Math.max(f ? 300 : 380, innerHeight / Z - top - 16 - fichas);

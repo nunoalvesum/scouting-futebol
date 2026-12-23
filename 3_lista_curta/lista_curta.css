@@ -359,10 +359,8 @@ html.mob .ordp {
 .warn.gk {
   margin: 8px 0 0;
 }
-/* fichas dos candidatos abertos */
+/* ficha do candidato aberto */
 .cards {
-  display: grid;
-  gap: 14px;
   margin-top: 14px;
 }
 .cd {
@@ -426,18 +424,15 @@ html.mob .ordp {
   font-size: 12.5px;
   color: #3b4651;
 }
-.cards.uma .cdc {
+.cdc {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 24px;
 }
-html.mob .cards {
-  grid-template-columns: minmax(0, 1fr) !important;
-}
-html.mob .cards.uma .cdc {
+html.mob .cdc {
   display: block;
 }
-/* transição ao abrir e fechar fichas */
+/* transição ao abrir, trocar e fechar a ficha */
 .lrow > .card:first-child {
   view-transition-name: lista;
 }
@@ -445,7 +440,7 @@ html.mob .cards.uma .cdc {
   view-transition-name: grafico;
 }
 .cd {
-  view-transition-class: ficha;
+  view-transition-name: ficha;
 }
 ::view-transition-group(*),
 ::view-transition-old(*),
@@ -468,10 +463,10 @@ html.mob .cards.uma .cdc {
   object-position: top;
   overflow: clip;
 }
-::view-transition-new(.ficha):only-child {
+::view-transition-new(ficha):only-child {
   animation-name: ficha-sobe;
 }
-::view-transition-old(.ficha):only-child {
+::view-transition-old(ficha):only-child {
   animation-name: ficha-desce;
 }
 @keyframes ficha-sobe {

@@ -102,7 +102,7 @@ function leEscolhas() {
     for (const k of PASSA) if (k in o) S[k] = o[k];
     for (const p in S.mets) S.mets[p] = S.mets[p].filter((m) => CAT[p].some((c) => c.k === m.k));
     S.marked = linhas(o.marked);
-    S.open = linhas(o.open);
+    S.open = linhas(o.open.slice(-1));
     S.ana = o.ana.map(linha);
     S.sel = linha(o.sel);
     S.detail = linha(o.detail);
