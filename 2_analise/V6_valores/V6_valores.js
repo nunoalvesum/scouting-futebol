@@ -9,7 +9,22 @@ const apelidos = (a, b) => {
   const u = [a, b].map((i) => D[i].name.split(' ').pop());
   return (u[0] === u[1] ? [a, b].map((i) => D[i].name) : u).map(esc);
 };
-function renderV6({ a, b, keys }) {
+/* Resumo da comparação: em quantas métricas cada um é melhor e a soma dos percentis (só as métricas que os dois têm) */
+function resumoV6(va, vb) {
+  const pares = va.map((p, j) => [p, vb[j]]).filter(([p, q]) => p != null && q != null);
+  const soma = (l) => pares.reduce((t, p) => t + p[l], 0);
+  const linha = (nome, x, y, de = '') =>
+    `<tr class="sum"><td style="font-weight:600">${nome}</td><td class="c"><b style="color:#2547A8">${x}</b>${de}</td><td class="c"><b style="color:#C2500A">${y}</b>${de}</td></tr>`;
+  return (
+    linha(
+      'Métricas em que é melhor',
+      pares.filter(([p, q]) => p > q).length,
+      pares.filter(([p, q]) => q > p).length,
+      `/${pares.length}`,
+    ) + linha('Soma dos percentis', soma(0), soma(1))
+  );
+}
+function renderV6({ a, b, keys, va, vb }) {
   const [na, nb] = b == null ? [] : apelidos(a, b);
   const rows = keys
     .map(
@@ -21,5 +36,5 @@ function renderV6({ a, b, keys }) {
     b == null
       ? '<th class="c">Na época</th><th class="c">Percentil</th>'
       : `<th class="c"><span style="color:#2547A8">●</span> ${na}</th><th class="c"><span style="color:#C2500A">■</span> ${nb}</th>`
-  }</tr></thead><tbody>${rows}</tbody>`;
+  }</tr></thead><tbody>${rows}${b == null ? '' : resumoV6(va, vb)}</tbody>`;
 }
