@@ -41,6 +41,15 @@ for pos, g in pesos.groupby("posicao"):
         for m in g.itertuples()
     ]
 
+# Função de cada jogador, a partir da subposição do Transfermarkt. É a atual (2026) e não a da época 2024-25.
+FUNCAO = {
+    "Centre-Back": "Central", "Left-Back": "Lateral", "Right-Back": "Lateral",
+    "Defensive Midfield": "Médio defensivo", "Central Midfield": "Médio centro", "Attacking Midfield": "Médio ofensivo",
+    "Left Midfield": "Médio ala", "Right Midfield": "Médio ala",
+    "Left Winger": "Extremo", "Right Winger": "Extremo",
+    "Second Striker": "Segundo avançado", "Centre-Forward": "Ponta de lança",
+}
+
 colunas = {
     "id": jog["id_jogador"],
     "name": jog["jogador"],
@@ -48,6 +57,7 @@ colunas = {
     "comp": jog["liga"].str.split(n=1).str[1],
     "pos": jog["posicao_principal"],
     "pos2": jog["posicao_secundaria"],
+    "func": jog["tm_subposicao"].map(FUNCAO),
     "age": jog["idade"],
     "nat": jog["nacionalidade"].str.split().str[-1],
     "mp": jog["MP"],

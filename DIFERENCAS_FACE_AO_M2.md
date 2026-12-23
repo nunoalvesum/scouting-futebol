@@ -29,3 +29,4 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
 | Botões «Limpar métricas» e «Limpar critérios» | Pedido do grupo. O primeiro tira só as métricas, o segundo volta ao início |
 | Com poucas métricas ativas, o peso de cada família mantém a proporção definida pelo grupo | O m2 não dizia como repartir os pesos quando só algumas métricas estão ativas. Sem isto, uma família com mais métricas ativas pesava mais do que o previsto |
+| Filtro opcional por função (extremo, lateral, ponta de lança…) | O m2 só separava quatro posições, e um clube procura, por exemplo, um extremo. A função é a atual do Transfermarkt (2026) e falta em 174 jogadores. Os percentis e os pesos continuam a ser por posição |
