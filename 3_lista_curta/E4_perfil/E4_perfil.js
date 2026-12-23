@@ -1,7 +1,10 @@
 /* E4 · Perfil face à média da posição (radar) */
-const htmlE4 = (r) =>
+const htmlE4 = (i, r) =>
   molde('E4_perfil/E4_perfil.html', {
     nome: esc(r.name),
+    aviso: analisado(i)
+      ? ''
+      : '<div class="warn e4a">Métricas por escolher: o jogador não passou pela Análise, por isso aparecem as dos filtros.</div>',
   });
 function fitDR() {
   const el = $('dRadar');

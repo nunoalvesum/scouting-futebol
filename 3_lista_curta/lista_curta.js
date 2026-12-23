@@ -118,7 +118,7 @@ function detailHTML(i) {
   S._dr = [keys, [[vals, '#2547A8']], mean];
   return `<div class="dpg"><div class="card dcard"><button class="back" id="back">← Voltar à lista curta</button>
  ${htmlE3(i, r, am, fi)}
- <div class="two">${htmlE4(r)}
+ <div class="two">${htmlE4(i, r)}
  <div class="dright">${htmlE5(r, keys, vals, mean)}
  ${htmlE6(i)}
  ${comCartoes(i) ? htmlE7(r) : ''}</div></div></div>

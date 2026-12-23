@@ -74,6 +74,13 @@ function rendX(i) {
   return b > 0 ? a / b : null;
 }
 const rend = (i) => rd(rendX(i));
+/* Quando falta alguma métrica a um jogador (por exemplo, % de remates à baliza sem remates), diz quantas entraram no rendimento. Se não faltar, fica vazio */
+function entraram(i) {
+  const pos = D[i].pos,
+    ks = actK(pos).filter((k) => peso(pos, k) > 0),
+    n = ks.filter((k) => pctE(i, k) != null).length;
+  return n < ks.length ? `${n} de ${ks.length} métricas` : '';
+}
 const quota = (pos, k) => {
   const t = actK(pos).reduce((a, x) => a + peso(pos, x), 0);
   return t ? (peso(pos, k) / t) * 100 : 0;

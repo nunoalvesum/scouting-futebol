@@ -5,7 +5,7 @@ function cardHTML(i) {
   const am = amostra(r.min);
   return `<div class="cd"><div class="tl"><button class="vd" data-det="${i}">⤢ Ver em detalhe</button><button class="xx" data-close="${i}" title="Fechar">×</button></div>
  <div class="chd"><div class="av m" style="width:52px;height:52px;font-size:17px">${ini(r.name)}</div><div><b>${esc(r.name)}</b><span>${esc(r.club)} · ${r.age} anos · ${posTxt(i)}</span></div></div>
- <div class="kv"><div><i>${r.value == null ? '—' : fmt(r.value) + ' M€'}</i>valor de mercado</div><div><i style="color:#1F6B42">${rend(i) ?? '—'}</i>rendimento <small style="display:block">(médio da posição: ${Math.round(median(pool(r.pos).idx.map((j) => rend(j))) ?? 0)})</small></div></div>
+ <div class="kv"><div><i>${r.value == null ? '—' : fmt(r.value) + ' M€'}</i>valor de mercado</div><div><i style="color:#1F6B42">${rend(i) ?? '—'}</i>rendimento <small style="display:block">(médio da posição: ${Math.round(median(pool(r.pos).idx.map((j) => rend(j))) ?? 0)})${entraram(i) && ` · ${entraram(i)}`}</small></div></div>
  ${k
    .map((x) => {
      const p = pct(i, x);

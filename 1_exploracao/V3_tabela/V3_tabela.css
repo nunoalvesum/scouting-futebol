@@ -225,3 +225,8 @@ html.mob .rsz::after {
 #tWork tbody tr {
   transition: background 0.15s;
 }
+/* quantas métricas entraram no rendimento, quando falta alguma: fica visível mesmo com a tabela apertada */
+.main .pill span.ent {
+  display: block;
+  white-space: nowrap;
+}

@@ -9,6 +9,7 @@ function renderVistas() {
     $('aCards').innerHTML = '<div class="empty card">Sem jogadores nesta posição.</div>';
     return;
   }
+  for (const i of [a, b]) if (i != null && !fic(i).visto) setFic(i, { visto: true });
   const keys = radarKeys(a);
   const P = pool(S.pos);
   $('aTitle').textContent = `Análise · ${D[a].name}${b != null ? ' e ' + D[b].name : ''}`;

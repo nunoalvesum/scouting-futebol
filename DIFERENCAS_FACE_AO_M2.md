@@ -33,3 +33,5 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | A V6 mostra também o total da época, ao lado do percentil e do valor por 90 minutos | Só com o percentil, «Golos 83» podia ler-se como 83 golos |
 | A V7 só mostra semelhantes que não custam mais do que o próprio jogador | O m1 fala em encontrar alternativas mais baratas a um jogador de perfil semelhante |
 | As observações (E6) são só para ler na lista curta; escrevem-se na Análise (V4) | No m2 eram editáveis na E6 antes da reunião. Na lista curta o que está à vista é o que se mostra ao Carlos |
+| Os cartões (E7) aparecem na ficha por omissão, e o Rui pode retirá-los na Análise | O m2 dizia que o Rui os podia ou não acrescentar |
+| A razão e as métricas da ficha não são copiadas no envio, só os filtros e os pesos | A razão só se escreve na Análise, e assim o Rui pode corrigi-la antes da reunião |

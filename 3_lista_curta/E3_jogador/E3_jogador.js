@@ -12,6 +12,7 @@ const htmlE3 = (i, r, am, fi) =>
       : '',
     valor: r.value == null ? '—' : fmt(r.value) + ' M€',
     rendimento: rend(i) ?? '—',
+    entraram: entraram(i) && ` · ${entraram(i)}`,
     medio: Math.round(median(pool(r.pos).idx.map((j) => rend(j))) ?? 0),
     cor: am[1],
     amostra: am[0],

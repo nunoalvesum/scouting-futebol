@@ -34,6 +34,7 @@ function renderV4({ a, b, P }) {
           minutos: fint(D[i].min),
           valor: D[i].value == null ? '—' : fmt(D[i].value) + ' M€',
           rendimento: rend(i) ?? '—',
+          entraram: entraram(i) && ` · ${entraram(i)}`,
           i,
           razao: esc(fic(i).obs || ''),
           marcar: S.marked.has(i)
