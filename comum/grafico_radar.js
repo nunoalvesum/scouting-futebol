@@ -36,15 +36,18 @@ function radarSVG(keys, series, mean, W = 600, H = 500) {
     s += `<text x="${x + 5}" y="${y + 4}" font-size="10" fill="#9AA5B1">${g}</text>`;
   });
   if (mean)
-    s += `<polygon points="${poly(mean)}" fill="#F3B562" fill-opacity=".18" stroke="#F3B562" stroke-width="1.6" stroke-dasharray="6 4"/>`;
-  for (const [vals, c] of series) {
+    s += `<polygon points="${poly(mean)}" fill="#6B7680" fill-opacity=".18" stroke="#6B7680" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  // além da cor, o primeiro jogador tem pontos redondos e o segundo quadrados, para quem não distingue as cores
+  series.forEach(([vals, c], j) => {
     s += `<polygon points="${poly(vals)}" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/>`;
     vals.forEach((v, i) => {
       if (v == null) return;
       const [x, y] = pt(i, v);
-      s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+      s += j
+        ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" fill="${c}" stroke="#fff" stroke-width="1.5"/>`
+        : `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
     });
-  }
+  });
   keys.forEach((k, i) => {
     const [x, y] = pt(i, 116);
     const c = Math.cos(ang[i]);

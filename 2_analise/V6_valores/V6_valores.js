@@ -25,7 +25,7 @@ function renderV6({ a, b, keys, va, vb }) {
             ? '='
             : p1 > p2
               ? `<span style="color:#2547A8">A +${p1 - p2}</span>`
-              : `<span style="color:#8E3FB0">B +${p2 - p1}</span>`
+              : `<span style="color:#C2500A">B +${p2 - p1}</span>`
           : '—';
       return `<tr><td style="font-weight:600">${MET[k].label}</td>${b == null ? `<td class="c nr">${naEpoca(a, k)}</td>${cell(a, k)}` : comDica(a, k) + comDica(b, k) + `<td class="df">${d}</td>`}</tr>`;
     })
@@ -34,12 +34,12 @@ function renderV6({ a, b, keys, va, vb }) {
   $('aTab').innerHTML = `<thead><tr><th>Métrica</th>${
     b == null
       ? '<th class="c">Na época</th><th class="c">Percentil</th>'
-      : '<th class="c"><span style="color:#2547A8">●</span> A</th><th class="c"><span style="color:#8E3FB0">●</span> B</th><th class="c">Diferença</th>'
+      : '<th class="c"><span style="color:#2547A8">●</span> A</th><th class="c"><span style="color:#C2500A">■</span> B</th><th class="c">Diferença</th>'
   }</tr></thead><tbody>${rows}${
     b == null
       ? ''
       : `
- <tr class="sum"><td style="font-weight:600">Métricas em que é melhor</td><td class="c"><b style="color:#2547A8">${wa}</b>/${n}</td><td class="c"><b style="color:#8E3FB0">${wb}</b>/${n}</td><td class="df">${wa === wb ? 'empate' : wa > wb ? 'A' : 'B'}</td></tr>
- <tr class="sum"><td style="font-weight:600">Soma dos percentis</td><td class="c"><b style="color:#2547A8">${sa}</b></td><td class="c"><b style="color:#8E3FB0">${sb}</b></td><td class="df">${sa === sb ? '=' : sa > sb ? 'A +' + (sa - sb) : 'B +' + (sb - sa)}</td></tr>`
+ <tr class="sum"><td style="font-weight:600">Métricas em que é melhor</td><td class="c"><b style="color:#2547A8">${wa}</b>/${n}</td><td class="c"><b style="color:#C2500A">${wb}</b>/${n}</td><td class="df">${wa === wb ? 'empate' : wa > wb ? 'A' : 'B'}</td></tr>
+ <tr class="sum"><td style="font-weight:600">Soma dos percentis</td><td class="c"><b style="color:#2547A8">${sa}</b></td><td class="c"><b style="color:#C2500A">${sb}</b></td><td class="df">${sa === sb ? '=' : sa > sb ? 'A +' + (sa - sb) : 'B +' + (sb - sa)}</td></tr>`
   }</tbody>`;
 }

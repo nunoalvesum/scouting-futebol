@@ -23,12 +23,12 @@ const verFamilia = (f) => {
   for (const l of $('aAddLista').children) l.hidden = l.dataset.de !== f;
 };
 function renderV5({ a, b, keys, va, vb, mean }) {
-  const ser = [[va, '#2547A8'], ...(vb ? [[vb, '#8E3FB0']] : [])],
+  const ser = [[va, '#2547A8'], ...(vb ? [[vb, '#C2500A']] : [])],
     rm = S.ref ? mean : null;
   $('radar').innerHTML = radarSVG(keys, ser, rm, 600, 260);
   S._radar = [keys, ser, rm];
   $('rlg').innerHTML =
-    `<span><i style="background:#2547A8"></i>${esc(D[a].name)}</span>${b != null ? `<span><i style="background:#8E3FB0"></i>${esc(D[b].name)}</span>` : ''}${S.ref ? '<span><i style="background:#F3B562;opacity:.6"></i>Média da posição</span>' : ''}`;
+    `<span><i style="background:#2547A8;width:11px;height:11px;border-radius:50%"></i>${esc(D[a].name)}</span>${b != null ? `<span><i style="background:#C2500A;width:11px;height:11px;border-radius:0"></i>${esc(D[b].name)}</span>` : ''}${S.ref ? '<span><i style="background:#6B7680;opacity:.6"></i>Média da posição</span>' : ''}`;
   const etiqueta = (k, nome, curto) => `<span title="Retirar ${nome}" data-tm="${k}"><i>${curto}</i> ×</span>`;
   $('aMets').innerHTML =
     'Na ficha: ' +

@@ -45,7 +45,7 @@ function renderV4({ a, b, P }) {
         });
   $('aCards').innerHTML =
     pc(a, '#2547A8', 0) +
-    (b != null ? pc(b, '#8E3FB0', 1) : molde('V4_jogadores/V4_sem_comparacao.html')) +
+    (b != null ? pc(b, '#C2500A', 1) : molde('V4_jogadores/V4_sem_comparacao.html')) +
     `<datalist id="dl">${names}</datalist>`;
 }
 function ligarV4() {
