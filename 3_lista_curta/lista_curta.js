@@ -36,22 +36,31 @@ function renderLista(aberto = null) {
     if (u) S.pos = u[0];
   }
   comCopia(desenhaLista);
+  ajustaLista(y, aberto);
+  requestAnimationFrame(() => comCopia(fitLSC));
+}
+/* Alturas da lista e do gráfico e posição da lista */
+function ajustaLista(y, aberto) {
+  comCopia(fitLSC);
   chkScr();
-  requestAnimationFrame(() => {
-    comCopia(fitLSC);
-    chkScr();
-    const l = document.querySelector('.lcl');
-    if (!l) return;
-    l.scrollTop = y;
-    if (aberto == null) return;
+  const l = document.querySelector('.lcl');
+  if (!l) return;
+  l.scrollTop = y;
+  if (aberto != null && !MOB()) l.querySelector(`[data-open="${aberto}"]`)?.scrollIntoView({ block: 'nearest' });
+}
+/* Abrir e fechar fichas com uma transição: a lista e o gráfico mudam de tamanho enquanto a ficha sobe ou desce */
+function abreFecha(i) {
+  const abre = !S.open.has(i);
+  abre ? S.open.add(i) : S.open.delete(i);
+  const fim = () => {
     // no telemóvel não cabe tudo no ecrã, por isso a página vai até à ficha
-    if (MOB())
-      document
-        .querySelector(`.cd [data-det="${aberto}"]`)
-        ?.closest('.cd')
-        .scrollIntoView({ behavior: 'smooth', block: 'center' });
-    else l.querySelector(`[data-open="${aberto}"]`)?.scrollIntoView({ block: 'nearest' });
-  });
+    if (abre && MOB())
+      document.querySelector(`.cd [data-det="${i}"]`)?.closest('.cd').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  if (!document.startViewTransition || MOB() || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    renderLista(i);
+    fim();
+  } else document.startViewTransition(() => renderLista(i));
 }
 function desenhaLista() {
   const pg = $('listPage');
@@ -178,8 +187,7 @@ function ligarLista() {
     }
     const cl = t.closest('[data-close]');
     if (cl) {
-      S.open.delete(+cl.dataset.close);
-      renderLista();
+      abreFecha(+cl.dataset.close);
       return;
     }
     const pt = t.closest('.pt');
@@ -191,8 +199,7 @@ function ligarLista() {
         renderLista();
         window.scrollTo(0, 0);
       } else {
-        S.open.has(i) ? S.open.delete(i) : S.open.add(i);
-        renderLista(S.open.has(i) ? i : null);
+        abreFecha(i);
       }
     }
     const lpb = t.closest('[data-lp]');

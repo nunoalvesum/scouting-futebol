@@ -437,3 +437,52 @@ html.mob .cards {
 html.mob .cards.uma .cdc {
   display: block;
 }
+/* transição ao abrir e fechar fichas */
+.lrow > .card:first-child {
+  view-transition-name: lista;
+}
+.lrow > .card:last-child {
+  view-transition-name: grafico;
+}
+.cd {
+  view-transition-class: ficha;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* o gráfico encolhe e cresce com a moldura */
+::view-transition-old(grafico),
+::view-transition-new(grafico) {
+  height: 100%;
+  object-fit: fill;
+  overflow: clip;
+}
+/* a lista não se estica: só muda a altura da moldura */
+::view-transition-old(lista),
+::view-transition-new(lista) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+  overflow: clip;
+}
+::view-transition-new(.ficha):only-child {
+  animation-name: ficha-sobe;
+}
+::view-transition-old(.ficha):only-child {
+  animation-name: ficha-desce;
+}
+@keyframes ficha-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+@keyframes ficha-desce {
+  to {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
