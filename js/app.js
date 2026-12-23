@@ -5,7 +5,7 @@ const DEF={DF:['Tkl+Int','Won','PrgP','Cmp%','Clr'],MF:['PrgP','Recov','KP','Prg
 const POSN={DF:['Defesa','defesas'],MF:['Médio','médios'],FW:['Avançado','avançados'],GK:['Guarda-redes','guarda-redes']};
 let D=[];const LIM={boa:1800,razoavel:1350,ref:900};
 const LS={get(k,d){try{const v=localStorage.getItem('scouting2_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('scouting2_'+k,JSON.stringify(v))}catch(e){}}};
-window.SC={get rendX(){return rendX},get pctE(){return pctE},get S(){return S},get D(){return D},get sem(){return semelhantes},get CAT(){return CAT}}; // para os testes
+window.SC={get rendX(){return rendX},get pctE(){return pctE},get S(){return S},get D(){return D},get sem(){return semelhantes},get CAT(){return CAT},get quota(){return quota}}; // para os testes
 const S={onlyNV:false,pos:null,minMin:900,cost:100,top:10,mets:{DF:[],MF:[],FW:[],GK:[]},marked:new Set(),
  env:LS.get('env',{}),fic:LS.get('fic',{}),sel:null,sort:{k:'rend',d:-1},sort2:null,ana:[null,null],ref:1,open:new Set(),detail:null,o1:['rend',-1],o2:['value',1],o2on:true};
 /* Cada entrada começa sem escolhas. Só ficam guardadas as listas enviadas e as fichas dos jogadores. */
@@ -40,7 +40,12 @@ const meanPct=(pos,k)=>{const P=pool(pos);return rd(pctX(P,k,P.mean[k]))};
 const actK=pos=>S.mets[pos].map(m=>m.k);
 /* Rendimento = média ponderada dos percentis. As métricas sem valor ficam de fora e o peso delas reparte-se pelas outras. */
 const WB={};const FNOME={0:'não conta',0.5:'metade',1:'normal',1.5:'1,5 vezes',2:'dobro',3:'triplo'};const FORD=[0,0.5,1,1.5,2,3];
-const peso=(pos,k)=>{const m=S.mets[pos].find(x=>x.k===k);return WB[pos][k]*(m?m.f??1:1)};
+/* Peso de uma métrica: o peso da família na posição (o do grupo) reparte-se pelas métricas ativas dessa família, na proporção dos pesos do grupo,
+   e só depois se aplica a importância escolhida pelo Rui. Assim, ter mais métricas ativas numa família não aumenta o peso dela. */
+const FB={};
+function peso(pos,k){const at=S.mets[pos],m=at.find(x=>x.k===k),f=m?m.f??1:1;if(!f)return 0;const fam=MET[k].fam;let t=0;
+ for(const x of at)if((x.f??1)>0&&MET[x.k].fam===fam)t+=WB[pos][x.k];
+ return t?FB[pos][fam]*WB[pos][k]/t*f:0}
 function rendX(i){const pos=D[i].pos;let a=0,b=0;for(const k of actK(pos)){const p=pctE(i,k);if(p==null)continue;const w=peso(pos,k);a+=w*p;b+=w}return b>0?a/b:null}
 const rend=i=>rd(rendX(i));
 const quota=(pos,k)=>{const t=actK(pos).reduce((a,x)=>a+peso(pos,x),0);return t?peso(pos,k)/t*100:0};
@@ -305,7 +310,7 @@ function bind(){$('eOrd').addEventListener('change',e=>{const t=e.target.dataset
 }
 function init(){const j=window.DADOS;if(!j){document.body.insertAdjacentHTML('beforeend','<div class="toast" style="display:block">Não foi possível carregar os dados (js/dados.js).</div>');return}
  D=j.rows.map(r=>{const o={};j.cols.forEach((c,k)=>o[c]=r[k]);return o});D.forEach((r,i)=>IDX[r.id]=i);
- for(const p in j.metricas){CAT[p]=j.metricas[p];WB[p]={};for(const m of CAT[p]){MET[m.k]=m;WB[p][m.k]=m.w}}
+ for(const p in j.metricas){CAT[p]=j.metricas[p];WB[p]={};FB[p]={};for(const m of CAT[p]){MET[m.k]=m;WB[p][m.k]=m.w;FB[p][m.fam]=(FB[p][m.fam]||0)+m.w}}
  bind();route();if((location.hash||'#exploracao')==='#exploracao')window.abrirFiltros(true);}
 let Z=1;const MOB=()=>window.innerWidth<820;function fit(){const m=MOB();document.documentElement.classList.toggle('mob',m);Z=m?1:Math.max(0.55,Math.min(1,window.innerWidth/1640));document.documentElement.style.zoom=Z;document.documentElement.style.setProperty('--z',Z)}
 window.addEventListener('resize',()=>{fit();chkScr();clearTimeout(fit.t);fit.t=setTimeout(()=>{if((location.hash||'#exploracao')==='#exploracao'&&D.length)renderExplore()},150)});fit();
