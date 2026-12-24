@@ -92,6 +92,7 @@
   margin-bottom: 4px;
 }
 .why p {
+  overflow-wrap: anywhere;
   padding: 2px 3px;
   font-size: 12.5px;
   line-height: 1.45;

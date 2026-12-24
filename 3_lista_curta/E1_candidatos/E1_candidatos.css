@@ -178,6 +178,7 @@ html.mob .lct1 {
 }
 .lobs .nr1 {
   margin-bottom: 2px;
+  overflow-wrap: anywhere;
 }
 .pts {
   display: flex;

@@ -36,7 +36,7 @@ function renderSide() {
   }
   const P = pool(S.pos);
   const mets = S.mets[S.pos];
-  $('nAct').textContent = mets.length + ' ativas';
+  $('nAct').textContent = mets.length + (mets.length === 1 ? ' ativa' : ' ativas');
   $('limparM').disabled = !mets.length;
   $('metList').innerHTML = !mets.length
     ? '<div class="mvz">Ainda não escolheu métricas. Carregue em «+ Adicionar métrica» ou comece pelas sugeridas para esta posição.<button id="sug">Usar as métricas sugeridas</button></div>'
@@ -249,6 +249,7 @@ function ligarV1() {
     const j = e.target.dataset.rm;
     if (j == null) return;
     S.mets[S.pos].splice(+j, 1);
+    acertaPesos(S.pos);
     if (S.sort.k !== 'rend' && !actK(S.pos).includes(S.sort.k)) S.sort = { k: 'rend', d: -1 };
     rerender();
   });

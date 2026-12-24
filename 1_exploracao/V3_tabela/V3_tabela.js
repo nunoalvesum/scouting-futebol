@@ -41,7 +41,9 @@ function renderV3({ F, keys, R }) {
   };
   $('tWork').innerHTML =
     `<thead><tr><th></th><th class="sort" data-s="name"><div class="jh">Jogador${arrow('name')}</div><span class="rsz" title="Arraste para ajustar a largura"></span></th><th class="r sort" data-s="min">Min.${arrow('min')}</th><th class="r sort" data-s="value">Valor${arrow('value')}</th>${keys.map((k) => `<th class="c sort" data-s="${k}" title="${MET[k].label}">${short(k)}${arrow(k)}</th>`).join('')}<th class="c sort" data-s="rend">Rend.${arrow('rend')}</th></tr></thead><tbody>` +
-    shown.map(rowH).join('') +
+    (shown.length
+      ? shown.map(rowH).join('')
+      : `<tr><td class="vz" colspan="${keys.length + 5}">Nenhum jogador passa estes filtros. Experimente alargar os minutos, o custo ou os percentis mínimos.</td></tr>`) +
     '</tbody>';
   const out = [...extra, ...extraM];
   $('xCard').style.display = out.length ? 'flex' : 'none';

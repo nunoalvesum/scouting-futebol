@@ -1,4 +1,10 @@
 /* V3 · tabela */
+#tWork td.vz {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--mut);
+  white-space: normal;
+}
 th .so {
   color: var(--navy);
 }

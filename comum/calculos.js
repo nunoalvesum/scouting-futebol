@@ -90,10 +90,18 @@ const quotaGrupo = (pos, k) => {
 };
 /* O Rui escreve a percentagem de uma métrica; as outras repartem o resto na proporção que já tinham */
 function mudaQuota(pos, k, q) {
-  const outras = actK(pos).reduce((a, x) => (x === k ? a : a + peso(pos, x)), 0);
+  const soma = () => actK(pos).reduce((a, x) => (x === k ? a : a + peso(pos, x)), 0);
+  // se as outras estiverem todas a 0%, voltam ao peso do grupo, para haver por onde repartir
+  if (!soma()) S.mets[pos].forEach((m) => m.k !== k && (m.f = 1));
+  const outras = soma();
   if (!outras) return;
   const t = Math.max(0, Math.min(95, q)) / 100;
   S.mets[pos].find((x) => x.k === k).f = (t * outras) / ((1 - t) * WB[pos][k]);
+}
+/* Depois de retirar uma métrica: a que fica sozinha, ou as que ficaram todas a 0%, voltam ao peso do grupo. Sem isto não haveria rendimento */
+function acertaPesos(pos) {
+  const ms = S.mets[pos];
+  if (ms.length === 1 || !ms.some((m) => peso(pos, m.k) > 0)) ms.forEach((m) => (m.f = 1));
 }
 const rendDesc = (pos) =>
   `média ponderada dos percentis em ${actK(pos).length} métricas da posição` +
