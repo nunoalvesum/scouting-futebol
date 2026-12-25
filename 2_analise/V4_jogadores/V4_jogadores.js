@@ -40,6 +40,9 @@ function renderV4({ a, b, P }) {
           marcar: S.marked.has(i)
             ? '<span class="tag" style="background:#2547A8;color:#fff">✓ Marcado</span>'
             : `<button class="tag" data-mark="${i}" style="border:1px solid #2547A8;color:#2547A8;background:#fff">Marcar</button>`,
+          enviar: naLista(i)
+            ? '<span class="tag nl">✓ Na lista curta</span>'
+            : `<button class="swb env" data-env="${i}"${actK(S.pos).length ? '' : ' disabled title="Escolha primeiro pelo menos uma métrica"'}>Enviar para a lista curta</button>`,
           slot,
           retirar: slot ? '<button class="swb" data-tira="1" title="Ficar só com o primeiro">Retirar</button>' : '',
         });
@@ -77,6 +80,11 @@ function ligarV4() {
       inp.style.display = 'block';
       e.target.style.display = 'none';
       inp.focus();
+      return;
+    }
+    if (e.target.dataset.env) {
+      enviarUm(+e.target.dataset.env);
+      renderAnalise();
       return;
     }
     const m = e.target.dataset.mark;

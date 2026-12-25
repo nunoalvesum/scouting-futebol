@@ -16,3 +16,26 @@ function radarKeys(i) {
   if (k.length < 6) for (const d of [...DEF[pos], ...CAT[pos].map((m) => m.k)]) if (!k.includes(d) && k.length < 6) k.push(d);
   return k.slice(0, 10);
 }
+/* Ao enviar, guarda-se uma cópia dos filtros e dos pesos. Tudo na lista curta é calculado com essa cópia, mesmo que o Rui continue a explorar. */
+function enviar(ids) {
+  S.env[S.pos] = {
+    minMin: S.minMin,
+    cost: S.cost,
+    func: S.func,
+    mets: JSON.parse(JSON.stringify(S.mets[S.pos])),
+    ids: ids.map((i) => D[i].id),
+    data: new Date().toISOString(),
+  };
+  S.open.clear();
+  S.detail = null;
+  save();
+}
+const naLista = (i) => !!S.env[D[i].pos]?.ids.includes(D[i].id);
+/* Na Análise envia-se um jogador de cada vez: junta-se aos que já lá estão, e a lista passa a usar os filtros atuais */
+function enviarUm(i) {
+  const e = S.env[S.pos];
+  const iguais = !e || ['minMin', 'cost', 'func', 'mets'].every((k) => JSON.stringify(e[k]) === JSON.stringify(k === 'mets' ? S.mets[S.pos] : S[k]));
+  S.marked.add(i);
+  enviar([...(e ? e.ids.map((x) => IDX[x]).filter((x) => x != null && x !== i) : []), i]);
+  avisoEnvio(`${D[i].name} está na lista curta.` + (iguais ? '' : ' A lista passou a usar os filtros atuais.'));
+}

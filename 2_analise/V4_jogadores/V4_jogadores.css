@@ -140,3 +140,15 @@ html.mob .pick input {
   flex: 1 0 100%;
   height: 27px;
 }
+.swb.env {
+  background: #1f5d42;
+  border-color: #1f5d42;
+  color: #fff;
+}
+.swb.env:disabled {
+  opacity: 0.45;
+}
+.tag.nl {
+  background: #e3f3e9;
+  color: #1f5d42;
+}

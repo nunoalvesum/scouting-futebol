@@ -566,6 +566,11 @@ tr.sum td.c b {
   display: none;
   z-index: 60;
 }
+.toast a {
+  color: #8fe0b0;
+  font-weight: 700;
+  margin-left: 12px;
+}
 .src {
   font-size: 11.5px;
   color: var(--mut2);

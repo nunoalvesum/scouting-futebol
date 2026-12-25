@@ -75,25 +75,10 @@ function renderV3({ F, keys, R }) {
   $('goAna').textContent =
     nmk.length >= 2 ? 'Analisar 2 marcados' : nmk.length ? 'Analisar o marcado' : 'Marque 1 ou 2 para analisar';
   $('goList').textContent =
-    nmk.length === 1 ? 'Enviar 1 marcado para a lista curta →' : `Enviar ${nmk.length} marcados para a lista curta →`;
+    nmk.length === 1 ? 'Enviar 1 marcado para a lista curta' : `Enviar ${nmk.length} marcados para a lista curta`;
   $('goList').disabled = !nmk.length || !keys.length;
   $('goList').title = keys.length ? '' : 'Escolha primeiro pelo menos uma métrica';
   return shown;
-}
-/* Ao enviar, guarda-se uma cópia dos filtros e dos pesos. Tudo na lista curta é calculado com essa cópia, mesmo que o Rui continue a explorar. */
-function enviar() {
-  const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
-  S.env[S.pos] = {
-    minMin: S.minMin,
-    cost: S.cost,
-    func: S.func,
-    mets: JSON.parse(JSON.stringify(S.mets[S.pos])),
-    ids: ids.map((i) => D[i].id),
-    data: new Date().toISOString(),
-  };
-  S.open.clear();
-  S.detail = null;
-  save();
 }
 function ligarV3() {
   $('tWork').addEventListener('click', (e) => {
@@ -141,7 +126,8 @@ function ligarV3() {
     location.href = '../2_analise/analise.html';
   };
   $('goList').onclick = () => {
-    enviar();
-    location.href = '../3_lista_curta/lista_curta.html';
+    const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
+    enviar(ids);
+    avisoEnvio(ids.length === 1 ? `${D[ids[0]].name} está na lista curta.` : `${ids.length} jogadores estão na lista curta.`);
   };
 }
