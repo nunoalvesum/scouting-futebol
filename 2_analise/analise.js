@@ -1,6 +1,17 @@
 /* Separador Análise: escolhe os jogadores e entrega-os às vistas V4, V5, V6 e V7 */
+/* Quem entra pela barra do topo com mais de dois marcados, sem ter escolhido o par, vê o mesmo pedido que está no botão da Exploração */
+function faltaPar() {
+  const [a] = S.ana;
+  if (a != null && D[a].pos === S.pos) return false;
+  return [...S.marked].filter((i) => D[i].pos === S.pos).length > 2;
+}
 function renderAnalise() {
-  if (!semPos()) renderVistas();
+  const falta = !!S.pos && faltaPar();
+  document.querySelector('.ini').textContent = falta
+    ? 'Escolha só dois jogadores para analisar. Na Exploração, deixe marcados um ou dois.'
+    : 'Escolha primeiro a posição, nos filtros da Exploração.';
+  if (falta) document.body.classList.add('sempos');
+  else if (!semPos()) renderVistas();
   chkScr();
 }
 function renderVistas() {
