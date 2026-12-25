@@ -36,11 +36,18 @@ function mesmosCriterios() {
   return !e || ['minMin', 'cost', 'func', 'mets'].every((k) => JSON.stringify(e[k]) === JSON.stringify(k === 'mets' ? S.mets[S.pos] : S[k]));
 }
 const naLista = (i) => !!S.env[D[i].pos]?.ids.includes(D[i].id);
-/* Na Análise envia-se um jogador de cada vez: junta-se aos que já lá estão, e a lista passa a usar os filtros atuais */
+/* Na Análise envia-se um jogador de cada vez: junta-se aos que já lá estão e é avaliado com os filtros da lista.
+   Os filtros da lista só mudam na Exploração, em «Atualizar a lista curta». */
 function enviarUm(i) {
   const e = S.env[S.pos];
   const iguais = mesmosCriterios();
   S.marked.add(i);
-  enviar([...(e ? e.ids.map((x) => IDX[x]).filter((x) => x != null && x !== i) : []), i]);
-  avisoEnvio(`${D[i].name} está na lista curta.` + (iguais ? '' : ' A lista passou a usar os filtros atuais.'));
+  if (e?.ids.length) {
+    if (!naLista(i)) e.ids.push(D[i].id);
+    e.data = new Date().toISOString();
+    S.open.clear();
+    S.detail = null;
+    save();
+  } else enviar([i]);
+  avisoEnvio(`${D[i].name} está na lista curta.` + (iguais || !e?.ids.length ? '' : ' Foi avaliado com os filtros da lista, que são diferentes dos atuais.'));
 }

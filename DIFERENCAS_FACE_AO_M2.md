@@ -24,7 +24,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 |---|---|
 | Os filtros estão num painel lateral, aberto à entrada, em vez de sempre visíveis | O painel já era da versão do Nuno. **O grupo deve dizer porquê** |
 | A aplicação abre sem posição nem métricas escolhidas. O conjunto inicial de cada posição, que o m2 previa já carregado, passou a ser uma sugestão («Usar as métricas sugeridas») | Decisão do grupo, para ser o Rui a definir os critérios. **O grupo deve confirmar as métricas sugeridas de cada posição** |
-| A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são todos avaliados com os mesmos critérios. Se o Rui juntar um jogador com outros filtros, a lista passa a usar os novos |
+| A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são todos avaliados com os mesmos critérios. Quem é enviado pela Análise é avaliado com os filtros da lista, que só mudam na Exploração |
 | Um jogador também pode ser enviado a partir da Análise (V4), e não só da tabela (V3) | É muitas vezes na Análise que o Rui se decide por um jogador. Junta-se aos que já estão na lista |
 | Depois de enviar, o Rui fica onde está | Um aviso confirma o envio e tem a ligação para a lista curta |
 | A tabela (V3) assinala quem já está na lista curta | Para o Rui não voltar a enviar os mesmos sem querer. O botão diz se já lá estão ou se a lista vai ser atualizada |
