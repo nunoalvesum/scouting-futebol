@@ -93,9 +93,13 @@ function guardaEscolhas() {
     sessionStorage.setItem('scouting2_escolhas', JSON.stringify(o));
   } catch (e) {}
 }
+/* Se o que está guardado no navegador estiver estragado, ignora-se em vez de parar a aplicação */
+const objeto = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
 function leEscolhas() {
-  S.env = LS.get('env', {});
-  S.fic = LS.get('fic', {});
+  S.env = Object.fromEntries(
+    Object.entries(objeto(LS.get('env', {}))).filter(([p, e]) => POSN[p] && Array.isArray(e?.ids) && Array.isArray(e?.mets)),
+  );
+  S.fic = objeto(LS.get('fic', {}));
   try {
     const o = JSON.parse(sessionStorage.getItem('scouting2_escolhas'));
     if (!o) return false;

@@ -27,6 +27,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são todos avaliados com os mesmos critérios. Se o Rui juntar um jogador com outros filtros, a lista passa a usar os novos |
 | Um jogador também pode ser enviado a partir da Análise (V4), e não só da tabela (V3) | É muitas vezes na Análise que o Rui se decide por um jogador. Junta-se aos que já estão na lista |
 | Depois de enviar, o Rui fica onde está | Um aviso confirma o envio e tem a ligação para a lista curta |
+| A tabela (V3) assinala quem já está na lista curta | Para o Rui não voltar a enviar os mesmos sem querer. O botão diz se já lá estão ou se a lista vai ser atualizada |
 | O radar aceita até dez métricas | Com mais, os nomes ficam ilegíveis |
 | Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
 | Botões «Limpar métricas» e «Limpar critérios» | Pedido do grupo. O primeiro tira só as métricas, o segundo volta ao início |

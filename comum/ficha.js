@@ -30,11 +30,16 @@ function enviar(ids) {
   S.detail = null;
   save();
 }
+/* Verdadeiro se os filtros e os pesos atuais forem os mesmos com que a lista foi enviada */
+function mesmosCriterios() {
+  const e = S.env[S.pos];
+  return !e || ['minMin', 'cost', 'func', 'mets'].every((k) => JSON.stringify(e[k]) === JSON.stringify(k === 'mets' ? S.mets[S.pos] : S[k]));
+}
 const naLista = (i) => !!S.env[D[i].pos]?.ids.includes(D[i].id);
 /* Na Análise envia-se um jogador de cada vez: junta-se aos que já lá estão, e a lista passa a usar os filtros atuais */
 function enviarUm(i) {
   const e = S.env[S.pos];
-  const iguais = !e || ['minMin', 'cost', 'func', 'mets'].every((k) => JSON.stringify(e[k]) === JSON.stringify(k === 'mets' ? S.mets[S.pos] : S[k]));
+  const iguais = mesmosCriterios();
   S.marked.add(i);
   enviar([...(e ? e.ids.map((x) => IDX[x]).filter((x) => x != null && x !== i) : []), i]);
   avisoEnvio(`${D[i].name} está na lista curta.` + (iguais ? '' : ' A lista passou a usar os filtros atuais.'));

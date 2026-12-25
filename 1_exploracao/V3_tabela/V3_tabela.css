@@ -236,3 +236,15 @@ html.mob .rsz::after {
   display: block;
   white-space: nowrap;
 }
+.who .nal {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: #e3f3e9;
+  color: #1f5d42;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  vertical-align: 1px;
+}
