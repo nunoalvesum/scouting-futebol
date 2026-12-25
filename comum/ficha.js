@@ -4,8 +4,8 @@ const setFic = (i, o) => {
   S.fic[D[i].id] = { ...fic(i), ...o };
   save();
 };
-/* Os cartões (E7) aparecem na ficha, a não ser que o Rui os retire na Análise */
-const comCartoes = (i) => fic(i).cartoes !== false;
+/* Os cartões (E7) só aparecem na ficha se o Rui os acrescentar na Análise */
+const comCartoes = (i) => fic(i).cartoes === true;
 /* O jogador passou pela Análise? Se não, as métricas da ficha são só as dos filtros */
 const analisado = (i) => !!(fic(i).visto || fic(i).k || fic(i).obs);
 function radarKeys(i) {

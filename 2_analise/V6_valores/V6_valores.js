@@ -24,6 +24,14 @@ function resumoV6(va, vb) {
     ) + linha('Soma dos percentis', soma(0), soma(1))
   );
 }
+/* Os cartões da época, quando o Rui os acrescenta. Não têm percentil nem entram nas contas */
+function linhaCartoes(a, b) {
+  if (!comCartoes(a)) return '';
+  const n = (v) => (v == null ? '—' : fint(v));
+  const um = (i) =>
+    `<span class="ct" title="Cartões amarelos na época"><i class="am"></i>${n(D[i].crdy)}</span><span class="ct" title="Cartões vermelhos na época"><i class="vm"></i>${n(D[i].crdr)}</span>`;
+  return `<tr class="cart"><td style="font-weight:600">Cartões na época</td>${b == null ? `<td class="c">${um(a)}</td><td></td>` : `<td class="c">${um(a)}</td><td class="c">${um(b)}</td>`}</tr>`;
+}
 function renderV6({ a, b, keys, va, vb }) {
   const [na, nb] = b == null ? [] : apelidos(a, b);
   const rows = keys
@@ -36,5 +44,5 @@ function renderV6({ a, b, keys, va, vb }) {
     b == null
       ? '<th class="c">Na época</th><th class="c">Percentil</th>'
       : `<th class="c"><span style="color:#2547A8">●</span> ${na}</th><th class="c"><span style="color:#C2500A">■</span> ${nb}</th>`
-  }</tr></thead><tbody>${rows}${b == null ? '' : resumoV6(va, vb)}</tbody>`;
+  }</tr></thead><tbody>${rows}${linhaCartoes(a, b)}${b == null ? '' : resumoV6(va, vb)}</tbody>`;
 }

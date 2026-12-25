@@ -30,6 +30,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | Depois de enviar, o Rui fica onde está | Um aviso confirma o envio e tem a ligação para a lista curta |
 | A tabela (V3) assinala quem já está na lista curta | Para o Rui não voltar a enviar os mesmos sem querer. O botão diz se já lá estão ou se a lista vai ser atualizada |
 | Sem marcados, a Análise pede para marcar um ou dois; com mais de dois, pede para escolher só dois | A Análise só compara dois e deve mostrar sempre quem está marcado |
+| Se o Rui acrescentar os cartões à ficha, a V6 mostra os da época | Para os ver ao decidir. Não têm percentil nem entram nas contas |
 | O radar aceita até dez métricas | Com mais, os nomes ficam ilegíveis |
 | Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
 | Botões «Limpar métricas» e «Limpar critérios» | Pedido do grupo. O primeiro tira só as métricas, o segundo volta ao início |
@@ -40,5 +41,4 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | Na comparação, o segundo jogador passa de roxo a laranja escuro com pontos quadrados, e a média da posição a cinzento | Azul e roxo confundem-se no daltonismo (diferença de 3, com um mínimo recomendado de 8; azul e laranja dão 26) |
 | A V7 só mostra semelhantes que não custam mais do que o próprio jogador | O m1 fala em encontrar alternativas mais baratas a um jogador de perfil semelhante |
 | As observações (E6) são só para ler na lista curta; escrevem-se na Análise (V4) | No m2 eram editáveis na E6 antes da reunião. Na lista curta o que está à vista é o que se mostra ao Carlos |
-| Os cartões (E7) aparecem na ficha por omissão, e o Rui pode retirá-los e voltar a pô-los na Análise, como as outras etiquetas | O m2 dizia que o Rui os podia ou não acrescentar |
 | A razão e as métricas da ficha não são copiadas no envio, só os filtros e os pesos | A razão só se escreve na Análise, e assim o Rui pode corrigi-la antes da reunião |
