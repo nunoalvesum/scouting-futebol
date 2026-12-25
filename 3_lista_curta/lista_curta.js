@@ -170,13 +170,8 @@ function ligarLista() {
     const um = t.closest('[data-unmark]');
     if (um) {
       const i = +um.dataset.unmark;
-      S.marked.delete(i);
-      S.open.delete(i);
-      const ev = S.env[S.pos];
-      ev.ids = ev.ids.filter((x) => x !== D[i].id);
-      save();
+      tirarDaLista(i);
       renderLista();
-      toast(D[i].name + ' saiu da lista curta.');
       return;
     }
     const det = t.closest('[data-det]');

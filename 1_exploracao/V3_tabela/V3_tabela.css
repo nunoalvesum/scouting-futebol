@@ -247,4 +247,15 @@ html.mob .rsz::after {
   font-style: normal;
   font-weight: 700;
   vertical-align: 1px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.who .nal i {
+  margin-left: 2px;
+  font-style: normal;
+}
+.who .nal:hover {
+  background: #fbe3e3;
+  color: #a32020;
 }

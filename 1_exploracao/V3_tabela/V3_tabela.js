@@ -37,7 +37,7 @@ function renderV3({ F, keys, R }) {
   const rowH = (i) => {
     const r = D[i];
     const mk = S.marked.has(i);
-    return `<tr data-i="${i}" class="${S.sel === i ? 'sel' : ''}"><td><div class="tg ${mk ? 'on' : ''}" data-mk="${i}">${mk ? '✓' : ''}</div></td><td><div class="who"><div class="av ${mk ? 'm' : ''}">${ini(r.name)}</div><div><b>${esc(r.name)}${naLista(i) ? '<em class="nal" title="Já foi enviado para a lista curta">✓ na lista</em>' : ''}</b><span>${esc(r.club)} · ${r.age ?? '—'} anos${r.value == null && S.onlyNV ? ' · ' + esc(r.motivo || '') : ''}</span></div></div></td><td class="r">${fint(r.min)}</td><td class="r" title="${r.value == null ? 'Sem valor: ' + esc(r.motivo || '') : 'Avaliação do Transfermarkt de ' + r.vdate}"><b>${r.value == null ? '—' : fmt(r.value) + ' M€'}</b></td>${keys.map((k) => cell(i, k)).join('')}<td><div class="pill" style="background:${(R[i] ?? rendX(i)) == null ? '#F4F6F8' : col(R[i] ?? rendX(i))}"><b>${rd(R[i] ?? rendX(i)) ?? '—'}</b>${entraram(i) ? `<span class="ent">${entraram(i)}</span>` : ''}</div></td></tr>`;
+    return `<tr data-i="${i}" class="${S.sel === i ? 'sel' : ''}"><td><div class="tg ${mk ? 'on' : ''}" data-mk="${i}">${mk ? '✓' : ''}</div></td><td><div class="who"><div class="av ${mk ? 'm' : ''}">${ini(r.name)}</div><div><b>${esc(r.name)}${naLista(i) ? `<button class="nal" data-fora="${i}" title="Tirar da lista curta">✓ na lista <i>×</i></button>` : ''}</b><span>${esc(r.club)} · ${r.age ?? '—'} anos${r.value == null && S.onlyNV ? ' · ' + esc(r.motivo || '') : ''}</span></div></div></td><td class="r">${fint(r.min)}</td><td class="r" title="${r.value == null ? 'Sem valor: ' + esc(r.motivo || '') : 'Avaliação do Transfermarkt de ' + r.vdate}"><b>${r.value == null ? '—' : fmt(r.value) + ' M€'}</b></td>${keys.map((k) => cell(i, k)).join('')}<td><div class="pill" style="background:${(R[i] ?? rendX(i)) == null ? '#F4F6F8' : col(R[i] ?? rendX(i))}"><b>${rd(R[i] ?? rendX(i)) ?? '—'}</b>${entraram(i) ? `<span class="ent">${entraram(i)}</span>` : ''}</div></td></tr>`;
   };
   $('tWork').innerHTML =
     `<thead><tr><th></th><th class="sort" data-s="name"><div class="jh">Jogador${arrow('name')}</div><span class="rsz" title="Arraste para ajustar a largura"></span></th><th class="r sort" data-s="min">Min.${arrow('min')}</th><th class="r sort" data-s="value">Valor${arrow('value')}</th>${keys.map((k) => `<th class="c sort" data-s="${k}" title="${MET[k].label}">${short(k)}${arrow(k)}</th>`).join('')}<th class="c sort" data-s="rend">Rend.${arrow('rend')}</th></tr></thead><tbody>` +
@@ -81,7 +81,8 @@ function renderV3({ F, keys, R }) {
         ? 'Analisar 2 marcados'
         : 'Analisar o marcado';
   // se os marcados forem os que já lá estão, não há nada para enviar, a não ser que os filtros tenham mudado
-  const semNovos = nmk.length > 0 && nmk.every(naLista);
+  const novos = nmk.filter((i) => !naLista(i)).length; // o botão só conta quem ainda não está na lista
+  const semNovos = nmk.length > 0 && !novos;
   const tudoIgual = semNovos && mesmosCriterios();
   $('goList').textContent = tudoIgual
     ? nmk.length === 1
@@ -89,9 +90,11 @@ function renderV3({ F, keys, R }) {
       : 'Os marcados já estão na lista curta'
     : semNovos
       ? 'Atualizar a lista curta'
-      : nmk.length === 1
-        ? 'Enviar 1 marcado para a lista curta'
-        : `Enviar ${nmk.length} marcados para a lista curta`;
+      : novos < nmk.length
+        ? `Enviar ${novos} ${novos === 1 ? 'novo' : 'novos'} para a lista curta`
+        : novos === 1
+          ? 'Enviar 1 marcado para a lista curta'
+          : `Enviar ${novos} marcados para a lista curta`;
   $('goList').disabled = !nmk.length || !keys.length || tudoIgual;
   $('goList').title = keys.length ? '' : 'Escolha primeiro pelo menos uma métrica';
   return shown;
@@ -102,6 +105,12 @@ function ligarV3() {
     if (th) {
       const k = th.dataset.s;
       S.sort = S.sort.k === k ? { k, d: -S.sort.d } : { k, d: k === 'name' ? 1 : -1 };
+      rerender();
+      return;
+    }
+    const fora = e.target.closest('[data-fora]');
+    if (fora) {
+      tirarDaLista(+fora.dataset.fora);
       rerender();
       return;
     }
@@ -122,6 +131,12 @@ function ligarV3() {
     }
   });
   $('tX').addEventListener('click', (e) => {
+    const fora = e.target.closest('[data-fora]');
+    if (fora) {
+      tirarDaLista(+fora.dataset.fora);
+      rerender();
+      return;
+    }
     const mk = e.target.closest('[data-mk]');
     if (mk) {
       const i = +mk.dataset.mk;
@@ -146,11 +161,16 @@ function ligarV3() {
   $('goList').onclick = () => {
     const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
     const reavalia = !mesmosCriterios() && S.env[S.pos].ids.length > 0;
+    const novos = ids.filter((i) => !naLista(i));
     juntar(ids);
     rerender();
     avisoEnvio(
-      (ids.length === 1 ? `${D[ids[0]].name} está na lista curta.` : `${ids.length} jogadores estão na lista curta.`) +
-        (reavalia ? ' A lista passou a usar os filtros atuais.' : ''),
+      [
+        novos.length === 1 ? `${D[novos[0]].name} está na lista curta.` : novos.length ? `${novos.length} jogadores novos na lista curta.` : '',
+        reavalia ? 'A lista passou a usar os filtros atuais.' : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
     );
   };
 }

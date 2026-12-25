@@ -30,10 +30,19 @@ function enviar(ids) {
   S.detail = null;
   save();
 }
-/* Na Exploração, os marcados juntam-se aos que já lá estão e a lista passa a usar os filtros atuais. Para tirar alguém, usa-se o botão da Lista curta. */
+/* Na Exploração, os marcados juntam-se aos que já lá estão e a lista passa a usar os filtros atuais. Para tirar alguém, usa-se o × da tabela ou o botão da Lista curta. */
 function juntar(ids) {
   const la = (S.env[S.pos]?.ids || []).map((x) => IDX[x]).filter((i) => i != null);
   enviar([...new Set([...la, ...ids])]);
+}
+/* Tirar da lista também desmarca, para o jogador não voltar a entrar no envio seguinte */
+function tirarDaLista(i) {
+  const e = S.env[D[i].pos];
+  e.ids = e.ids.filter((x) => x !== D[i].id);
+  if (S.marked.delete(i)) S.ana = [null, null];
+  S.open.delete(i);
+  save();
+  toast(D[i].name + ' saiu da lista curta.');
 }
 /* Verdadeiro se os filtros e os pesos atuais forem os mesmos com que a lista foi enviada */
 function mesmosCriterios() {
