@@ -259,3 +259,10 @@ html.mob .rsz::after {
   background: #fbe3e3;
   color: #a32020;
 }
+/* no telemóvel não cabe ao lado do nome: passa para a linha de baixo */
+html.mob #tWork .who .nal,
+html.mob #tX .who .nal {
+  display: block;
+  width: max-content;
+  margin: 2px 0;
+}
