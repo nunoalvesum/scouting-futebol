@@ -109,6 +109,7 @@ function ligarV3() {
     if (mk) {
       const i = +mk.dataset.mk;
       S.marked.has(i) ? S.marked.delete(i) : S.marked.add(i);
+      S.ana = [null, null]; /* a Análise passa a seguir os novos marcados */
       S.open.delete(i);
       rerender();
       return;
@@ -125,6 +126,7 @@ function ligarV3() {
     if (mk) {
       const i = +mk.dataset.mk;
       S.marked.delete(i);
+      S.ana = [null, null];
       S.open.delete(i);
       if (S.sel === i) S.sel = null;
       rerender();

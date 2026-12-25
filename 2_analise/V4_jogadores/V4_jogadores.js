@@ -11,11 +11,6 @@ function anaPair() {
     a = m[0] ?? null;
     b = m[1] ?? null;
   }
-  if (a == null) {
-    const F = filtered();
-    F.sort((x, y) => (rendX(y) ?? 0) - (rendX(x) ?? 0));
-    a = F[0] ?? null;
-  }
   S.ana = [a, b];
   return [a, b];
 }
