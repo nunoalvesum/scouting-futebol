@@ -30,6 +30,11 @@ function enviar(ids) {
   S.detail = null;
   save();
 }
+/* Na Exploração, os marcados juntam-se aos que já lá estão e a lista passa a usar os filtros atuais. Para tirar alguém, usa-se o botão da Lista curta. */
+function juntar(ids) {
+  const la = (S.env[S.pos]?.ids || []).map((x) => IDX[x]).filter((i) => i != null);
+  enviar([...new Set([...la, ...ids])]);
+}
 /* Verdadeiro se os filtros e os pesos atuais forem os mesmos com que a lista foi enviada */
 function mesmosCriterios() {
   const e = S.env[S.pos];

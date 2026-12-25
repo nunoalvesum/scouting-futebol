@@ -82,7 +82,7 @@ function renderV3({ F, keys, R }) {
         : 'Analisar o marcado';
   // se os marcados forem os que já lá estão, não há nada para enviar, a não ser que os filtros tenham mudado
   const semNovos = nmk.length > 0 && nmk.every(naLista);
-  const tudoIgual = semNovos && nmk.length === S.env[S.pos].ids.length && mesmosCriterios();
+  const tudoIgual = semNovos && mesmosCriterios();
   $('goList').textContent = tudoIgual
     ? nmk.length === 1
       ? 'O marcado já está na lista curta'
@@ -145,8 +145,12 @@ function ligarV3() {
   };
   $('goList').onclick = () => {
     const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
-    enviar(ids);
+    const reavalia = !mesmosCriterios() && S.env[S.pos].ids.length > 0;
+    juntar(ids);
     rerender();
-    avisoEnvio(ids.length === 1 ? `${D[ids[0]].name} está na lista curta.` : `${ids.length} jogadores estão na lista curta.`);
+    avisoEnvio(
+      (ids.length === 1 ? `${D[ids[0]].name} está na lista curta.` : `${ids.length} jogadores estão na lista curta.`) +
+        (reavalia ? ' A lista passou a usar os filtros atuais.' : ''),
+    );
   };
 }
