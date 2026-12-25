@@ -71,9 +71,14 @@ function renderV3({ F, keys, R }) {
           .join(', depois '));
   $('gkW').style.display = S.pos === 'GK' ? 'block' : 'none';
   const nmk = [...S.marked].filter((i) => D[i].pos === S.pos);
-  $('goAna').disabled = !nmk.length;
-  $('goAna').textContent =
-    nmk.length >= 2 ? 'Analisar 2 marcados' : nmk.length ? 'Analisar o marcado' : 'Marque 1 ou 2 para analisar';
+  // a Análise só compara dois: com mais marcados, o botão pede para escolher dois; com um ou dois, diz quem vai
+  const nomes = nmk.map((i) => D[i].name.split(' ').pop());
+  $('goAna').disabled = !nmk.length || nmk.length > 2;
+  $('goAna').textContent = !nmk.length
+    ? 'Marque 1 ou 2 para analisar'
+    : nmk.length > 2
+      ? 'Escolha só dois jogadores para analisar'
+      : 'Analisar ' + (nomes[0] === nomes[1] ? nmk.map((i) => D[i].name) : nomes).join(' e ');
   // se os marcados forem os que já lá estão, não há nada para enviar, a não ser que os filtros tenham mudado
   const semNovos = nmk.length > 0 && nmk.every(naLista);
   const tudoIgual = semNovos && nmk.length === S.env[S.pos].ids.length && mesmosCriterios();
