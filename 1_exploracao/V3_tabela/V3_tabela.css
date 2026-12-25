@@ -266,3 +266,25 @@ html.mob #tX .who .nal {
   width: max-content;
   margin: 2px 0;
 }
+/* a caixa do rendimento fica com a altura das outras e o número ao meio */
+.pill.rd .alt {
+  visibility: hidden;
+}
+.pill.rd b:has(+ .alt) {
+  position: relative;
+  top: 0.4em;
+}
+.main.v3 .pill.rd b {
+  top: 0;
+}
+/* os títulos compridos passam a duas linhas em vez de alargarem a coluna */
+html:not(.mob) #tWork th.c {
+  white-space: normal;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+html:not(.mob) #tWork th {
+  vertical-align: bottom;
+}

@@ -37,9 +37,13 @@ function renderV3({ F, keys, R }) {
   const rowH = (i) => {
     const r = D[i];
     const mk = S.marked.has(i);
-    return `<tr data-i="${i}" class="${S.sel === i ? 'sel' : ''}"><td><div class="tg ${mk ? 'on' : ''}" data-mk="${i}">${mk ? '✓' : ''}</div></td><td><div class="who"><div class="av ${mk ? 'm' : ''}">${ini(r.name)}</div><div><b>${esc(r.name)}${naLista(i) ? `<button class="nal" data-fora="${i}" title="Tirar da lista curta">✓ na lista <i>×</i></button>` : ''}</b><span>${esc(r.club)} · ${r.age ?? '—'} anos${r.value == null && S.onlyNV ? ' · ' + esc(r.motivo || '') : ''}</span></div></div></td><td class="r">${fint(r.min)}</td><td class="r" title="${r.value == null ? 'Sem valor: ' + esc(r.motivo || '') : 'Avaliação do Transfermarkt de ' + r.vdate}"><b>${r.value == null ? '—' : fmt(r.value) + ' M€'}</b></td>${keys.map((k) => cell(i, k)).join('')}<td><div class="pill" style="background:${(R[i] ?? rendX(i)) == null ? '#F4F6F8' : col(R[i] ?? rendX(i))}"><b>${rd(R[i] ?? rendX(i)) ?? '—'}</b>${entraram(i) ? `<span class="ent">${entraram(i)}</span>` : ''}</div></td></tr>`;
+    return `<tr data-i="${i}" class="${S.sel === i ? 'sel' : ''}"><td><div class="tg ${mk ? 'on' : ''}" data-mk="${i}">${mk ? '✓' : ''}</div></td><td><div class="who"><div class="av ${mk ? 'm' : ''}">${ini(r.name)}</div><div><b>${esc(r.name)}${naLista(i) ? `<button class="nal" data-fora="${i}" title="Tirar da lista curta">✓ na lista <i>×</i></button>` : ''}</b><span>${esc(r.club)} · ${r.age ?? '—'} anos${r.value == null && S.onlyNV ? ' · ' + esc(r.motivo || '') : ''}</span></div></div></td><td class="r">${fint(r.min)}</td><td class="r" title="${r.value == null ? 'Sem valor: ' + esc(r.motivo || '') : 'Avaliação do Transfermarkt de ' + r.vdate}"><b>${r.value == null ? '—' : fmt(r.value) + ' M€'}</b></td>${keys.map((k) => cell(i, k)).join('')}<td><div class="pill rd" style="background:${(R[i] ?? rendX(i)) == null ? '#F4F6F8' : col(R[i] ?? rendX(i))}"><b>${rd(R[i] ?? rendX(i)) ?? '—'}</b>${entraram(i) ? `<span class="ent">${entraram(i)}</span>` : '<span class="alt">0</span>'}</div></td></tr>`;
   };
+  // todas as caixas com a mesma largura: as colunas das métricas e a do rendimento repartem o espaço por igual
+  const nc = keys.length + 1;
+  const larg = `<colgroup><col><col><col><col>${`<col style="width:${Math.min(9, 60 / nc).toFixed(2)}%">`.repeat(nc)}</colgroup>`;
   $('tWork').innerHTML =
+    larg +
     `<thead><tr><th></th><th class="sort" data-s="name"><div class="jh">Jogador${arrow('name')}</div><span class="rsz" title="Arraste para ajustar a largura"></span></th><th class="r sort" data-s="min">Min.${arrow('min')}</th><th class="r sort" data-s="value">Valor${arrow('value')}</th>${keys.map((k) => `<th class="c sort" data-s="${k}" title="${MET[k].label}">${short(k)}${arrow(k)}</th>`).join('')}<th class="c sort" data-s="rend">Rend.${arrow('rend')}</th></tr></thead><tbody>` +
     (shown.length
       ? shown.map(rowH).join('')
@@ -47,7 +51,7 @@ function renderV3({ F, keys, R }) {
     '</tbody>';
   const out = [...extra, ...extraM];
   $('xCard').style.display = out.length ? 'flex' : 'none';
-  $('tX').innerHTML = '<tbody>' + out.map(rowH).join('') + '</tbody>';
+  $('tX').innerHTML = larg + '<tbody>' + out.map(rowH).join('') + '</tbody>';
   $('tInfo').textContent =
     (S.top === 'all' ? shown.length : 'top ' + shown.length + ' de ' + F.length) +
     ' · ordenada por ' +
