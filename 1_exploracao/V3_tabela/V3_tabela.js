@@ -30,9 +30,9 @@ function renderV3({ F, keys, R }) {
   rows.sort((a, b) => c1(a, b) || (c2 ? c2(a, b) : 0));
   if (!keys.length && S.sort.k === 'rend') rows.sort((a, b) => D[b].min - D[a].min);
   renderEOrd();
-  let shown = S.top === 'all' ? rows : rows.slice(0, +S.top);
-  const extra = rows.filter((i) => S.marked.has(i) && !shown.includes(i));
-  const extraM = [...S.marked].filter((i) => D[i].pos === S.pos && !F.includes(i));
+  const topo = S.top === 'all' ? rows : rows.slice(0, +S.top);
+  // os marcados veem-se sempre: se a ordem ou o número de jogadores os deixar de fora, ficam no fim da tabela
+  const shown = [...topo, ...rows.filter((i) => S.marked.has(i) && !topo.includes(i)), ...[...S.marked].filter((i) => !rows.includes(i))];
   const arrow = (k) => (S.sort.k === k ? `<span class="so"> ${S.sort.d < 0 ? '▼' : '▲'}</span>` : '');
   const rowH = (i) => {
     const r = D[i];
@@ -49,13 +49,9 @@ function renderV3({ F, keys, R }) {
       ? shown.map(rowH).join('')
       : `<tr><td class="vz" colspan="${keys.length + 5}">Nenhum jogador passa estes filtros. Experimente alargar os minutos, o custo ou os percentis mínimos.</td></tr>`) +
     '</tbody>';
-  const out = [...extra, ...extraM];
-  $('xCard').style.display = out.length ? 'flex' : 'none';
-  $('tX').innerHTML = larg + '<tbody>' + out.map(rowH).join('') + '</tbody>';
-  avisoForaDaVista(extra, extraM);
   $('tInfo').textContent =
     'época 2024/25 · ' +
-    (S.top === 'all' ? shown.length : 'top ' + shown.length + ' de ' + F.length) +
+    (S.top === 'all' ? topo.length : 'top ' + topo.length + ' de ' + F.length) +
     ' · ordenada por ' +
     (!keys.length && S.sort.k === 'rend'
       ? 'minutos, por não haver métricas ativas'
@@ -106,30 +102,12 @@ function renderV3({ F, keys, R }) {
   $('goList').title = keys.length ? '' : 'Escolha primeiro pelo menos uma métrica';
   return shown;
 }
-/* Quem está marcado mas não se vê na tabela aparece na linha dos filtros, para o Rui não analisar nem enviar ninguém sem dar por isso */
-function avisoForaDaVista(foraTop, foraFiltros) {
-  const nome = (i) => `<button data-mk="${i}" title="Desmarcar">${esc(D[i].name)} <i>×</i></button>`;
-  const parte = (l, t) => (l.length ? `<span>${t}</span>${l.slice(0, 3).map(nome).join('')}${l.length > 3 ? `<span>e mais ${l.length - 3}</span>` : ''}` : '');
-  if (!foraTop.length && !foraFiltros.length) return;
-  $('ctx').insertAdjacentHTML(
-    'beforeend',
-    `<div class="fvista" id="fVista">${parte(foraFiltros, `${foraFiltros.length > 1 ? 'Marcados' : 'Marcado'} fora dos filtros:`)}${parte(foraTop, `${foraTop.length > 1 ? 'Marcados' : 'Marcado'} fora do top ${S.top}:`)}</div>`,
-  );
-}
 function marcaDesmarca(i) {
   S.marked.has(i) ? S.marked.delete(i) : S.marked.add(i);
   S.ana = [null, null]; /* a Análise passa a seguir os novos marcados */
   S.open.delete(i);
 }
 function ligarV3() {
-  $('ctx').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-mk]');
-    if (!b) return;
-    const i = +b.dataset.mk;
-    marcaDesmarca(i);
-    if (S.sel === i) S.sel = null;
-    rerender();
-  });
   $('tWork').addEventListener('click', (e) => {
     const th = e.target.closest('th.sort');
     if (th) {
@@ -155,29 +133,6 @@ function ligarV3() {
     if (tr) {
       const i = +tr.dataset.i;
       S.sel = S.sel === i ? null : i;
-      renderExplore();
-    }
-  });
-  $('tX').addEventListener('click', (e) => {
-    const fora = e.target.closest('[data-fora]');
-    if (fora) {
-      tirarDaLista(+fora.dataset.fora);
-      rerender();
-      return;
-    }
-    const mk = e.target.closest('[data-mk]');
-    if (mk) {
-      const i = +mk.dataset.mk;
-      S.marked.delete(i);
-      S.ana = [null, null];
-      S.open.delete(i);
-      if (S.sel === i) S.sel = null;
-      rerender();
-      return;
-    }
-    const tr = e.target.closest('tr[data-i]');
-    if (tr) {
-      S.sel = +tr.dataset.i;
       renderExplore();
     }
   });

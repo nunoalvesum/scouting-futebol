@@ -19,12 +19,24 @@ function novaPesquisa() {
   S.sel = null;
   if (n) toast(n === 1 ? 'Mudou os critérios: o jogador marcado foi desmarcado.' : `Mudou os critérios: os ${n} jogadores marcados foram desmarcados.`);
 }
+/* Só pode estar marcado quem passa os filtros. Também vale ao abrir a página, com o que ficou de antes */
+function tiraForaDosFiltros() {
+  const nv = S.onlyNV; // ver só os sem valor é uma vista, não um critério
+  S.onlyNV = false;
+  const passam = new Set(filtered());
+  S.onlyNV = nv;
+  const saem = [...S.marked].filter((i) => !passam.has(i));
+  saem.forEach((i) => S.marked.delete(i));
+  if (S.ana.some((i) => saem.includes(i))) S.ana = [null, null];
+  if (S.sel != null && !passam.has(S.sel)) S.sel = null;
+}
 function rerender() {
   novaPesquisa();
   save();
   renderExplore();
 }
 function renderVistas() {
+  tiraForaDosFiltros();
   if (S.sel == null || D[S.sel].pos !== S.pos) {
     const m = [...S.marked].filter((i) => D[i].pos === S.pos);
     if (m.length) S.sel = m[0];
