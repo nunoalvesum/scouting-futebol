@@ -31,7 +31,7 @@ function pontosHTML(i) {
   );
 }
 const getObs = (i) => (fic(i).obs || '').trim();
-/* Nota do cartão (E1) e da exportação: a razão do Rui, ou o aviso de que falta, e por baixo, numa só linha, os pontos fortes e o mais fraco */
+/* Nota do cartão (E1): a razão do Rui, ou o aviso de que falta, e por baixo, numa só linha, os pontos fortes e o mais fraco */
 const notaHTML = (i) => {
   const o = getObs(i);
   const falta = analisado(i) ? 'Razão por escrever' : 'Sem análise: razão e métricas por escolher';

@@ -21,7 +21,7 @@ function comCopia(fn) {
     S.onlyNV = g.onlyNV;
   }
 }
-/* Uma frase, para o Carlos, com os critérios da lista. O ficheiro exportado leva o detalhe, com o peso de cada métrica */
+/* Uma frase, para o Carlos, com os critérios da lista. Vai também no fundo de cada folha do PDF */
 function comoSeChegou() {
   const cv = costV(S.cost);
   const n = actK(S.pos).length;
@@ -130,7 +130,7 @@ function desenhaLista() {
     : vals.length > 1 && Math.min(...vals) !== Math.max(...vals)
       ? `, entre ${fmt(Math.min(...vals))} e ${fmt(Math.max(...vals))} M€`
       : `, ${fmt(vals[0])} M€`;
-  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${rng}</p></div><button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
+  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${rng}</p></div><button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista em PDF</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
  <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${comoSeChegou()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1(L)}
  ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
@@ -152,14 +152,18 @@ function detailHTML(i) {
  <div class="dright">${htmlE5(r, keys, vals, mean)}
  ${htmlE6(i)}
  ${htmlE7(i, r)}</div></div></div>
- <div class="foot2" style="margin-top:8px"><span></span><button class="exb" id="exp">${expIcon()} Exportar lista</button></div></div>`;
+ <div class="foot2" style="margin-top:8px"><span></span><button class="exb" id="pdf">${expIcon()} Exportar ficha em PDF</button></div></div>`;
 }
 function ligarLista() {
   const lp = $('listPage');
   lp.addEventListener('click', (e) => {
     const t = e.target;
     if (t.closest('#exp')) {
-      doExport();
+      exportarLista();
+      return;
+    }
+    if (t.closest('#pdf')) {
+      exportarFicha(S.detail);
       return;
     }
     if (t.closest('#back')) {

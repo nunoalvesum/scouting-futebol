@@ -21,7 +21,7 @@ Cada separador da aplicação tem a sua pasta, e cada vista tem a sua pasta, com
 | `abrir_app_no_edge.bat` | Abre a app no Edge, em `localhost` |
 | `1_exploracao/` | V1 filtros, V2 dispersão e V3 tabela de trabalho |
 | `2_analise/` | V4 jogadores, V5 radar, V6 valores e percentis e V7 semelhantes |
-| `3_lista_curta/` | E1 candidatos, E2 dispersão, E3 a E7 jogador em detalhe, e a exportação |
+| `3_lista_curta/` | E1 candidatos, E2 dispersão, E3 a E7 jogador em detalhe, e a exportação em PDF |
 | `comum/` | O que serve mais do que um separador: leitura dos CSV, contas, gráficos, formatação, aspeto comum e arranque |
 | `dados/` | Os CSV que saem dos notebooks da análise. A aplicação lê-os diretamente |
 | `img/` | Imagens |

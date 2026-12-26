@@ -1,4 +1,4 @@
-/* Gráfico de dispersão rendimento × custo, usado na V2, na E2 e na exportação */
+/* Gráfico de dispersão rendimento × custo, usado na V2 e na E2 */
 function scatterSVG(pts, R, mv, mr, o) {
   const W = o.w,
     H = o.h,

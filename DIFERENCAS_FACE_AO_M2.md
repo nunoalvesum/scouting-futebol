@@ -11,7 +11,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | V4 a V7 Análise | Um ou dois jogadores, radar com eixos fixos, tabela com os dois lado a lado e cinco semelhantes com custo |
 | E1 a E7 Lista curta | Cartões, dispersão de leitura, ficha com radar, barras, observações e cartões |
 | Ligação entre as duas dimensões | As métricas e a razão ficam na ficha. Os filtros e os pesos são copiados no envio e a lista não muda se o Rui continuar a explorar |
-| Exportação | Ficheiro HTML com a lista, o gráfico e as fichas |
+| Exportação | PDF com uma folha por candidato, igual à ficha completa. Na ficha exporta-se só esse jogador |
 
 ## O que o m2 deixou em aberto
 | Questão | No protótipo |

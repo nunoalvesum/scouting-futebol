@@ -103,9 +103,6 @@ function acertaPesos(pos) {
   const ms = S.mets[pos];
   if (ms.length === 1 || !ms.some((m) => peso(pos, m.k) > 0)) ms.forEach((m) => (m.f = 1));
 }
-const rendDesc = (pos) =>
-  `média ponderada dos percentis em ${actK(pos).length} métricas da posição` +
-  (S.mets[pos].some((m) => (m.f ?? 1) !== 1) ? ' (pesos alterados pelo Rui)' : '');
 function median(a) {
   a = a.filter((x) => x != null).sort((x, y) => x - y);
   if (!a.length) return null;

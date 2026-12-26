@@ -1,0 +1,59 @@
+/* Fichas em PDF: uma folha A4 deitada por jogador. No ecrã não se veem */
+#folhas {
+  display: none;
+}
+@page {
+  size: A4 landscape;
+  margin: 9mm;
+}
+@media print {
+  body:has(#folhas) {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body:has(#folhas) > :not(#folhas),
+  #folhas :is(.foot2, .back, .vt) {
+    display: none !important;
+  }
+  #folhas {
+    display: block;
+  }
+  .folha {
+    zoom: var(--folha);
+    break-inside: avoid;
+  }
+  .folha + .folha {
+    break-before: page;
+  }
+  .folha :is(.dpg, .dcard, .two, .dright, .barras) {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .folha .dcard {
+    padding: 0 !important;
+    border: 0;
+    box-shadow: none !important;
+  }
+  .folha .radar {
+    flex: 1;
+    display: grid;
+    align-items: center;
+  }
+  .folha .radar svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .folha .nota {
+    margin: 14px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid #e3e8ed;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #66727e;
+  }
+}

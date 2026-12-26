@@ -79,6 +79,5 @@ const FPL = {
   'Ponta de lança': 'pontas de lança',
 };
 const posTxt = (i) => (D[i].pos === 'GK' || !D[i].func ? POSN[D[i].pos][0] : D[i].func);
-const grupo = () => POSN[S.pos][1] + (S.func ? ` (só ${FPL[S.func]})` : '');
 const AVGK =
   'Guarda-redes: a ordem por rendimento é pouco fiável, porque a maior parte do peso está em métricas pouco fiáveis numa só época. Leia os percentis de cada métrica.';
