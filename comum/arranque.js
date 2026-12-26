@@ -15,7 +15,9 @@ function ligarDica() {
     }
     const i = +p.dataset.i,
       r = D[i];
-    tip.innerHTML = `<b>${esc(r.name)}</b> · ${esc(r.club)}<br>${r.age} anos · ${fint(r.min)} min · ${r.value == null ? '—' : fmt(r.value) + ' M€'}<br>Rendimento ${rend(i) ?? '—'}${S.marked.has(i) ? ' · marcado' : ''}`;
+    // na Lista curta, o rendimento é o da lista da posição dele, e não o dos filtros da Exploração
+    const rv = typeof emPosicao === 'function' ? emPosicao(r.pos, () => rend(i)) : rend(i);
+    tip.innerHTML = `<b>${esc(r.name)}</b> · ${esc(r.club)}<br>${r.age} anos · ${fint(r.min)} min · ${r.value == null ? '—' : fmt(r.value) + ' M€'}<br>Rendimento ${rv ?? '—'}${S.marked.has(i) ? ' · marcado' : ''}`;
     tip.style.display = 'block';
     tip.style.left = e.clientX / Z + 14 + 'px';
     tip.style.top = e.clientY / Z + 14 + 'px';

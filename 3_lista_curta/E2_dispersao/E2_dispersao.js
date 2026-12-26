@@ -1,5 +1,5 @@
 /* E2 · Rendimento × custo, com os candidatos assinalados */
-const htmlE2 = ({ lp, ptsL, R, mv, mr, hl, withV }) =>
+const htmlE2 = ({ lp, ptsL, R, mv, mr, hl, withV, eixo }) =>
   molde('E2_dispersao/E2_dispersao.html', {
     botoes: `<span class="lpt">Pontos:${[
       ['all', 'Todos'],
@@ -15,15 +15,12 @@ const htmlE2 = ({ lp, ptsL, R, mv, mr, hl, withV }) =>
       labels: true,
       shown: new Set(),
       all: lp === 'cand' ? withV : null,
+      eixo,
     }),
-    outros: `<span><i style="background:#C9D0D8"></i>${lp === 'all' ? 'Outros ' + POSN[S.pos][1] : 'Restantes filtrados'}</span>`,
+    outros: `<span><i style="background:#C9D0D8"></i>${lp === 'all' ? (eixo ? 'Outros jogadores' : 'Outros ' + POSN[S.pos][1]) : 'Restantes filtrados'}</span>`,
   });
-/* Com todas as listas juntas só se veem os candidatos: as medianas e a zona verde são de cada posição */
+/* Com todas as listas juntas não há medianas nem zona verde, porque são de cada posição */
 const EIXO_TODAS = 'face à posição de cada um';
-const htmlE2Todas = (pts, R, hl) =>
-  molde('E2_dispersao/E2_dispersao.html', {
-    grafico: scatterSVG(pts, R, null, null, { w: 600, h: 430, hl, labels: true, shown: new Set(), eixo: EIXO_TODAS }),
-  });
 /* Ajusta a altura do gráfico ao espaço livre */
 function fitLSC() {
   const row = document.querySelector('#listPage .lrow'),

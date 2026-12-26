@@ -157,16 +157,26 @@ function desenhaTodas() {
   pg.classList.remove('dmode');
   const grupos = comListas().map((p) => [p, emPosicao(p, listIdx)]);
   const L = grupos.flatMap(([, l]) => l);
+  const lp = S.lpts || 'filt';
   const R = {};
-  grupos.forEach(([p, l]) => emPosicao(p, () => l.forEach((i) => (R[i] = rendX(i)))));
-  const pts = L.filter((i) => D[i].value != null);
+  // cada jogador é avaliado com os critérios da lista da sua posição
+  const fundo = grupos.flatMap(([p, l]) =>
+    emPosicao(p, () => {
+      const f = (lp === 'all' ? pool(p).idx : filtered()).filter((i) => D[i].value != null);
+      [...f, ...l].forEach((i) => (R[i] = rendX(i)));
+      return f;
+    }),
+  );
+  const cand = L.filter((i) => D[i].value != null);
+  const todos = [...new Set([...fundo, ...cand])];
+  const pts = lp === 'cand' ? cand : todos;
   const hl = new Set(S.open);
-  S._lsc = [pts, R, null, null, hl, null, EIXO_TODAS];
+  S._lsc = [pts, R, null, null, hl, lp === 'cand' ? todos : null, EIXO_TODAS];
   const i = L.find((x) => S.open.has(x));
-  pg.innerHTML = `<div class="hd"><div><h1>Lista curta</h1><p>${L.length} candidatos${intervalo(pts.map((x) => D[x].value))}</p></div>${botoesListas()}${ferramentas()}</div>
+  pg.innerHTML = `<div class="hd"><div><h1>Lista curta</h1><p>${L.length} candidatos${intervalo(cand.map((x) => D[x].value))}</p></div>${botoesListas()}${ferramentas()}</div>
  <div class="ctx2">${INFO}O rendimento compara cada jogador com os da sua posição. Escolha uma posição para ver como se chegou a essa lista.</div>${S.env.GK?.ids.length ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1Todas(grupos)}
- ${htmlE2Todas(pts, R, hl)}</div>
+ ${htmlE2({ lp, ptsL: pts, R, mv: null, mr: null, hl, withV: todos, eixo: EIXO_TODAS })}</div>
  ${i == null ? '' : emPosicao(D[i].pos, () => fichaAberta([i]))}
  `;
 }
