@@ -140,7 +140,7 @@ function desenhaLista() {
 /* Jogador em detalhe (E3 a E7) */
 function detailHTML(i) {
   const r = D[i];
-  const keys = radarKeys(i);
+  const keys = fichaKeys(i);
   const vals = keys.map((k) => pct(i, k)),
     mean = keys.map((k) => meanPct(r.pos, k));
   const am = amostra(r.min);
@@ -151,7 +151,7 @@ function detailHTML(i) {
  <div class="two">${htmlE4(i, r)}
  <div class="dright">${htmlE5(r, keys, vals, mean)}
  ${htmlE6(i)}
- ${comCartoes(i) ? htmlE7(r) : ''}</div></div></div>
+ ${htmlE7(i, r)}</div></div></div>
  <div class="foot2" style="margin-top:8px"><span></span><button class="exb" id="exp">${expIcon()} Exportar lista</button></div></div>`;
 }
 function ligarLista() {

@@ -2,7 +2,11 @@
 html:not(.mob) .box.e5 {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: calc(var(--n, 6) * 29px + 50px);
+}
+/* se nem assim couber, rola a coluna toda e nenhuma barra fica escondida */
+html:not(.mob) .dright {
+  overflow-y: auto;
 }
 /* cada linha ocupa 46 px e só encolhe quando há muitas métricas ou pouca altura */
 html:not(.mob) .e5 .barras {
@@ -10,7 +14,6 @@ html:not(.mob) .e5 .barras {
   grid-auto-rows: minmax(29px, 46px);
   align-items: center;
   min-height: 0;
-  overflow-y: auto;
 }
 html:not(.mob) .e5 .mt {
   margin: 0;

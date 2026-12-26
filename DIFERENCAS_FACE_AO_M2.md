@@ -31,6 +31,7 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 | A tabela (V3) assinala quem já está na lista curta | Para o Rui não voltar a enviar os mesmos sem querer. O botão diz se já lá estão ou se a lista vai ser atualizada |
 | Sem marcados, a Análise pede para marcar um ou dois; com mais de dois, pede para escolher só dois | A Análise só compara dois e deve mostrar sempre quem está marcado |
 | Se o Rui acrescentar os cartões à ficha, a V6 mostra os da época | Para os ver ao decidir. Não têm percentil nem entram nas contas |
+| As métricas que o Rui acrescenta na Análise aparecem na E7, em barras, e não no radar e nas barras da ficha | Para o Carlos não as confundir com as da posição |
 | O radar aceita até dez métricas | Com mais, os nomes ficam ilegíveis |
 | Quem não tem razão escrita aparece com um resumo automático, identificado como tal | Para não atribuir ao Rui um texto que ele não escreveu |
 | Botões «Limpar métricas» e «Limpar critérios» | Pedido do grupo. O primeiro tira só as métricas, o segundo volta ao início |

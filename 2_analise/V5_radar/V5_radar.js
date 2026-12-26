@@ -29,11 +29,17 @@ function renderV5({ a, b, keys, va, vb, mean }) {
   S._radar = [keys, ser, rm];
   $('rlg').innerHTML =
     `<span><i style="background:#2547A8;width:11px;height:11px;border-radius:50%"></i>${esc(D[a].name)}</span>${b != null ? `<span><i style="background:#C2500A;width:11px;height:11px;border-radius:0"></i>${esc(D[b].name)}</span>` : ''}${S.ref ? '<span><i style="background:#6B7680;opacity:.6"></i>Média da posição</span>' : ''}`;
-  const etiqueta = (k, nome, curto) => `<span title="Retirar ${nome}" data-tm="${k}"><i>${curto}</i> ×</span>`;
+  const etiqueta = (k, nome, curto, mais) =>
+    `<span${mais ? ' class="mais"' : ''} title="Retirar ${nome}" data-tm="${k}"><i>${curto}</i> ×</span>`;
+  // à parte ficam as que aparecem nas informações adicionais da ficha
+  const extra = adicionais(a);
+  const aParte = extra.map((k) => etiqueta(k, MET[k].label, short(k), true)).join('') + (comCartoes(a) ? etiqueta(CARTOES, 'cartões', 'Cartões', true) : '');
   $('aMets').innerHTML =
     'Na ficha: ' +
-    keys.map((k) => etiqueta(k, MET[k].label, short(k))).join('') +
-    (comCartoes(a) ? etiqueta(CARTOES, 'cartões', 'Cartões') : '');
+    fichaKeys(a)
+      .map((k) => etiqueta(k, MET[k].label, short(k)))
+      .join('') +
+    (aParte ? `<em>À parte:</em>${aParte}` : '');
   const grupos = {};
   for (const m of CAT[S.pos]) if (!keys.includes(m.k) && !DISCIPLINA.includes(m.k)) (grupos[m.fam] ??= []).push([m.k, m.label]);
   if (!comCartoes(a)) grupos.Disciplina = [[CARTOES, 'Cartões amarelos e vermelhos']];
@@ -44,8 +50,14 @@ function renderV5({ a, b, keys, va, vb, mean }) {
     .join('');
   verFamilia(familias.includes(famAberta) ? famAberta : familias[0]);
 }
-const guardaMets = (k) => {
-  for (const i of S.ana) if (i != null) setFic(i, { k });
+const guardaMets = (k, nova) => {
+  // só fica à parte a métrica que não era uma das iniciais
+  const iniciais = actK(S.pos).length >= 6 ? actK(S.pos) : DEF[S.pos].concat(actK(S.pos));
+  for (const i of S.ana) {
+    if (i == null) continue;
+    const mais = (fic(i).mais || []).filter((x) => k.includes(x));
+    setFic(i, { k, mais: nova && !iniciais.includes(nova) ? [...mais, nova] : mais });
+  }
   renderAnalise();
 };
 function ligarV5() {
@@ -99,7 +111,7 @@ function ligarV5() {
       toast('No máximo dez métricas na ficha.');
       return;
     }
-    guardaMets([...k, m]);
+    guardaMets([...k, m], m);
   };
   try {
     new ResizeObserver(fitRadar).observe(document.getElementById('radar'));

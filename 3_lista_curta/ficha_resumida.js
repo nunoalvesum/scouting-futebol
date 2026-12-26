@@ -3,7 +3,7 @@ function fichaResumida(i) {
   const r = D[i];
   const am = amostra(r.min);
   const medio = Math.round(median(pool(r.pos).idx.map((j) => rend(j))) ?? 0);
-  const barras = radarKeys(i)
+  const barras = fichaKeys(i)
     .map((k) => {
       const p = pct(i, k);
       return `<div class="mt"><div class="mr"><span>${MET[k].label}</span><b>${p == null ? '—' : 'melhor que ' + mq(p) + '% dos ' + POSN[r.pos][1]}</b></div>${bar(p, meanPct(r.pos, k))}</div>`;

@@ -16,6 +16,14 @@ function radarKeys(i) {
   if (k.length < 6) for (const d of [...DEF[pos], ...CAT[pos].map((m) => m.k)]) if (!k.includes(d) && k.length < 6) k.push(d);
   return k.slice(0, 10);
 }
+/* As métricas que o Rui acrescenta na Análise vão para as informações adicionais da ficha (E7), e não para o radar e as barras.
+   Se restassem menos de três para o radar, ficam todas juntas. */
+function adicionais(i) {
+  const k = radarKeys(i);
+  const m = (fic(i).mais || []).filter((x) => k.includes(x));
+  return k.length - m.length < 3 ? [] : m;
+}
+const fichaKeys = (i) => radarKeys(i).filter((k) => !adicionais(i).includes(k));
 /* Ao enviar, guarda-se uma cópia dos filtros e dos pesos. Tudo na lista curta é calculado com essa cópia, mesmo que o Rui continue a explorar. */
 function enviar(ids) {
   S.env[S.pos] = {

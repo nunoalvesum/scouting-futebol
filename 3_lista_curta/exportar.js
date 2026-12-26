@@ -35,7 +35,7 @@ function exportHTML() {
   const card = (i) => {
     const r = D[i];
     const am = amostra(r.min);
-    return `<div class="cd"><b style="font-size:17px">${esc(r.name)}</b><div style="font-size:12.5px;color:#66727E">${esc(r.club)} · ${r.age} anos · ${posTxt(i)} · pé ${footTxt(r.foot)}${r.height ? ' · ' + fmt(r.height / 100, 2) + ' m' : ''}</div><div style="display:flex;gap:30px;margin:8px 0"><div><b style="font-size:20px">${r.value == null ? '—' : fmt(r.value) + ' M€'}</b><div style="font-size:11px;color:#66727E">valor de mercado</div></div><div><b style="font-size:20px;color:#1F6B42">${rend(i)}</b><div style="font-size:11px;color:#66727E">rendimento</div></div><div><b style="font-size:20px;color:${am[1]}">${am[0]}</b><div style="font-size:11px;color:#66727E">amostra · ${fint(r.min)} min</div></div></div>${radarKeys(
+    return `<div class="cd"><b style="font-size:17px">${esc(r.name)}</b><div style="font-size:12.5px;color:#66727E">${esc(r.club)} · ${r.age} anos · ${posTxt(i)} · pé ${footTxt(r.foot)}${r.height ? ' · ' + fmt(r.height / 100, 2) + ' m' : ''}</div><div style="display:flex;gap:30px;margin:8px 0"><div><b style="font-size:20px">${r.value == null ? '—' : fmt(r.value) + ' M€'}</b><div style="font-size:11px;color:#66727E">valor de mercado</div></div><div><b style="font-size:20px;color:#1F6B42">${rend(i)}</b><div style="font-size:11px;color:#66727E">rendimento</div></div><div><b style="font-size:20px;color:${am[1]}">${am[0]}</b><div style="font-size:11px;color:#66727E">amostra · ${fint(r.min)} min</div></div></div>${fichaKeys(
       i,
     )
       .map((k) => {
@@ -44,7 +44,7 @@ function exportHTML() {
       })
       .join(
         '',
-      )}<div style="font-size:12px;margin-top:8px;color:#3B4651">${fint(r.mp)} jogos (${fint(r.starts)} a titular) · ${fint(r.gls)} golos · ${fint(r.ast)} assistências${comCartoes(i) ? ` · ${fint(r.crdy)} amarelos · ${fint(r.crdr)} vermelhos` : ''}</div><div class="why"><b>Observações</b>${notaHTML(i)}</div></div>`;
+      )}<div style="font-size:12px;margin-top:8px;color:#3B4651">${fint(r.mp)} jogos (${fint(r.starts)} a titular) · ${fint(r.gls)} golos · ${fint(r.ast)} assistências${comCartoes(i) ? ` · ${fint(r.crdy)} amarelos · ${fint(r.crdr)} vermelhos` : ''}</div>${adicionais(i).length ? `<div style="font-size:12px;margin-top:6px;color:#3B4651"><b>Informações adicionais:</b> ${adicionais(i).map((k) => `${minuscula(MET[k].label)}, melhor que ${mq(pct(i, k))}% dos ${POSN[r.pos][1]}`).join('; ')}</div>` : ''}<div class="why"><b>Observações</b>${notaHTML(i)}</div></div>`;
   };
   return `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Lista curta · ${POSN[S.pos][0]}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>
  <div class="hd"><b>Scouting · Lista curta</b><span>Preparada por Rui (analista de recrutamento) para a reunião com Carlos (diretor desportivo) · época 2024/25</span></div>

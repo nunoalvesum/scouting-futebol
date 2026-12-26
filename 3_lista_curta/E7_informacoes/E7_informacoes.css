@@ -42,3 +42,16 @@
 html.mob .dright .ia {
   grid-template-columns: 1fr 1fr;
 }
+/* métricas acrescentadas: barras iguais às da E5, com espaço entre si e antes dos cartões */
+html:not(.mob) .e7 .mt {
+  margin: 0 0 12px;
+}
+html:not(.mob) .e7 .mt:last-child {
+  margin-bottom: 4px;
+}
+html:not(.mob) .e7 .bw {
+  margin-top: 5px;
+}
+html:not(.mob) .e7 .bt + .mt {
+  margin-top: 14px;
+}
