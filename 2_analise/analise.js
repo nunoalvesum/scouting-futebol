@@ -25,7 +25,6 @@ function renderVistas() {
   const keys = radarKeys(a);
   const P = pool(S.pos);
   $('aTitle').textContent = `Análise · ${D[a].name}${b != null ? ' e ' + D[b].name : ''}`;
-  $('aSub').textContent = `Percentis face aos ${POSN[S.pos][1]} com ≥ ${fint(S.minMin)} min · época 2024/25`;
   document.querySelectorAll('#refSeg button').forEach((x) => x.classList.toggle('on', +x.dataset.r === S.ref));
   const va = keys.map((k) => pct(a, k)),
     vb = b != null ? keys.map((k) => pct(b, k)) : null,
