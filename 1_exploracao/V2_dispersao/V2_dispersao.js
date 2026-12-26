@@ -1,7 +1,6 @@
 /* V2 · Rendimento × custo: gráfico, cartão do jogador selecionado e aviso dos que não têm valor */
 const nvCount = (F, W) => F.length - W.length;
 function renderV2({ F, keys, R, withV, mv, mr, shown }) {
-  $('sInfo').textContent = withV.length + ' ' + POSN[S.pos][1] + ' com valor';
   // o cartão vem antes, porque o espaço que ocupa conta para a altura do gráfico
   $('selCard').innerHTML =
     S.sel != null && D[S.sel].pos === S.pos

@@ -21,6 +21,20 @@ function comCopia(fn) {
     S.onlyNV = g.onlyNV;
   }
 }
+/* Uma frase, para o Carlos, com os critérios da lista. O ficheiro exportado leva o detalhe, com o peso de cada métrica */
+function comoSeChegou() {
+  const cv = costV(S.cost);
+  const n = actK(S.pos).length;
+  const min = S.mets[S.pos].filter((m) => m.min > 0).map((m) => `melhores que ${m.min}% em ${MET[m.k].label.toLowerCase()}`);
+  const pesos = S.mets[S.pos].some((m) => (m.f ?? 1) !== 1) ? ', com os pesos alterados pelo Rui' : '';
+  return (
+    `<b>Como se chegou aqui:</b> ${S.func ? FPL[S.func] : POSN[S.pos][1]} com pelo menos ${fint(S.minMin)} minutos` +
+    (cv === Infinity ? '' : `, até ${fmt(cv, cv < 10 ? 1 : 0)} M€`) +
+    (min.length ? ', ' + min.join(' e ') : '') +
+    (n ? `, avaliados em ${n} ${n === 1 ? 'métrica' : 'métricas'}${pesos}` : '') +
+    `. Lista enviada a ${dataEnv()}.`
+  );
+}
 const dataEnv = () => {
   const e = S.env[S.pos];
   return e
@@ -111,12 +125,13 @@ function desenhaLista() {
   const cv = costV(S.cost);
   const ptsL = lp === 'cand' ? mkV : withV;
   S._lsc = [ptsL, R, mv, mr, hl, lp === 'cand' ? withV : null];
-  const rng = vals.length
-    ? (vals.length > 1 ? fmt(Math.min(...vals)) + ' – ' + fmt(Math.max(...vals)) : fmt(vals[0])) + ' M€'
-    : 'sem valor';
-  const ftc = [...S.mets[S.pos].filter((m) => m.min > 0).map((m) => MET[m.k].label.toLowerCase() + ' ≥ ' + m.min)];
-  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''} · ${rng} · para a reunião com o Carlos, diretor desportivo</p></div><button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
- <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><b>Como se chegou aqui:</b> ${grupo()} com ≥ ${fint(S.minMin)} min${cv === Infinity ? '' : ' e ≤ ' + fmt(cv, cv < 10 ? 1 : 0) + ' M€'}${ftc.length ? ' · ' + ftc.join(', ') : ''} · rendimento = ${rendDesc(S.pos)} · cópia feita no envio, em ${dataEnv()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
+  const rng = !vals.length
+    ? ', sem valor de mercado'
+    : vals.length > 1 && Math.min(...vals) !== Math.max(...vals)
+      ? `, entre ${fmt(Math.min(...vals))} e ${fmt(Math.max(...vals))} M€`
+      : `, ${fmt(vals[0])} M€`;
+  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${rng}</p></div><button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
+ <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${comoSeChegou()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1(L)}
  ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
  ${fichaAberta(L)}

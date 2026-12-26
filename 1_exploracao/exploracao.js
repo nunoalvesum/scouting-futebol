@@ -27,14 +27,13 @@ function renderVistas() {
   fitExp();
   renderV2({ F, keys, R, withV, mv, mr, shown });
 }
-/* Quatro números do topo e linha com os filtros ativos */
+/* Três números do topo e linha com os filtros ativos */
 function renderResumo({ P, F, keys, R, withV, mv, mr }) {
-  const meanV = withV.length ? withV.reduce((a, i) => a + D[i].value, 0) / withV.length : null;
   const nq = withV.filter((i) => D[i].value < mv && R[i] > mr).length;
-  const nm = [...S.marked].filter((i) => D[i] && D[i].pos === S.pos).length;
+  const nm = S.env[S.pos]?.ids.length || 0;
   $('kpis').innerHTML =
     `<div class="k"><span>${POSN[S.pos][1][0].toUpperCase() + POSN[S.pos][1].slice(1)} que passam os filtros${S.onlyNV ? ' (só sem valor)' : ''}</span><b>${F.length} <small>de ${P.idx.length} com ≥ ${fint(S.minMin)} min</small></b></div>
- <div class="k nv"><span>Marcados para a lista curta</span><b>${nm}</b></div><div class="k"><span>Valor de mercado médio</span><b>${fmt(meanV)} <small>M€ nos filtrados</small></b></div>
+ <div class="k nv"><span>Na lista curta</span><b>${nm} <small>${nm === 1 ? POSN[S.pos][0].toLowerCase() : POSN[S.pos][1]}</small></b></div>
  <div class="k gq"><span>Rendimento alto · custo baixo</span><b>${keys.length ? nq : '—'} <small>no quadrante verde</small></b></div>`;
   const cv = costV(S.cost);
   $('ctx').innerHTML =
@@ -47,8 +46,7 @@ function renderResumo({ P, F, keys, R, withV, mv, mr }) {
       ...S.mets[S.pos].filter((m) => m.min > 0).map((m) => MET[m.k].label + ' ≥ ' + m.min),
     ]
       .map((t) => `<span class="chip">${t}</span>`)
-      .join('') +
-    `<span style="margin-left:auto">Percentis face aos ${POSN[S.pos][1]} com ≥ ${fint(S.minMin)} min · época 2024/25</span>`;
+      .join('');
 }
 /* Aperta a tabela e os espaços até caber no ecrã */
 function fitExp() {

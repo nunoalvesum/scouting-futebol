@@ -9,10 +9,9 @@ const apelidos = (a, b) => {
   const u = [a, b].map((i) => D[i].name.split(' ').pop());
   return (u[0] === u[1] ? [a, b].map((i) => D[i].name) : u).map(esc);
 };
-/* Resumo da comparação: em quantas métricas cada um é melhor e a soma dos percentis (só as métricas que os dois têm) */
+/* Resumo da comparação: em quantas métricas cada um é melhor  (só as métricas que os dois têm) */
 function resumoV6(va, vb) {
   const pares = va.map((p, j) => [p, vb[j]]).filter(([p, q]) => p != null && q != null);
-  const soma = (l) => pares.reduce((t, p) => t + p[l], 0);
   const linha = (nome, x, y, de = '') =>
     `<tr class="sum"><td style="font-weight:600">${nome}</td><td class="c"><b style="color:#2547A8">${x}</b>${de}</td><td class="c"><b style="color:#C2500A">${y}</b>${de}</td></tr>`;
   return (
@@ -21,7 +20,7 @@ function resumoV6(va, vb) {
       pares.filter(([p, q]) => p > q).length,
       pares.filter(([p, q]) => q > p).length,
       `/${pares.length}`,
-    ) + linha('Soma dos percentis', soma(0), soma(1))
+    )
   );
 }
 /* Os cartões da época, quando o Rui os acrescenta. Não têm percentil nem entram nas contas */

@@ -53,6 +53,7 @@ function renderV3({ F, keys, R }) {
   $('xCard').style.display = out.length ? 'flex' : 'none';
   $('tX').innerHTML = larg + '<tbody>' + out.map(rowH).join('') + '</tbody>';
   $('tInfo').textContent =
+    'época 2024/25 · ' +
     (S.top === 'all' ? shown.length : 'top ' + shown.length + ' de ' + F.length) +
     ' · ordenada por ' +
     (!keys.length && S.sort.k === 'rend'

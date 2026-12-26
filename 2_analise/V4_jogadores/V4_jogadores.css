@@ -152,3 +152,8 @@ html.mob .pick input {
   background: #e3f3e9;
   color: #1f5d42;
 }
+/* os botões ficam sempre na sua linha, para os dois cartões baterem certo */
+.pcard .pick {
+  flex: 1 0 100%;
+  justify-content: flex-end;
+}

@@ -32,9 +32,6 @@ function renderV4({ a, b, P }) {
           entraram: entraram(i) && ` · ${entraram(i)}`,
           i,
           razao: esc(fic(i).obs || ''),
-          marcar: S.marked.has(i)
-            ? '<span class="tag" style="background:#2547A8;color:#fff">✓ Marcado</span>'
-            : `<button class="tag" data-mark="${i}" style="border:1px solid #2547A8;color:#2547A8;background:#fff">Marcar</button>`,
           enviar: naLista(i)
             ? '<span class="tag nl">✓ Na lista curta</span>'
             : `<button class="swb env" data-env="${i}"${actK(S.pos).length ? '' : ' disabled title="Escolha primeiro pelo menos uma métrica"'}>Enviar para a lista curta</button>`,
@@ -82,10 +79,5 @@ function ligarV4() {
       renderAnalise();
       return;
     }
-    const m = e.target.dataset.mark;
-    if (m == null) return;
-    S.marked.add(+m);
-    save();
-    renderAnalise();
   });
 }

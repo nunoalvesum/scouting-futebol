@@ -17,7 +17,6 @@ const htmlE2 = ({ lp, ptsL, R, mv, mr, hl, withV }) =>
       all: lp === 'cand' ? withV : null,
     }),
     outros: lp === 'all' ? 'Outros ' + POSN[S.pos][1] : 'Restantes filtrados',
-    medianas: lp === 'all' ? 'da posição' : 'dos filtrados',
   });
 /* Ajusta a altura do gráfico ao espaço livre */
 function fitLSC() {
