@@ -1,6 +1,6 @@
 # Protótipo e m2: o que está igual e o que mudou
 
-Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sabe; o grupo deve confirmar as decisões assinaladas.
+Registo das diferenças entre o m2 e o protótipo, tratadas na secção 3.4 do relatório.
 
 ## Como no m2
 | Vista | No protótipo |
@@ -22,8 +22,8 @@ Base para a secção 3.3 do relatório. A coluna «Porquê» só tem o que se sa
 ## Diferenças
 | O que mudou | Porquê |
 |---|---|
-| Os filtros estão num painel lateral, aberto à entrada, em vez de sempre visíveis | O painel já era da versão do Nuno. **O grupo deve dizer porquê** |
-| A aplicação abre sem posição nem métricas escolhidas. O conjunto inicial de cada posição, que o m2 previa já carregado, passou a ser uma sugestão («Usar as métricas sugeridas») | Decisão do grupo, para ser o Rui a definir os critérios. **O grupo deve confirmar as métricas sugeridas de cada posição** |
+| Os filtros estão num painel lateral, aberto à entrada, em vez de sempre visíveis | Dá mais largura à tabela e ao gráfico |
+| A aplicação abre sem posição nem métricas escolhidas. O conjunto inicial de cada posição, que o m2 previa já carregado, passou a ser uma sugestão («Usar as métricas sugeridas») | Decisão do grupo, para ser o Rui a definir os critérios. |
 | A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são todos avaliados com os mesmos critérios. Quem é enviado pela Análise é avaliado com os filtros da lista, que só mudam na Exploração |
 | Um jogador também pode ser enviado a partir da Análise (V4), e não só da tabela (V3) | É muitas vezes na Análise que o Rui se decide por um jogador. Junta-se aos que já estão na lista |
 | Enviar junta à lista quem já lá está; para tirar alguém, usa-se o × na tabela (V3) ou o botão da Lista curta | O Rui pode enviar um jogador de cada vez sem perder os anteriores |
