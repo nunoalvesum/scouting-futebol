@@ -482,3 +482,39 @@ html.mob .cdc {
     transform: translateY(70px);
   }
 }
+/* botões para passar de uma lista para outra */
+.lps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-self: center;
+  margin-left: 14px;
+  padding: 4px;
+  background: #e9edf0;
+  border-radius: 11px;
+}
+.lps button {
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5560;
+  cursor: pointer;
+}
+.lps button span {
+  margin-left: 4px;
+  color: #6b7680;
+}
+.lps button.on {
+  background: var(--g7);
+  color: #fff;
+}
+.lps button.on span {
+  color: #fff;
+}
+html.mob .lps {
+  margin-left: 0;
+  align-self: flex-start;
+}

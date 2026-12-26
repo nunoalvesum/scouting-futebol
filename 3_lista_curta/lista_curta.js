@@ -77,6 +77,27 @@ function abreFecha(i) {
     fim();
   } else document.startViewTransition(() => renderLista(i)).ready.catch(() => {}); // cliques seguidos saltam a transição anterior
 }
+/* Botões para passar de uma lista para outra: só aparecem quando há listas de mais do que uma posição */
+function botoesListas() {
+  const com = Object.keys(POSN).filter((p) => S.env[p]?.ids.length);
+  if (!com.some((p) => p !== S.pos)) return '';
+  return `<div class="lps">${com
+    .map(
+      (p) =>
+        `<button data-lista="${p}" class="${p === S.pos ? 'on' : ''}">${POSN[p][1][0].toUpperCase() + POSN[p][1].slice(1)} <span>${S.env[p].ids.length}</span></button>`,
+    )
+    .join('')}</div>`;
+}
+/* Mudar de lista é mudar de posição, tal como na Exploração */
+function trocaLista(p) {
+  S.pos = p;
+  S.func = '';
+  S.sel = null;
+  S.sort = { k: 'rend', d: -1 };
+  S.open.clear();
+  S.detail = null;
+  renderLista();
+}
 function desenhaLista() {
   const pg = $('listPage');
   if (!S.pos) {
@@ -118,7 +139,7 @@ function desenhaLista() {
       )}</select><select data-o="${id}d"><option value="-1" ${d < 0 ? 'selected' : ''}>maior → menor</option><option value="1" ${d > 0 ? 'selected' : ''}>menor → maior</option></select>`;
   const ord = `<div class="ord"><span>Ordenar</span><div class="oc"><em>1</em>${o(1, S.o1)}</div>${S.o2on ? `<div class="opw"><small>(opcional)</small><div class="oc"><em>2</em>${o(2, S.o2)}</div></div><button class="xx" id="o2x" title="Retirar">×</button>` : `<button class="tag" id="o2add" style="border:1px dashed #9AA5B1;background:#fff">+ segundo critério</button>`}</div>`;
   if (!L.length) {
-    pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>Lista a apresentar ao Carlos, diretor desportivo · época 2024/25</p></div></div><div class="card empty">Ainda não enviou ${POSN[S.pos][1]} para a lista curta. Na Exploração, marque os candidatos na tabela de trabalho e carregue em «Enviar».</div>`;
+    pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>Lista a apresentar ao Carlos, diretor desportivo · época 2024/25</p></div>${botoesListas()}</div><div class="card empty">Ainda não enviou ${POSN[S.pos][1]} para a lista curta. Na Exploração, marque os candidatos na tabela de trabalho e carregue em «Enviar».</div>`;
     return;
   }
   const hl = new Set([...S.open]);
@@ -130,7 +151,7 @@ function desenhaLista() {
     : vals.length > 1 && Math.min(...vals) !== Math.max(...vals)
       ? `, entre ${fmt(Math.min(...vals))} e ${fmt(Math.max(...vals))} M€`
       : `, ${fmt(vals[0])} M€`;
-  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${rng}</p></div><button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista em PDF</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
+  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${rng}</p></div>${botoesListas()}<button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista em PDF</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
  <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${comoSeChegou()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1(L)}
  ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
@@ -158,6 +179,11 @@ function ligarLista() {
   const lp = $('listPage');
   lp.addEventListener('click', (e) => {
     const t = e.target;
+    const li = t.closest('[data-lista]');
+    if (li) {
+      if (li.dataset.lista !== S.pos) trocaLista(li.dataset.lista);
+      return;
+    }
     if (t.closest('#exp')) {
       exportarLista();
       return;

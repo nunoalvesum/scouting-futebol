@@ -27,6 +27,7 @@ Registo das diferenças entre o m2 e o protótipo, tratadas na secção 3.4 do r
 | A cópia dos filtros é uma por lista e não uma por candidato | Os candidatos de uma lista são todos avaliados com os mesmos critérios. Quem é enviado pela Análise é avaliado com os filtros da lista, que só mudam na Exploração |
 | Um jogador também pode ser enviado a partir da Análise (V4), e não só da tabela (V3) | É muitas vezes na Análise que o Rui se decide por um jogador. Junta-se aos que já estão na lista |
 | Enviar junta à lista quem já lá está; para tirar alguém, usa-se o × na tabela (V3) ou o botão da Lista curta | O Rui pode enviar um jogador de cada vez sem perder os anteriores |
+| Botões no topo da Lista curta para passar de uma lista para outra | Os esboços mostravam uma só lista. Quando há listas de mais do que uma posição, muda-se entre elas sem voltar à Exploração |
 | Depois de enviar, o Rui fica onde está | Um aviso confirma o envio e tem a ligação para a lista curta |
 | A tabela (V3) assinala quem já está na lista curta | Para o Rui não voltar a enviar os mesmos sem querer. O botão diz se já lá estão ou se a lista vai ser atualizada |
 | Sem marcados, a Análise pede para marcar um ou dois; com mais de dois, pede para escolher só dois | A Análise só compara dois e deve mostrar sempre quem está marcado |
