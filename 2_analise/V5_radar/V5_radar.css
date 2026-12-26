@@ -79,10 +79,6 @@ html:not(.mob) #aMets {
   margin-top: 14px;
 }
 /* métricas que vão para as informações adicionais da ficha */
-.mets em {
-  font-style: normal;
-  margin-left: 8px;
-}
 .mets span.mais {
   background: #eef2fb;
   border-color: #b9c7ea;

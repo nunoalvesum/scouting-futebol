@@ -30,8 +30,8 @@ function renderV5({ a, b, keys, va, vb, mean }) {
   $('rlg').innerHTML =
     `<span><i style="background:#2547A8;width:11px;height:11px;border-radius:50%"></i>${esc(D[a].name)}</span>${b != null ? `<span><i style="background:#C2500A;width:11px;height:11px;border-radius:0"></i>${esc(D[b].name)}</span>` : ''}${S.ref ? '<span><i style="background:#6B7680;opacity:.6"></i>Média da posição</span>' : ''}`;
   const etiqueta = (k, nome, curto, mais) =>
-    `<span${mais ? ' class="mais"' : ''} title="Retirar ${nome}" data-tm="${k}"><i>${curto}</i> ×</span>`;
-  // à parte ficam as que aparecem nas informações adicionais da ficha
+    `<span${mais ? ' class="mais"' : ''} title="${mais ? 'Aparece nas informações adicionais da ficha. ' : ''}Retirar ${nome}" data-tm="${k}"><i>${curto}</i> ×</span>`;
+  // a azul ficam as que aparecem nas informações adicionais da ficha
   const extra = adicionais(a);
   const aParte = extra.map((k) => etiqueta(k, MET[k].label, short(k), true)).join('') + (comCartoes(a) ? etiqueta(CARTOES, 'cartões', 'Cartões', true) : '');
   $('aMets').innerHTML =
@@ -39,7 +39,7 @@ function renderV5({ a, b, keys, va, vb, mean }) {
     fichaKeys(a)
       .map((k) => etiqueta(k, MET[k].label, short(k)))
       .join('') +
-    (aParte ? `<em>À parte:</em>${aParte}` : '');
+    aParte;
   const grupos = {};
   for (const m of CAT[S.pos]) if (!keys.includes(m.k) && !DISCIPLINA.includes(m.k)) (grupos[m.fam] ??= []).push([m.k, m.label]);
   if (!comCartoes(a)) grupos.Disciplina = [[CARTOES, 'Cartões amarelos e vermelhos']];
