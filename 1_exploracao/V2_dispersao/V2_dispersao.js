@@ -13,16 +13,16 @@ function renderV2({ F, keys, R, withV, mv, mr, shown }) {
       280,
       Math.min(
         460,
-        window.innerHeight / Z - sct - (nvCount(F, withV) ? 92 : 52),
+        window.innerHeight / Z - sct - (nvCount(F, withV) ? 104 : 52),
         tH -
           (sct - document.querySelector('.row2').getBoundingClientRect().top / Z - window.scrollY / Z) -
-          (nvCount(F, withV) ? 92 : 52),
+          (nvCount(F, withV) ? 104 : 52),
       ),
     ),
   );
   $('scatter').innerHTML = !keys.length
     ? '<div class="empty">Sem métricas ativas não há rendimento.<br>Abra os filtros e escolha pelo menos uma métrica.</div>'
-    : scatterSVG(withV, R, mv, mr, { w: MOB() ? 380 : 540, h: MOB() ? 340 : sh, shown: new Set(shown), interactive: true });
+    : scatterSVG(withV, R, mv, mr, { w: MOB() ? 380 : 540, h: MOB() ? 340 : sh, shown: new Set(shown), interactive: true, curto: true });
   const nv = F.length - withV.length;
   $('noVal').style.display = nv ? 'block' : 'none';
   $('noVal').innerHTML =

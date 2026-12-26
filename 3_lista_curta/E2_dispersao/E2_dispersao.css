@@ -46,3 +46,11 @@ html.mob .btf {
   stroke-width: 3.5px;
   stroke-linejoin: round;
 }
+/* legenda com o mesmo espaço da V2 */
+html:not(.mob) #lsc + .sleg {
+  margin: 14px 0 0;
+  padding: 12px 4px 0;
+  border-top: 1px solid #e6ebf0;
+  gap: 28px;
+  justify-content: center;
+}

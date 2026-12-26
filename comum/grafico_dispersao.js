@@ -6,6 +6,8 @@ function scatterSVG(pts, R, mv, mr, o) {
     Rr = 14,
     T = 10,
     B = 48;
+  // o que explica o eixo vai em pequeno, a seguir ao nome
+  const nota = (x) => `<tspan font-size="10.5" font-weight="400" fill="#7A8591">(${x})</tspan>`;
   const vals = (o.all || pts).map((i) => D[i].value);
   const vmin = Math.max(0.05, Math.min(...vals, 1)),
     vmax = Math.max(...vals, 2);
@@ -30,7 +32,7 @@ function scatterSVG(pts, R, mv, mr, o) {
   });
   s += `<line x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="#93A0AC" stroke-dasharray="4 4"/><line x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="#93A0AC" stroke-dasharray="4 4"/>`;
   s += `<text x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
-  s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Valor de mercado · escala logarítmica →</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Rendimento · média ponderada dos percentis →</text>`;
+  s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Valor de mercado ${nota('escala logarítmica')}</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Rendimento ${nota(o.curto ? '0 a 100' : 'média ponderada dos percentis')}</text>`;
   s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="#24734A">★ Rendimento alto · custo baixo</text>`;
   const order = [...pts].sort((a, b) => (S.marked.has(a) ? 1 : 0) - (S.marked.has(b) ? 1 : 0));
   for (const i of order) {

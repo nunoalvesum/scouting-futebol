@@ -69,3 +69,12 @@
   background: var(--g7);
   color: #fff;
 }
+/* legenda com espaço em relação ao radar e às métricas da ficha */
+html:not(.mob) #rlg {
+  margin: 14px 0 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e6ebf0;
+}
+html:not(.mob) #aMets {
+  margin-top: 14px;
+}
