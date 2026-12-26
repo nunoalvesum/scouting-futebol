@@ -288,3 +288,7 @@ html:not(.mob) #tWork th.c {
 html:not(.mob) #tWork th {
   vertical-align: bottom;
 }
+/* botões afastados da legenda */
+html:not(.mob) .lcol .btns {
+  margin-top: 16px;
+}
