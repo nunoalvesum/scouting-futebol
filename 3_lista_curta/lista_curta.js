@@ -41,21 +41,52 @@ const dataEnv = () => {
     ? new Date(e.data).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
     : '—';
 };
+/* O separador abre com todas as listas juntas e depois escolhe-se a posição. Escolher aqui não mexe na posição da Exploração */
+let todas = false,
+  posExploracao = null;
+const comListas = () => Object.keys(POSN).filter((p) => S.env[p]?.ids.length);
+const plural = (p) => POSN[p][1][0].toUpperCase() + POSN[p][1].slice(1);
+function emPosicao(p, fn) {
+  const antes = S.pos;
+  S.pos = p;
+  try {
+    return comCopia(fn);
+  } finally {
+    S.pos = antes;
+  }
+}
+const vejoTodas = () => todas && S.detail == null;
+/* Desenha com os candidatos do que está à vista: uma lista ou todas */
+function comVista(fn) {
+  if (!vejoTodas()) return comCopia(fn);
+  const m = S.marked;
+  S.marked = new Set(comListas().flatMap((p) => S.env[p].ids.map((x) => IDX[x])).filter((i) => i != null));
+  try {
+    return fn();
+  } finally {
+    S.marked = m;
+  }
+}
+function mostrarLista() {
+  posExploracao = S.pos;
+  todas = comListas().length > 1;
+  if (S.detail != null && D[S.detail]) S.pos = D[S.detail].pos;
+  renderLista();
+}
 /* Tudo na lista curta é desenhado com a cópia dos filtros feita no envio */
 /* O argumento é o jogador que se acabou de abrir, para a lista rolar até ele ficar todo à vista */
 function renderLista(aberto = null) {
   const y = document.querySelector('.lcl')?.scrollTop ?? 0;
-  if (!S.pos) {
-    const u = Object.entries(S.env).sort((a, b) => (a[1].data < b[1].data ? 1 : -1))[0];
-    if (u) S.pos = u[0];
-  }
-  comCopia(desenhaLista);
+  const com = comListas();
+  if (com.length < 2) todas = false;
+  if (com.length === 1 && S.detail == null) S.pos = com[0];
+  comVista(vejoTodas() ? desenhaTodas : desenhaLista);
   ajustaLista(y, aberto);
-  requestAnimationFrame(() => comCopia(fitLSC));
+  requestAnimationFrame(() => comVista(fitLSC));
 }
 /* Alturas da lista e do gráfico e posição da lista */
 function ajustaLista(y, aberto) {
-  comCopia(fitLSC);
+  comVista(fitLSC);
   chkScr();
   const l = document.querySelector('.lcl');
   if (!l) return;
@@ -77,26 +108,67 @@ function abreFecha(i) {
     fim();
   } else document.startViewTransition(() => renderLista(i)).ready.catch(() => {}); // cliques seguidos saltam a transição anterior
 }
-/* Botões para passar de uma lista para outra: só aparecem quando há listas de mais do que uma posição */
+/* Botões para ver só uma posição. Carregar outra vez na que está escolhida volta a mostrar todas. Com uma só lista não aparecem */
 function botoesListas() {
-  const com = Object.keys(POSN).filter((p) => S.env[p]?.ids.length);
+  const com = comListas();
   if (!com.some((p) => p !== S.pos)) return '';
   return `<div class="lps">${com
-    .map(
-      (p) =>
-        `<button data-lista="${p}" class="${p === S.pos ? 'on' : ''}">${POSN[p][1][0].toUpperCase() + POSN[p][1].slice(1)} <span>${S.env[p].ids.length}</span></button>`,
-    )
+    .map((p) => {
+      const on = !todas && p === S.pos;
+      return `<button data-lista="${p}" class="${on ? 'on' : ''}" title="${on ? 'Voltar a ver todas as posições' : 'Ver só os ' + POSN[p][1]}">${plural(p)} <span>${S.env[p].ids.length}</span></button>`;
+    })
     .join('')}</div>`;
 }
-/* Mudar de lista é mudar de posição, tal como na Exploração */
 function trocaLista(p) {
-  S.pos = p;
-  S.func = '';
-  S.sel = null;
-  S.sort = { k: 'rend', d: -1 };
+  todas = !todas && p === S.pos && comListas().length > 1;
+  if (!todas) S.pos = p;
   S.open.clear();
   S.detail = null;
   renderLista();
+}
+/* Intervalo de valores de mercado dos candidatos, para o topo */
+function intervalo(vals) {
+  if (!vals.length) return ', sem valor de mercado';
+  const a = Math.min(...vals),
+    b = Math.max(...vals);
+  return a !== b ? `, entre ${fmt(a)} e ${fmt(b)} M€` : `, ${fmt(a)} M€`;
+}
+const INFO =
+  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+/* Botões de exportar e de ordenar */
+function ferramentas() {
+  const o = (id, [k, d]) =>
+    `<select data-o="${id}k">${[
+      ['rend', 'Rendimento'],
+      ['value', 'Valor'],
+      ['age', 'Idade'],
+      ['min', 'Minutos'],
+    ]
+      .map(([v, t]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${t}</option>`)
+      .join(
+        '',
+      )}</select><select data-o="${id}d"><option value="-1" ${d < 0 ? 'selected' : ''}>maior → menor</option><option value="1" ${d > 0 ? 'selected' : ''}>menor → maior</option></select>`;
+  const ord = `<div class="ord"><span>Ordenar</span><div class="oc"><em>1</em>${o(1, S.o1)}</div>${S.o2on ? `<div class="opw"><small>(opcional)</small><div class="oc"><em>2</em>${o(2, S.o2)}</div></div><button class="xx" id="o2x" title="Retirar">×</button>` : `<button class="tag" id="o2add" style="border:1px dashed #9AA5B1;background:#fff">+ segundo critério</button>`}</div>`;
+  return `<button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista em PDF</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div>`;
+}
+/* Todas as listas juntas: os cartões vão por posição e o gráfico tem só os candidatos */
+function desenhaTodas() {
+  const pg = $('listPage');
+  pg.classList.remove('dmode');
+  const grupos = comListas().map((p) => [p, emPosicao(p, listIdx)]);
+  const L = grupos.flatMap(([, l]) => l);
+  const R = {};
+  grupos.forEach(([p, l]) => emPosicao(p, () => l.forEach((i) => (R[i] = rendX(i)))));
+  const pts = L.filter((i) => D[i].value != null);
+  const hl = new Set(S.open);
+  S._lsc = [pts, R, null, null, hl, null, EIXO_TODAS];
+  const i = L.find((x) => S.open.has(x));
+  pg.innerHTML = `<div class="hd"><div><h1>Lista curta</h1><p>${L.length} candidatos${intervalo(pts.map((x) => D[x].value))}</p></div>${botoesListas()}${ferramentas()}</div>
+ <div class="ctx2">${INFO}O rendimento compara cada jogador com os da sua posição. Escolha uma posição para ver como se chegou a essa lista.</div>${S.env.GK?.ids.length ? `<div class="warn gk">${AVGK}</div>` : ''}
+ <div class="lrow">${htmlE1Todas(grupos)}
+ ${htmlE2Todas(pts, R, hl)}</div>
+ ${i == null ? '' : emPosicao(D[i].pos, () => fichaAberta([i]))}
+ `;
 }
 function desenhaLista() {
   const pg = $('listPage');
@@ -126,18 +198,6 @@ function desenhaLista() {
   const mv = median(base.map((i) => D[i].value)),
     mr = median(base.map((i) => R[i]));
   const meanV = withV.reduce((a, i) => a + D[i].value, 0) / Math.max(1, withV.length);
-  const o = (id, [k, d]) =>
-    `<select data-o="${id}k">${[
-      ['rend', 'Rendimento'],
-      ['value', 'Valor'],
-      ['age', 'Idade'],
-      ['min', 'Minutos'],
-    ]
-      .map(([v, t]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${t}</option>`)
-      .join(
-        '',
-      )}</select><select data-o="${id}d"><option value="-1" ${d < 0 ? 'selected' : ''}>maior → menor</option><option value="1" ${d > 0 ? 'selected' : ''}>menor → maior</option></select>`;
-  const ord = `<div class="ord"><span>Ordenar</span><div class="oc"><em>1</em>${o(1, S.o1)}</div>${S.o2on ? `<div class="opw"><small>(opcional)</small><div class="oc"><em>2</em>${o(2, S.o2)}</div></div><button class="xx" id="o2x" title="Retirar">×</button>` : `<button class="tag" id="o2add" style="border:1px dashed #9AA5B1;background:#fff">+ segundo critério</button>`}</div>`;
   if (!L.length) {
     pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>Lista a apresentar ao Carlos, diretor desportivo · época 2024/25</p></div>${botoesListas()}</div><div class="card empty">Ainda não enviou ${POSN[S.pos][1]} para a lista curta. Na Exploração, marque os candidatos na tabela de trabalho e carregue em «Enviar».</div>`;
     return;
@@ -146,13 +206,8 @@ function desenhaLista() {
   const cv = costV(S.cost);
   const ptsL = lp === 'cand' ? mkV : withV;
   S._lsc = [ptsL, R, mv, mr, hl, lp === 'cand' ? withV : null];
-  const rng = !vals.length
-    ? ', sem valor de mercado'
-    : vals.length > 1 && Math.min(...vals) !== Math.max(...vals)
-      ? `, entre ${fmt(Math.min(...vals))} e ${fmt(Math.max(...vals))} M€`
-      : `, ${fmt(vals[0])} M€`;
-  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${rng}</p></div>${botoesListas()}<button class="exb exh exo" id="exp">${expIcon('#1F5D42')} Exportar lista em PDF</button><div class="ordw"><button class="ordb ${S.ordOpen ? 'on' : ''}" id="ordB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Ordenar: <b>${{ rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o1[0]]}${S.o2on ? ' + ' + { rend: 'Rendimento', value: 'Valor', age: 'Idade', min: 'Minutos' }[S.o2[0]].toLowerCase() : ''}</b> ▾</button>${S.ordOpen ? `<div class="ordp">${ord}</div>` : ''}</div></div>
- <div class="ctx2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A949D" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${comoSeChegou()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
+  pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${intervalo(vals)}</p></div>${botoesListas()}${ferramentas()}</div>
+ <div class="ctx2">${INFO}${comoSeChegou()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1(L)}
  ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
  ${fichaAberta(L)}
@@ -175,13 +230,20 @@ function detailHTML(i) {
  ${htmlE7(i, r)}</div></div></div>
  <div class="foot2" style="margin-top:8px"><span></span><button class="exb" id="pdf">${expIcon()} Exportar ficha em PDF</button></div></div>`;
 }
+function abreDetalhe(i) {
+  S.detail = i;
+  S.pos = D[i].pos;
+  renderLista();
+}
 function ligarLista() {
+  // antes de sair, repõe a posição que estava na Exploração
+  window.addEventListener('pagehide', () => (S.pos = posExploracao));
   const lp = $('listPage');
   lp.addEventListener('click', (e) => {
     const t = e.target;
     const li = t.closest('[data-lista]');
     if (li) {
-      if (li.dataset.lista !== S.pos) trocaLista(li.dataset.lista);
+      trocaLista(li.dataset.lista);
       return;
     }
     if (t.closest('#exp')) {
@@ -221,8 +283,7 @@ function ligarLista() {
     }
     const det = t.closest('[data-det]');
     if (det) {
-      S.detail = +det.dataset.det;
-      renderLista();
+      abreDetalhe(+det.dataset.det);
       window.scrollTo(0, 0);
       return;
     }
@@ -234,10 +295,9 @@ function ligarLista() {
     const pt = t.closest('.pt');
     const tr = t.closest('[data-open]');
     const i = pt ? +pt.dataset.i : tr ? +tr.dataset.open : null;
-    if (i != null && S.env[S.pos] && S.env[S.pos].ids.includes(D[i].id)) {
+    if (i != null && naLista(i)) {
       if (pt) {
-        S.detail = i;
-        renderLista();
+        abreDetalhe(i);
         window.scrollTo(0, 0);
       } else {
         abreFecha(i);
@@ -268,7 +328,7 @@ function ligarLista() {
 }
 window.addEventListener('resize', () => {
   requestAnimationFrame(fitDR);
-  requestAnimationFrame(() => comCopia(fitLSC));
+  requestAnimationFrame(() => comVista(fitLSC));
 });
 arrancar({
   moldes: [
@@ -282,5 +342,5 @@ arrancar({
     'E7_informacoes/E7_informacoes.html',
   ],
   ligar: ligarLista,
-  mostrar: renderLista,
+  mostrar: mostrarLista,
 });

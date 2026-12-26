@@ -12,10 +12,15 @@ function listIdx() {
     return c(f1(a), f1(b), S.o1[1]) || (S.o2on ? c(f2(a), f2(b), S.o2[1]) : 0);
   });
 }
-const htmlE1 = (L) =>
+const htmlE1 = (L) => molde('E1_candidatos/E1_candidatos.html', { numero: L.length, linhas: linhasE1(L) });
+/* Todas as listas juntas, com um título por posição */
+const htmlE1Todas = (grupos) =>
   molde('E1_candidatos/E1_candidatos.html', {
-    numero: L.length,
-    linhas: L.map((i) => {
+    numero: grupos.reduce((n, [, L]) => n + L.length, 0),
+    linhas: grupos.map(([p, L]) => `<div class="lpos">${plural(p)}</div>${emPosicao(p, () => linhasE1(L))}`).join(''),
+  });
+const linhasE1 = (L) =>
+  L.map((i) => {
       const r = D[i];
       const am = amostra(r.min);
       const fi = footImg(r.foot);
@@ -40,5 +45,4 @@ const htmlE1 = (L) =>
         valor: r.value == null ? '—' : fmt(r.value) + ' M€',
         nota: notaHTML(i),
       });
-    }).join(''),
-  });
+    }).join('');

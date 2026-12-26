@@ -21,7 +21,8 @@ function scatterSVG(pts, R, mv, mr, o) {
       s +
       `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#7A8591" font-size="13">Nenhum jogador com valor nestes filtros</text></svg>`
     );
-  s += `<rect x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="#E8F4EC" rx="6"/>`;
+  const med = mv != null; // com jogadores de várias posições não há medianas nem zona verde
+  if (med) s += `<rect x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="#E8F4EC" rx="6"/>`;
   [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]
     .filter((t) => t >= vmin * 0.8 && t <= vmax * 1.25)
     .forEach((t) => {
@@ -30,10 +31,10 @@ function scatterSVG(pts, R, mv, mr, o) {
   [20, 40, 60, 80].forEach((t) => {
     s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#EEF1F4"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end" font-size="10.5" fill="#7A8591">${t}</text>`;
   });
-  s += `<line x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="#93A0AC" stroke-dasharray="4 4"/><line x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="#93A0AC" stroke-dasharray="4 4"/>`;
-  s += `<text x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
-  s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Valor de mercado ${nota('escala logarítmica')}</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Rendimento ${nota(o.curto ? '0 a 100' : 'média ponderada dos percentis')}</text>`;
-  s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="#24734A">★ Rendimento alto · custo baixo</text>`;
+  if (med) s += `<line x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="#93A0AC" stroke-dasharray="4 4"/><line x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="#93A0AC" stroke-dasharray="4 4"/>`;
+  if (med) s += `<text x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
+  s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Valor de mercado ${nota('escala logarítmica')}</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Rendimento ${nota(o.eixo || (o.curto ? '0 a 100' : 'média ponderada dos percentis'))}</text>`;
+  if (med) s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="#24734A">★ Rendimento alto · custo baixo</text>`;
   const order = [...pts].sort((a, b) => (S.marked.has(a) ? 1 : 0) - (S.marked.has(b) ? 1 : 0));
   for (const i of order) {
     const x = X(D[i].value),
@@ -71,7 +72,7 @@ function scatterSVG(pts, R, mv, mr, o) {
       ];
       let best = null,
         bs = 1e9;
-      C.forEach(([dx, dy], k) => {
+      const tenta = ([dx, dy], k) => {
         const r = { x: p.x + dx, y: p.y + dy, w, h };
         let sc = k * 2;
         if (r.x < L || r.x + w > W - Rr || r.y < T || r.y + h > H - B) sc += 5000;
@@ -86,7 +87,11 @@ function scatterSVG(pts, R, mv, mr, o) {
           bs = sc;
           best = r;
         }
-      });
+      };
+      C.forEach(tenta);
+      // com muitos candidatos quase no mesmo ponto, procura mais longe para os nomes não se taparem
+      if (bs >= 2000)
+        [0, 24, -24, 48, -48, 72, -72].flatMap((d) => [[44, d - h / 2], [-w - 44, d - h / 2]]).forEach((c, k) => tenta(c, 12 + k));
       placed.push(best);
       const cx = Math.max(best.x, Math.min(p.x, best.x + w)),
         cy = Math.max(best.y, Math.min(p.y, best.y + h));

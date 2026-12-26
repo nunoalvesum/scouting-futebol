@@ -1,13 +1,13 @@
 /* E2 · Rendimento × custo, com os candidatos assinalados */
 const htmlE2 = ({ lp, ptsL, R, mv, mr, hl, withV }) =>
   molde('E2_dispersao/E2_dispersao.html', {
-    botoes: [
+    botoes: `<span class="lpt">Pontos:${[
       ['all', 'Todos'],
       ['filt', 'Dentro dos filtros'],
       ['cand', 'Só candidatos'],
     ]
       .map(([v, t]) => `<button data-lp="${v}" class="${lp === v ? 'on' : ''}">${t}</button>`)
-      .join(''),
+      .join('')}</span>`,
     grafico: scatterSVG(ptsL, R, mv, mr, {
       w: 600,
       h: 430,
@@ -16,7 +16,13 @@ const htmlE2 = ({ lp, ptsL, R, mv, mr, hl, withV }) =>
       shown: new Set(),
       all: lp === 'cand' ? withV : null,
     }),
-    outros: lp === 'all' ? 'Outros ' + POSN[S.pos][1] : 'Restantes filtrados',
+    outros: `<span><i style="background:#C9D0D8"></i>${lp === 'all' ? 'Outros ' + POSN[S.pos][1] : 'Restantes filtrados'}</span>`,
+  });
+/* Com todas as listas juntas só se veem os candidatos: as medianas e a zona verde são de cada posição */
+const EIXO_TODAS = 'face à posição de cada um';
+const htmlE2Todas = (pts, R, hl) =>
+  molde('E2_dispersao/E2_dispersao.html', {
+    grafico: scatterSVG(pts, R, null, null, { w: 600, h: 430, hl, labels: true, shown: new Set(), eixo: EIXO_TODAS }),
   });
 /* Ajusta a altura do gráfico ao espaço livre */
 function fitLSC() {
@@ -39,7 +45,7 @@ function fitLSC() {
   const avail =
     card.clientHeight - (l.offsetTop - card.offsetTop) - (leg ? leg.offsetHeight + parseFloat(getComputedStyle(leg).marginTop) + 6 : 0) - parseFloat(cs.paddingBottom);
   const w = l.clientWidth;
-  const [a, b, c, d, hl, all] = S._lsc;
+  const [a, b, c, d, hl, all, eixo] = S._lsc;
   l.innerHTML = scatterSVG(a, b, c, d, {
     w,
     h: Math.max(fichas ? 190 : 260, avail - 4),
@@ -47,5 +53,6 @@ function fitLSC() {
     labels: true,
     shown: new Set(),
     all,
+    eixo,
   });
 }

@@ -292,3 +292,34 @@ html:not(.mob) #tWork th {
 html:not(.mob) .lcol .btns {
   margin-top: 16px;
 }
+/* marcados que não se veem na tabela */
+.fvista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 2px 4px 2px 12px;
+  background: #fff6df;
+  border: 1px solid #ecd9a0;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6b5210;
+}
+.fvista button {
+  border: 1px solid #dcc27a;
+  border-radius: 8px;
+  background: #fff;
+  padding: 1px 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.fvista button i {
+  font-style: normal;
+  color: #b4442e;
+}
+html.mob #xCard {
+  overflow-x: auto;
+}

@@ -52,6 +52,7 @@ function renderV3({ F, keys, R }) {
   const out = [...extra, ...extraM];
   $('xCard').style.display = out.length ? 'flex' : 'none';
   $('tX').innerHTML = larg + '<tbody>' + out.map(rowH).join('') + '</tbody>';
+  avisoForaDaVista(extra, extraM);
   $('tInfo').textContent =
     'época 2024/25 · ' +
     (S.top === 'all' ? shown.length : 'top ' + shown.length + ' de ' + F.length) +
@@ -87,7 +88,8 @@ function renderV3({ F, keys, R }) {
         : 'Analisar o marcado';
   // se os marcados forem os que já lá estão, não há nada para enviar, a não ser que os filtros tenham mudado
   const novos = nmk.filter((i) => !naLista(i)).length; // o botão só conta quem ainda não está na lista
-  const semNovos = nmk.length > 0 && !novos;
+  // sem marcados, ainda se pode passar a lista para os filtros atuais
+  const semNovos = !novos && (nmk.length > 0 || (S.env[S.pos]?.ids.length > 0 && !mesmosCriterios()));
   const tudoIgual = semNovos && mesmosCriterios();
   $('goList').textContent = tudoIgual
     ? nmk.length === 1
@@ -100,11 +102,34 @@ function renderV3({ F, keys, R }) {
         : novos === 1
           ? 'Enviar 1 marcado para a lista curta'
           : `Enviar ${novos} marcados para a lista curta`;
-  $('goList').disabled = !nmk.length || !keys.length || tudoIgual;
+  $('goList').disabled = (!nmk.length && !semNovos) || !keys.length || tudoIgual;
   $('goList').title = keys.length ? '' : 'Escolha primeiro pelo menos uma métrica';
   return shown;
 }
+/* Quem está marcado mas não se vê na tabela aparece na linha dos filtros, para o Rui não analisar nem enviar ninguém sem dar por isso */
+function avisoForaDaVista(foraTop, foraFiltros) {
+  const nome = (i) => `<button data-mk="${i}" title="Desmarcar">${esc(D[i].name)} <i>×</i></button>`;
+  const parte = (l, t) => (l.length ? `<span>${t}</span>${l.slice(0, 3).map(nome).join('')}${l.length > 3 ? `<span>e mais ${l.length - 3}</span>` : ''}` : '');
+  if (!foraTop.length && !foraFiltros.length) return;
+  $('ctx').insertAdjacentHTML(
+    'beforeend',
+    `<div class="fvista" id="fVista">${parte(foraFiltros, `${foraFiltros.length > 1 ? 'Marcados' : 'Marcado'} fora dos filtros:`)}${parte(foraTop, `${foraTop.length > 1 ? 'Marcados' : 'Marcado'} fora do top ${S.top}:`)}</div>`,
+  );
+}
+function marcaDesmarca(i) {
+  S.marked.has(i) ? S.marked.delete(i) : S.marked.add(i);
+  S.ana = [null, null]; /* a Análise passa a seguir os novos marcados */
+  S.open.delete(i);
+}
 function ligarV3() {
+  $('ctx').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mk]');
+    if (!b) return;
+    const i = +b.dataset.mk;
+    marcaDesmarca(i);
+    if (S.sel === i) S.sel = null;
+    rerender();
+  });
   $('tWork').addEventListener('click', (e) => {
     const th = e.target.closest('th.sort');
     if (th) {
@@ -122,9 +147,7 @@ function ligarV3() {
     const mk = e.target.closest('[data-mk]');
     if (mk) {
       const i = +mk.dataset.mk;
-      S.marked.has(i) ? S.marked.delete(i) : S.marked.add(i);
-      S.ana = [null, null]; /* a Análise passa a seguir os novos marcados */
-      S.open.delete(i);
+      marcaDesmarca(i);
       rerender();
       return;
     }

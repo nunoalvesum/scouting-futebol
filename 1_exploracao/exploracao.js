@@ -5,7 +5,22 @@ function renderExplore() {
   chkScr();
   fitML();
 }
+/* Mudar a posição ou os critérios é começar outra pesquisa: os marcados da anterior saem da tabela e da Análise.
+   A lista curta e as razões já escritas não mudam. A ordem e o número de jogadores a ver não são critérios. */
+const criterios = () => JSON.stringify([S.pos, S.func, S.minMin, S.cost, S.mets[S.pos]]);
+let criteriosAntes;
+function novaPesquisa() {
+  const agora = criterios();
+  if (agora === criteriosAntes) return;
+  criteriosAntes = agora;
+  const n = S.marked.size;
+  S.marked.clear();
+  S.ana = [null, null];
+  S.sel = null;
+  if (n) toast(n === 1 ? 'Mudou os critérios: o jogador marcado foi desmarcado.' : `Mudou os critérios: os ${n} jogadores marcados foram desmarcados.`);
+}
 function rerender() {
+  novaPesquisa();
   save();
   renderExplore();
 }
@@ -78,6 +93,7 @@ function ligarExploracao() {
   });
 }
 function mostrarExploracao() {
+  criteriosAntes = criterios();
   renderExplore();
   if (!S.pos) sdT(true); // sem posição escolhida, os filtros abrem sozinhos
 }

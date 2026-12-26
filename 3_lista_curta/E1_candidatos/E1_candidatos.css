@@ -337,3 +337,11 @@ html.mob .lct1 {
 .lc {
   flex: none;
 }
+/* título de cada posição, com todas as listas juntas */
+.lpos {
+  flex: none;
+  margin: 4px 2px -4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--g7);
+}

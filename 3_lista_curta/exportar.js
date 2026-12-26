@@ -15,7 +15,7 @@ function exportarPDF(ids, nome) {
   const antes = { titulo: document.title, zoom: h.style.zoom, radar: S._dr };
   const el = document.createElement('div');
   el.id = 'folhas';
-  el.innerHTML = comCopia(() => ids.map((i) => folha(i, ids.length > 1)).join(''));
+  el.innerHTML = ids.map((i) => emPosicao(D[i].pos, () => folha(i, ids.length > 1))).join('');
   document.body.appendChild(el);
   S._dr = antes.radar;
   document.title = nome;
@@ -32,4 +32,7 @@ function exportarPDF(ids, nome) {
   window.print();
 }
 const exportarFicha = (i) => exportarPDF([i], 'Ficha de ' + D[i].name);
-const exportarLista = () => exportarPDF(comCopia(listIdx), 'Lista curta de ' + POSN[S.pos][1]);
+const exportarLista = () =>
+  todas
+    ? exportarPDF(comListas().flatMap((p) => emPosicao(p, listIdx)), 'Lista curta de todas as posições')
+    : exportarPDF(comCopia(listIdx), 'Lista curta de ' + POSN[S.pos][1]);
