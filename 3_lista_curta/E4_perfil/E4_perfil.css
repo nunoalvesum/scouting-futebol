@@ -18,3 +18,7 @@ html.mob #dRadar {
 .warn.e4a {
   margin: 0;
 }
+/* legenda com o mesmo espaço do radar da Análise */
+html:not(.mob) #dRadar + .rlg {
+  margin-top: 14px;
+}
