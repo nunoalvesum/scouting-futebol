@@ -90,3 +90,12 @@ html:not(.mob) #aMets {
   row-gap: 6px;
   overflow: visible;
 }
+
+/* Nota de leitura do radar: a área não mede a qualidade e o radar não muda o rendimento */
+.rnota {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5B6670;
+  text-align: center;
+}
