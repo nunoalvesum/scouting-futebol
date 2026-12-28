@@ -217,7 +217,7 @@ function desenhaLista() {
   const ptsL = lp === 'cand' ? mkV : withV;
   S._lsc = [ptsL, R, mv, mr, hl, lp === 'cand' ? withV : null];
   pg.innerHTML = `<div class="hd"><div><h1>Lista curta · ${POSN[S.pos][0]}</h1><p>${L.length} candidato${L.length > 1 ? 's' : ''}${intervalo(vals)}</p></div>${botoesListas()}${ferramentas()}</div>
- <div class="ctx2">${INFO}${comoSeChegou()} A ordem dos cartões não indica preferência. O valor de mercado é uma estimativa do Transfermarkt e não inclui salários nem comissões.</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
+ <div class="ctx2">${INFO}${comoSeChegou()}</div>${S.pos === 'GK' ? `<div class="warn gk">${AVGK}</div>` : ''}
  <div class="lrow">${htmlE1(L)}
  ${htmlE2({ lp, ptsL, R, mv, mr, hl, withV })}</div>
  ${fichaAberta(L)}

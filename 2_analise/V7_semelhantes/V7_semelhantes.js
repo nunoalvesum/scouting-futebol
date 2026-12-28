@@ -26,7 +26,7 @@ function renderV7({ a }) {
   const sims = semelhantes(a, 5, true);
   const v = D[a].value;
   $('simN').textContent =
-    `semelhança de perfil, não de qualidade · ${v == null ? 'sem limite de valor' : 'até ' + fmt(v) + ' M€'} · clique para comparar`;
+    `perfil em todas as métricas · ${v == null ? 'sem limite de valor' : 'até ' + fmt(v) + ' M€'} · clique para comparar`;
   $('simT').textContent = 'Semelhantes ao ' + D[a].name;
   $('sim').innerHTML = !sims.length
     ? '<div class="empty">Não há jogadores desta posição com um valor igual ou inferior.</div>'

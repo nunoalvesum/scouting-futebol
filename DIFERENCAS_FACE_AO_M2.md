@@ -46,12 +46,3 @@ Registo das diferenças entre o m2 e o protótipo, tratadas na secção 3.4 do r
 | A V7 só mostra semelhantes que não custam mais do que o próprio jogador | O m1 fala em encontrar alternativas mais baratas a um jogador de perfil semelhante |
 | As observações (E6) são só para ler na lista curta; escrevem-se na Análise (V4) | No m2 eram editáveis na E6 antes da reunião. Na lista curta o que está à vista é o que se mostra ao Carlos |
 | A razão e as métricas da ficha não são copiadas no envio, só os filtros e os pesos | A razão só se escreve na Análise, e assim o Rui pode corrigi-la antes da reunião |
-
-## Riscos de leitura do m2 tratados no fim
-| Risco | No protótipo |
-|---|---|
-| Ler a área do radar (V5) como qualidade | Nota por baixo do radar: compare eixo a eixo, a área não mede a qualidade |
-| Pensar que mudar as métricas do radar muda o rendimento do cartão (V4) | A mesma nota diz que o rendimento vem das métricas da Exploração, e o cartão explica-o ao passar o rato |
-| Ler a semelhança (V7) como qualidade igual | A legenda diz «semelhança de perfil, não de qualidade» |
-| Ler o valor de mercado como preço | O eixo das dispersões (V2, E2), o topo da Lista curta e a ficha (E3) dizem que é uma estimativa, sem salários nem comissões |
-| Ler a ordem dos cartões da Lista curta como preferência | O topo da Lista curta diz que a ordem não indica preferência |
