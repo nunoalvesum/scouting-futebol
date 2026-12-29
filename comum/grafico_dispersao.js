@@ -1,7 +1,7 @@
 /* Gráfico de dispersão rendimento × custo, usado na V2 (sobre verde) e na E2 (sobre branco) */
 const CLARO = { grelha: '#EEF1F4', eixo: '#7A8591', titulo: '#3B4651', nota: '#7A8591', zona: '#E8F4EC', zonaT: '#24734A', med: '#93A0AC', medT: '#7A8591', marca: '#2547A8', marcaT: '#fff', borda: '#fff', anel: '#F5C518' };
-/* painel verde da V2: fundo claro, bolas escuras. «fundo» é a cor do painel e tem de ser igual à de V2_painel.css */
-const PAINEL = { fundo: '#D0E7D9', grelha: 'rgba(20,60,42,.13)', eixo: '#3A5548', titulo: '#18212B', nota: '#3A5548', zona: '#AED8BF', zonaT: '#0F4630', med: '#9A6B00', medT: '#5F4300', marca: '#F5C518', marcaT: '#18212B', borda: '#fff', anel: '#18212B', bom: '#14613B', resto: '#26352D', texto: '#18212B' };
+/* painel verde da V2: os pontos têm as cores descritas no relatório. «fundo» é a cor do painel e tem de ser igual à de V2_painel.css */
+const PAINEL = { fundo: '#E2EFE7', grelha: 'rgba(20,60,42,.10)', eixo: '#4C6659', titulo: '#18212B', nota: '#4C6659', zona: '#B9DEC7', zonaT: '#14513A', med: '#5F7A6C', medT: '#3A5548', marca: '#2547A8', marcaT: '#fff', borda: '#fff', anel: '#2547A8', tabela: '#46505B', resto: '#A9B4BD', texto: '#18212B' };
 function scatterSVG(pts, R, mv, mr, o) {
   const W = o.w,
     H = o.h,
@@ -43,9 +43,10 @@ function scatterSVG(pts, R, mv, mr, o) {
   if (med) s += `<line class="medx" x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="${c.med}" stroke-dasharray="4 4"/><line class="medy" x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="${c.med}" stroke-dasharray="4 4"/>`;
   if (med && !o.painel) s += `<text class="medy" x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text class="medx" x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
   s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.titulo}">Valor de mercado ${nota('escala logarítmica')}</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="${c.titulo}">Rendimento ${nota(o.eixo || (o.curto ? '0 a 100' : 'média ponderada dos percentis'))}</text>`;
-  if (med) s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="${c.zonaT}">${o.painel ? 'Rende mais, custa menos' : '★ Rendimento alto · custo baixo'}</text>`;
+  if (med) s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="${c.zonaT}">★ Rendimento alto · custo baixo</text>`;
   const naZona = (i) => med && D[i].value < mv && R[i] > mr;
-  const order = [...pts].sort((a, b) => (S.marked.has(a) ? 1 : 0) - (S.marked.has(b) ? 1 : 0));
+  const nivel = (i) => (S.marked.has(i) ? 2 : o.painel && o.shown.has(i) ? 1 : 0);
+  const order = [...pts].sort((a, b) => nivel(a) - nivel(b));
   for (const i of order) {
     const x = X(D[i].value),
       y = Y(R[i] ?? 0),
@@ -56,10 +57,9 @@ function scatterSVG(pts, R, mv, mr, o) {
     if (o.interactive && S.sel === i)
       s += `<circle class="anel" data-i="${i}" cx="${x}" cy="${y}" r="13" fill="${o.painel ? c.anel : '#2547A8'}" fill-opacity=".12" stroke="${o.painel ? c.anel : '#2547A8'}" stroke-width="2"/>`;
     if (o.painel) {
-      // verde: rende mais e custa menos do que a mediana. Mais apagados e pequenos: fora da tabela
-      const z = naZona(i),
-        forte = inT && o.shown.size <= 40;
-      s += `<circle class="pt" data-i="${i}" cx="${x}" cy="${y}" r="${mk ? 8 : forte ? 6.5 : 5}" fill="${mk ? c.marca : z ? c.bom : c.resto}" fill-opacity="${mk ? 1 : forte ? (z ? 1 : 0.85) : z ? 0.85 : 0.38}" stroke="${c.borda}" stroke-width="1" style="cursor:pointer"/>`;
+      // azul: marcados · cinzento-escuro: na tabela · cinzento-claro: os restantes filtrados
+      const forte = inT && o.shown.size <= 40;
+      s += `<circle class="pt" data-i="${i}" cx="${x}" cy="${y}" r="${mk ? 8 : forte ? 6.5 : 5}" fill="${mk ? c.marca : inT ? c.tabela : c.resto}" stroke="${c.borda}" stroke-width="${mk ? 2 : 1}" style="cursor:pointer"/>`;
       continue;
     }
     s += `<circle class="pt" data-i="${i}" cx="${x}" cy="${y}" r="${mk ? 7 : 5}" fill="${mk ? '#2547A8' : inT ? '#59636E' : '#C9D0D8'}" stroke="#fff" stroke-width="${mk ? 2 : 1.2}" style="cursor:pointer"/>`;
@@ -71,7 +71,7 @@ function scatterSVG(pts, R, mv, mr, o) {
   if (o.labels !== false) {
     const P = pts.map((i) => ({ i, x: X(D[i].value), y: Y(R[i] ?? 0), mk: S.marked.has(i) }));
     const M = P.filter((p) => p.mk).sort((a, b) => a.y - b.y);
-    const placed = med && o.painel ? [{ x: L + 4, y: T + 3, w: 170, h: 20 }] : [];
+    const placed = med && o.painel ? [{ x: L + 4, y: T + 3, w: 200, h: 20 }] : [];
     const h = 19;
     const ov = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     for (const p of M) {

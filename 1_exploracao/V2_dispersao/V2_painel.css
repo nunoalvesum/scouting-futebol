@@ -2,7 +2,7 @@
 #v-exploracao #scCard {
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: #d0e7d9;
+  background: #e2efe7;
   color: var(--ink);
 }
 #scCard .ch h2 {
@@ -50,23 +50,6 @@
 #scCard .pc2 .st i {
   color: var(--ink);
   font-size: 15px;
-}
-/* os marcados têm a mesma cor na tabela e no gráfico */
-#tWork .tg.on {
-  border-color: var(--yel);
-  background: var(--yel);
-  color: var(--ink);
-}
-#tWork .av.m {
-  background: var(--yel);
-  box-shadow: none;
-  color: var(--ink);
-}
-#tWork tr.sel td {
-  background: #fdf6dc;
-}
-#tWork tr.sel td:first-child {
-  box-shadow: inset 4px 0 0 var(--yel);
 }
 html:not(.mob) #v-exploracao .main {
   position: relative;
@@ -118,9 +101,6 @@ html.mob #v-exploracao #scCard {
   margin: 0 -10px;
   padding: 16px 14px !important;
 }
-html.mob #tWork tr.sel td:nth-child(-n + 2) {
-  background: #fdf6dc;
-}
 /* altura fixa, para o gráfico não mudar de sítio ao selecionar um jogador */
 html:not(.mob) #scCard .ch {
   height: 44px;
@@ -143,8 +123,8 @@ html:not(.mob) #scCard #selCard {
   color: #4a3a00;
 }
 .voo.av {
-  background: var(--yel);
-  color: var(--ink);
+  background: var(--navy);
+  color: #fff;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 /* botões e seta da ordenação: a cor da página para onde levam */
