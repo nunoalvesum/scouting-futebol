@@ -86,6 +86,14 @@ button {
   background: var(--g7);
   color: #fff;
 }
+/* cada página tem a sua cor, que só aparece quando se está nela: verde, azul e o amarelo do cartão «Na lista curta» */
+.tabs a.on[href*='analise'] {
+  background: #2c4f9e;
+}
+.tabs a.on[href*='lista_curta'] {
+  background: var(--yel);
+  color: var(--ink);
+}
 .user {
   margin-left: auto;
   display: flex;

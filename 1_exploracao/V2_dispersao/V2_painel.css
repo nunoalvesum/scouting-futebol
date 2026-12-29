@@ -152,9 +152,15 @@ html:not(.mob) #scCard #selCard {
   background: var(--yel);
   color: var(--ink);
 }
-#v-exploracao .b1 {
-  border-color: var(--g7);
-  color: var(--g7);
+/* cada botão tem a cor do separador para onde leva: azul para a Análise, amarelo para a Lista curta */
+#v-exploracao .b1:not(:disabled) {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+#v-exploracao .b1:not(:disabled):hover {
+  border-color: #1d3a8c;
+  background: #1d3a8c;
 }
 #v-exploracao th .so {
   color: var(--g7);
