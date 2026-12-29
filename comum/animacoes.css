@@ -68,7 +68,7 @@
   @starting-style {
     .toast[style*='block'] {
       opacity: 0;
-      translate: 0 24px;
+      translate: 0 -24px;
     }
     .tip[style*='block'],
     .fback.on {

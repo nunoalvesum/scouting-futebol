@@ -553,21 +553,30 @@ tr.sum td.c b {
   font-size: 12px;
   color: var(--mut);
 }
+/* aparece na barra do topo, para nunca tapar os botões nem a tabela */
 .toast {
   position: fixed;
-  bottom: 22px;
+  top: 6px;
   left: 50%;
   transform: translateX(-50%);
-  background: #14261f;
-  color: #fff;
-  padding: 10px 16px;
+  background: #e6f5ec;
+  color: #14261f;
+  padding: 8px 16px;
   border-radius: 10px;
+  white-space: nowrap;
   font-size: 13px;
   display: none;
   z-index: 60;
 }
+html.mob .toast {
+  top: 54px;
+  max-width: calc(100vw - 20px);
+  width: max-content;
+  white-space: normal;
+  box-shadow: 0 4px 14px rgba(16, 32, 24, 0.25);
+}
 .toast a {
-  color: #8fe0b0;
+  color: #1c5a3c;
   font-weight: 700;
   margin-left: 12px;
 }
