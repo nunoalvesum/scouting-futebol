@@ -66,7 +66,7 @@ function renderResumo({ P, F, keys, R, withV, mv, mr }) {
   const nm = S.env[S.pos]?.ids.length || 0;
   $('kpis').innerHTML =
     `<div class="k"><span>${POSN[S.pos][1][0].toUpperCase() + POSN[S.pos][1].slice(1)} que passam os filtros${S.onlyNV ? ' (só sem valor)' : ''}</span><b>${F.length} <small>de ${P.idx.length} com ≥ ${fint(S.minMin)} min</small></b></div>
- <div class="k nv${nm ? ' tem' : ''}"><span>Na lista curta</span><b>${nm} <small>${nm === 1 ? POSN[S.pos][0].toLowerCase() : POSN[S.pos][1]}</small></b></div>
+ ${nm ? '<a class="k nv tem" href="../3_lista_curta/lista_curta.html" title="Abrir a lista curta"' : '<div class="k nv"'}><span>Na lista curta</span><b>${nm} <small>${nm === 1 ? POSN[S.pos][0].toLowerCase() : POSN[S.pos][1]}</small></b>${nm ? '<i class="ir">Abrir →</i></a>' : '</div>'}
  <div class="k gq"><span>Rendimento alto · custo baixo</span><b>${keys.length ? nq : '—'} <small>no quadrante verde</small></b></div>`;
   const cv = costV(S.cost);
   $('ctx').innerHTML =

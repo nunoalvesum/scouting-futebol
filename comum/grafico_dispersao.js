@@ -1,6 +1,6 @@
 /* Gráfico de dispersão rendimento × custo, usado na V2 (sobre verde-escuro) e na E2 (sobre branco) */
 const CLARO = { grelha: '#EEF1F4', eixo: '#7A8591', titulo: '#3B4651', nota: '#7A8591', zona: '#E8F4EC', zonaT: '#24734A', med: '#93A0AC', medT: '#7A8591', marca: '#2547A8', marcaT: '#fff', borda: '#fff', anel: '#F5C518' };
-const ESCURO = { grelha: 'rgba(255,255,255,.12)', eixo: '#B4CFC1', titulo: '#fff', nota: '#B4CFC1', zona: '#2C7A57', zonaT: '#fff', med: '#A9C2B5', medT: '#D5E6DC', marca: '#F5C518', marcaT: '#18212B', borda: '#143D2C', anel: '#fff' };
+const ESCURO = { grelha: 'rgba(255,255,255,.12)', eixo: '#B4CFC1', titulo: '#fff', nota: '#B4CFC1', zona: '#2C7A57', zonaT: '#fff', med: '#F5C518', medT: '#F5C518', marca: '#F5C518', marcaT: '#18212B', borda: '#143D2C', anel: '#fff' };
 function scatterSVG(pts, R, mv, mr, o) {
   const W = o.w,
     H = o.h,
