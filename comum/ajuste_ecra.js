@@ -12,7 +12,9 @@ const MOB = () => window.innerWidth < 820;
 function fit() {
   const m = MOB();
   document.documentElement.classList.toggle('mob', m);
-  Z = m ? 1 : Math.max(0.55, Math.min(1, window.innerWidth / 1640));
+  // em ecrãs baixos encolhe também pela altura, para a tabela com dez jogadores caber com os valores por 90 minutos
+  const alto = Math.max(0.78, window.innerHeight / 860);
+  Z = m ? 1 : Math.max(0.55, Math.min(1, window.innerWidth / 1640, alto));
   document.documentElement.style.zoom = Z;
   document.documentElement.style.setProperty('--z', Z);
 }
