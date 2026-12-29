@@ -71,5 +71,5 @@ function enviarUm(i) {
     S.detail = null;
     save();
   } else enviar([i]);
-  if (!iguais && e?.ids.length) toast(`${D[i].name} foi avaliado com os filtros da lista, que são diferentes dos atuais.`);
+  avisoEnvio(`${D[i].name} está na lista curta.` + (iguais || !e?.ids.length ? '' : ' Foi avaliado com os filtros da lista, que são diferentes dos atuais.'));
 }

@@ -48,7 +48,7 @@ const ANIM = (() => {
       const quem = dono?.dataset.k ?? dono?.dataset.sim ?? texto(dono?.querySelector('b') ?? document.body).slice(0, 40);
       return [e, quem + '|' + nome, e.matches('.hist > i') ? 'height' : 'width', n];
     });
-  const numeros = () => [...document.querySelectorAll('#kpis .k b, #inVer, .lnums b, .stt i, .cdv b')];
+  const numeros = () => [...document.querySelectorAll('#kpis .k b, .lnums b, .stt i, .cdv b')];
 
   function retrato() {
     const f = { pecas: new Map(), cores: new Map(), barras: new Map(), nums: numeros().map(texto) };
@@ -231,7 +231,7 @@ const ANIM = (() => {
         { duration: 1000, delay: n * 130, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' },
       ).onfinish = () => {
         c.remove();
-        destino.animate([{ transform: 'none' }, { transform: destino.offsetWidth > 200 ? 'scale(1.03)' : 'scale(1.18)', background: destino.id === 'goList' ? '#FFF6CF' : '#F5C518', color: '#18212B' }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
+        destino.animate([{ transform: 'none' }, { transform: destino.offsetWidth > 200 ? 'scale(1.03)' : 'scale(1.18)' }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
       };
     });
   }

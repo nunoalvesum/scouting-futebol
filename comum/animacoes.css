@@ -2,7 +2,6 @@
 @media (prefers-reduced-motion: no-preference) {
   button,
   .tabs a,
-  .logo i,
   .chip,
   .lc,
   .swb {
@@ -16,9 +15,6 @@
   }
   button:not(:disabled):active {
     transform: scale(0.96);
-  }
-  .logo:hover i {
-    transform: rotate(-12deg) scale(1.08);
   }
   tbody td {
     transition: background-color 0.2s;
@@ -85,18 +81,18 @@
     }
   }
   /* painel dos filtros: desliza e os cartões entram um a seguir ao outro */
-  body:not(.inicio) .side {
+  .side {
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
-  body:not(.inicio) .side.open > * {
+  .side.open > * {
     animation: da-esquerda 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
-  .side.open > :nth-child(4) { animation-delay: 0.04s !important; }
-  .side.open > :nth-child(5) { animation-delay: 0.08s !important; }
-  .side.open > :nth-child(6) { animation-delay: 0.12s !important; }
-  .side.open > :nth-child(7) { animation-delay: 0.16s !important; }
-  .side.open > :nth-child(8) { animation-delay: 0.2s !important; }
-  .side.open > :nth-child(n + 9) { animation-delay: 0.24s !important; }
+  .side.open > :nth-child(2) { animation-delay: 0.04s !important; }
+  .side.open > :nth-child(3) { animation-delay: 0.08s !important; }
+  .side.open > :nth-child(4) { animation-delay: 0.12s !important; }
+  .side.open > :nth-child(5) { animation-delay: 0.16s !important; }
+  .side.open > :nth-child(6) { animation-delay: 0.2s !important; }
+  .side.open > :nth-child(n + 7) { animation-delay: 0.24s !important; }
 }
 @keyframes da-esquerda {
   from {
@@ -114,68 +110,4 @@
   z-index: 70;
   margin: 0 !important;
   pointer-events: none;
-}
-/* Os filtros da página de entrada recolhem para o botão «Filtros e ordenação» e voltam a abrir dele */
-html:is(.recolhe, .abre) .appbar {
-  view-transition-name: barra;
-}
-html:is(.recolhe, .abre) .inicio .side,
-html.recolhe body:not(.inicio) #fBtn,
-html.abre body:not(.inicio) .side.open,
-html.abre body:not(.inicio):not(:has(.side.open)) #fBtn {
-  view-transition-name: filtros;
-}
-html:is(.recolhe, .abre)::view-transition-group(filtros) {
-  animation-duration: 0.75s;
-  animation-timing-function: cubic-bezier(0.6, 0, 0.15, 1);
-  overflow: clip;
-  border-radius: 14px;
-}
-html:is(.recolhe, .abre)::view-transition-old(filtros),
-html:is(.recolhe, .abre)::view-transition-new(filtros) {
-  height: 100%;
-  object-fit: fill;
-}
-/* os filtros ficam à vista enquanto encolhem e só no fim dão lugar ao botão */
-html.recolhe::view-transition-group(filtros) {
-  animation-duration: 0.85s;
-  z-index: 2;
-}
-html.recolhe::view-transition-old(filtros) {
-  animation: filtros-saem 0.85s both;
-}
-html.recolhe::view-transition-new(filtros) {
-  animation: filtros-entram 0.85s both;
-}
-html.recolhe .side {
-  transition: none !important;
-}
-html.abre::view-transition-group(filtros) {
-  animation-duration: 0.6s;
-}
-html:is(.recolhe, .abre)::view-transition-old(root) {
-  animation-duration: 0.25s;
-}
-html:is(.recolhe, .abre)::view-transition-new(root) {
-  animation-duration: 0.45s;
-}
-@keyframes filtros-saem {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  75%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes filtros-entram {
-  0%,
-  45% {
-    opacity: 0;
-  }
-  75%,
-  100% {
-    opacity: 1;
-  }
 }

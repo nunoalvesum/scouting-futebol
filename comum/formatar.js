@@ -59,6 +59,13 @@ function toast(t) {
   clearTimeout(toast.t);
   toast.t = setTimeout(() => (e.style.display = 'none'), 2600);
 }
+/* Depois de enviar, o Rui fica onde está e só abre a lista se quiser */
+function avisoEnvio(t) {
+  toast(t);
+  $('toast').insertAdjacentHTML('beforeend', '<a href="../3_lista_curta/lista_curta.html">Ver a lista curta →</a>');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => ($('toast').style.display = 'none'), 6000);
+}
 
 const FPL = {
   Central: 'centrais',

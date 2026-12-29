@@ -4,10 +4,8 @@ function renderExplore() {
   ANIM.redesenha(desenhaExplore);
 }
 function desenhaExplore() {
-  if (!S.pos) S.inicio = true;
-  document.body.classList.toggle('inicio', S.inicio);
   renderSide();
-  if (!semPos() && !S.inicio) renderVistas();
+  if (!semPos()) renderVistas();
   chkScr();
   fitML();
 }
@@ -66,7 +64,7 @@ function renderResumo({ P, F, keys, R, withV, mv, mr }) {
   const nm = S.env[S.pos]?.ids.length || 0;
   $('kpis').innerHTML =
     `<div class="k"><span>${POSN[S.pos][1][0].toUpperCase() + POSN[S.pos][1].slice(1)} que passam os filtros${S.onlyNV ? ' (só sem valor)' : ''}</span><b>${F.length} <small>de ${P.idx.length} com ≥ ${fint(S.minMin)} min</small></b></div>
- ${nm ? '<a class="k nv tem" href="../3_lista_curta/lista_curta.html" title="Abrir a lista curta"' : '<div class="k nv"'}><span>Na lista curta</span><b>${nm} <small>${nm === 1 ? POSN[S.pos][0].toLowerCase() : POSN[S.pos][1]}</small></b>${nm ? '</a>' : '</div>'}
+ <div class="k nv"><span>Na lista curta</span><b>${nm} <small>${nm === 1 ? POSN[S.pos][0].toLowerCase() : POSN[S.pos][1]}</small></b></div>
  <div class="k gq"><span>Rendimento alto · custo baixo</span><b>${keys.length ? nq : '—'} <small>no quadrante verde</small></b></div>`;
   const cv = costV(S.cost);
   $('ctx').innerHTML =
@@ -94,7 +92,7 @@ function fitExp() {
     m.classList.add(c);
   }
   const tc = document.querySelector('.lcol>.card');
-  const over = () => (S.top !== 'all' && +S.top <= 10 && ts.scrollHeight > ts.clientHeight + 1) || (tc.getBoundingClientRect().bottom + scrollY) / Z > innerHeight / Z - 14;
+  const over = () => (tc.getBoundingClientRect().bottom + scrollY) / Z > innerHeight / Z - 14;
   for (const c of ['v1', 'v2', 'v3']) {
     if (!over()) break;
     m.classList.add(c);
@@ -104,33 +102,16 @@ function ligarExploracao() {
   ligarV1();
   ligarV2();
   ligarV3();
-  document.querySelector('.logo').addEventListener('click', (e) => {
-    e.preventDefault();
-    voltaInicio();
-  });
   let t;
   window.addEventListener('resize', () => {
     clearTimeout(t);
     t = setTimeout(renderExplore, 150);
   });
 }
-/* O logótipo volta ao ecrã de entrada, com as escolhas que já estavam feitas. Dos outros separadores chega-se com #inicio */
-function voltaInicio() {
-  if (S.inicio) return;
-  ANIM.transita('abre', () => {
-    S.inicio = true;
-    sdT(false);
-    renderExplore();
-    scrollTo(0, 0);
-  });
-}
 function mostrarExploracao() {
-  if (location.hash === '#inicio') {
-    S.inicio = true;
-    history.replaceState(null, '', location.pathname);
-  }
   criteriosAntes = criterios();
   renderExplore();
-  ANIM.entram(S.inicio ? '.side > *' : QUADROS);
+  ANIM.entram(QUADROS);
+  if (!S.pos) sdT(true); // sem posição escolhida, os filtros abrem sozinhos
 }
 arrancar({ ligar: ligarExploracao, mostrar: mostrarExploracao });

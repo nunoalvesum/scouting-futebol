@@ -41,7 +41,7 @@ function fitLSC() {
   const leg = card.querySelector('.sleg');
   const cs = getComputedStyle(card);
   const avail =
-    card.clientHeight - (l.offsetTop - card.offsetTop) - (leg ? leg.offsetHeight + parseFloat(getComputedStyle(leg).marginTop) + 6 : 0) - parseFloat(cs.paddingBottom);
+    card.clientHeight - (l.getBoundingClientRect().top - card.getBoundingClientRect().top) / Z - (leg ? leg.offsetHeight + parseFloat(getComputedStyle(leg).marginTop) + 6 : 0) - parseFloat(cs.paddingBottom);
   const w = l.clientWidth;
   const [a, b, c, d, hl, all, eixo] = S._lsc;
   l.innerHTML = scatterSVG(a, b, c, d, {

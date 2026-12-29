@@ -3,13 +3,8 @@
 function renderFunc() {
   const f = $('fFuncB');
   const on = S.pos && S.pos !== 'GK';
-  // no ecrã de entrada o cartão está sempre lá, para os outros não mudarem de sítio
-  f.style.display = on || S.inicio ? '' : 'none';
-  $('fFunc').disabled = !on;
-  if (!on) {
-    $('fFunc').innerHTML = `<option>${S.pos ? 'Só para jogadores de campo' : 'Depende da posição'}</option>`;
-    return;
-  }
+  f.style.display = on ? '' : 'none';
+  if (!on) return;
   const P = pool(S.pos),
     c = {};
   for (const i of P.idx) {
@@ -24,22 +19,7 @@ function renderFunc() {
       .map(([k, n]) => `<option value="${k}" ${k === S.func ? 'selected' : ''}>${k} (${n})</option>`)
       .join('');
 }
-/* Ecrã de entrada: as posições em cartões e o botão que leva à tabela */
-function renderInicio() {
-  document.querySelectorAll('#pCards button').forEach((b) => {
-    const p = b.dataset.p;
-    b.classList.toggle('on', p === S.pos);
-    b.setAttribute('aria-pressed', p === S.pos);
-    b.querySelector('span').textContent = fint(pool(p).idx.length) + ' jogadores';
-  });
-  const n = S.pos ? filtered().length : 0;
-  const falta = !S.pos ? 'Comece por escolher a posição.' : !S.mets[S.pos].length ? 'Falta escolher pelo menos uma métrica.' : !n ? 'Nenhum jogador passa estes filtros.' : '';
-  $('inMsg').textContent = falta;
-  $('inVer').disabled = !!falta;
-  $('inVer').textContent = falta ? 'Ver jogadores' : `Ver ${fint(n)} ${n === 1 ? POSN[S.pos][0].toLowerCase() : POSN[S.pos][1]} →`;
-}
 function renderSide() {
-  if (S.inicio) renderInicio();
   $('fPos').value = S.pos || '';
   renderFunc();
   $('fMin').value = S.minMin;
@@ -116,7 +96,7 @@ function fitML() {
   const m = $('metList');
   if (!m) return;
   const c = [...m.children];
-  if (S.inicio || c.length <= 4) {
+  if (c.length <= 4) {
     m.style.maxHeight = 'none';
     return;
   }
@@ -158,21 +138,6 @@ function ligarV1() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') sdT(false);
   });
-  $('pCards').onclick = (e) => {
-    const b = e.target.closest('[data-p]');
-    if (!b || b.dataset.p === S.pos) return;
-    $('fPos').value = b.dataset.p;
-    $('fPos').onchange({ target: $('fPos') });
-  };
-  $('inVer').onclick = () => {
-    ANIM.transita('recolhe', () => {
-      S.inicio = false;
-      sdT(false);
-      renderExplore();
-      scrollTo(0, 0);
-      ANIM.entram(QUADROS, 320);
-    });
-  };
   $('fPos').onchange = (e) => {
     S.pos = e.target.value || null;
     S.func = '';
@@ -247,9 +212,7 @@ function ligarV1() {
     S.sort2 = null;
     rerender();
   };
-  $('limpar').onclick = () => ANIM.transita('abre', () => {
-    S.inicio = true;
-    sdT(false);
+  $('limpar').onclick = () => {
     S.pos = null;
     S.func = '';
     S.mets = { DF: [], MF: [], FW: [], GK: [] };
@@ -263,7 +226,7 @@ function ligarV1() {
     S.sort = { k: 'rend', d: -1 };
     S.sort2 = null;
     rerender();
-  });
+  };
   $('metList').addEventListener('click', (e) => {
     if (e.target.id === 'sug') {
       S.mets[S.pos] = DEF[S.pos].map((k) => ({ k, min: 0, f: 1 }));

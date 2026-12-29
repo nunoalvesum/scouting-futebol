@@ -145,9 +145,18 @@ function ligarV3() {
   };
   $('goList').onclick = () => {
     const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
+    const reavalia = !mesmosCriterios() && S.env[S.pos].ids.length > 0;
     const novos = ids.filter((i) => !naLista(i));
     ANIM.voa(novos.map((i) => document.querySelector(`#tWork tr[data-i="${i}"] .av`)).filter(Boolean));
     juntar(ids);
     rerender();
+    avisoEnvio(
+      [
+        novos.length === 1 ? `${D[novos[0]].name} está na lista curta.` : novos.length ? `${novos.length} jogadores novos na lista curta.` : '',
+        reavalia ? 'A lista passou a usar os filtros atuais.' : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+    );
   };
 }
