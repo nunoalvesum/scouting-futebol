@@ -1,4 +1,6 @@
-/* Gráfico de dispersão rendimento × custo, usado na V2 e na E2 */
+/* Gráfico de dispersão rendimento × custo, usado na V2 (sobre verde-escuro) e na E2 (sobre branco) */
+const CLARO = { grelha: '#EEF1F4', eixo: '#7A8591', titulo: '#3B4651', nota: '#7A8591', zona: '#E8F4EC', zonaT: '#24734A', med: '#93A0AC', medT: '#7A8591', marca: '#2547A8', marcaT: '#fff', borda: '#fff', anel: '#F5C518' };
+const ESCURO = { grelha: 'rgba(255,255,255,.12)', eixo: '#B4CFC1', titulo: '#fff', nota: '#B4CFC1', zona: '#2C7A57', zonaT: '#fff', med: '#A9C2B5', medT: '#D5E6DC', marca: '#F5C518', marcaT: '#18212B', borda: '#143D2C', anel: '#fff' };
 function scatterSVG(pts, R, mv, mr, o) {
   const W = o.w,
     H = o.h,
@@ -6,8 +8,9 @@ function scatterSVG(pts, R, mv, mr, o) {
     Rr = 14,
     T = 10,
     B = 48;
+  const c = o.escuro ? ESCURO : CLARO;
   // o que explica o eixo vai em pequeno, a seguir ao nome
-  const nota = (x) => `<tspan font-size="10.5" font-weight="400" fill="#7A8591">(${x})</tspan>`;
+  const nota = (x) => `<tspan font-size="10.5" font-weight="400" fill="${c.nota}">(${x})</tspan>`;
   const vals = (o.all || pts).map((i) => D[i].value);
   const vmin = Math.max(0.05, Math.min(...vals, 1)),
     vmax = Math.max(...vals, 2);
@@ -19,22 +22,23 @@ function scatterSVG(pts, R, mv, mr, o) {
   if (!pts.length)
     return (
       s +
-      `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#7A8591" font-size="13">Nenhum jogador com valor nestes filtros</text></svg>`
+      `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.eixo}" font-size="13">Nenhum jogador com valor nestes filtros</text></svg>`
     );
   const med = mv != null; // com jogadores de várias posições não há medianas nem zona verde
-  if (med) s += `<rect class="zona" x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="#E8F4EC" rx="6"/>`;
+  if (med) s += `<rect class="zona" x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="${c.zona}" rx="6"/>`;
   [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]
     .filter((t) => t >= vmin * 0.8 && t <= vmax * 1.25)
     .forEach((t) => {
-      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="#EEF1F4"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="middle" font-size="10.5" fill="#7A8591">${fmt(t, t < 1 ? 1 : 0)} M€</text>`;
+      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="${c.grelha}"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="middle" font-size="10.5" fill="${c.eixo}">${fmt(t, t < 1 ? 1 : 0)} M€</text>`;
     });
   [20, 40, 60, 80].forEach((t) => {
-    s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#EEF1F4"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end" font-size="10.5" fill="#7A8591">${t}</text>`;
+    s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="${c.grelha}"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end" font-size="10.5" fill="${c.eixo}">${t}</text>`;
   });
-  if (med) s += `<line class="medx" x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="#93A0AC" stroke-dasharray="4 4"/><line class="medy" x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="#93A0AC" stroke-dasharray="4 4"/>`;
-  if (med) s += `<text class="medy" x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text class="medx" x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
-  s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Valor de mercado ${nota('escala logarítmica')}</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Rendimento ${nota(o.eixo || (o.curto ? '0 a 100' : 'média ponderada dos percentis'))}</text>`;
-  if (med) s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="#24734A">★ Rendimento alto · custo baixo</text>`;
+  if (med) s += `<line class="medx" x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="${c.med}" stroke-dasharray="4 4"/><line class="medy" x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="${c.med}" stroke-dasharray="4 4"/>`;
+  if (med && !o.escuro) s += `<text class="medy" x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text class="medx" x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
+  s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.titulo}">Valor de mercado ${nota('escala logarítmica')}</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="${c.titulo}">Rendimento ${nota(o.eixo || (o.curto ? '0 a 100' : 'média ponderada dos percentis'))}</text>`;
+  if (med) s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="${c.zonaT}">${o.escuro ? 'Rende mais, custa menos' : '★ Rendimento alto · custo baixo'}</text>`;
+  const naZona = (i) => med && D[i].value < mv && R[i] > mr;
   const order = [...pts].sort((a, b) => (S.marked.has(a) ? 1 : 0) - (S.marked.has(b) ? 1 : 0));
   for (const i of order) {
     const x = X(D[i].value),
@@ -42,15 +46,26 @@ function scatterSVG(pts, R, mv, mr, o) {
       mk = S.marked.has(i);
     const hl = o.hl && o.hl.has(i);
     const inT = o.shown ? o.shown.has(i) : true;
-    if (hl) s += `<circle class="anel" data-i="${i}" cx="${x}" cy="${y}" r="13" fill="none" stroke="#F5C518" stroke-width="3.5"/>`;
+    if (hl) s += `<circle class="anel" data-i="${i}" cx="${x}" cy="${y}" r="13" fill="none" stroke="${c.anel}" stroke-width="3.5"/>`;
     if (o.interactive && S.sel === i)
-      s += `<circle class="anel" data-i="${i}" cx="${x}" cy="${y}" r="13" fill="#2547A8" fill-opacity=".12" stroke="#2547A8" stroke-width="2"/>`;
+      s += `<circle class="anel" data-i="${i}" cx="${x}" cy="${y}" r="13" fill="${o.escuro ? '#fff' : '#2547A8'}" fill-opacity=".12" stroke="${o.escuro ? '#fff' : '#2547A8'}" stroke-width="2"/>`;
+    if (o.escuro) {
+      // verde-claro: rende mais e custa menos do que a mediana. Mais apagados e pequenos: fora da tabela
+      const z = naZona(i),
+        forte = inT && o.shown.size <= 40;
+      s += `<circle class="pt" data-i="${i}" cx="${x}" cy="${y}" r="${mk ? 8 : forte ? 6.5 : 5}" fill="${mk ? c.marca : z ? '#9FE0B8' : '#fff'}" fill-opacity="${mk ? 1 : forte ? (z ? 1 : 0.85) : z ? 0.6 : 0.3}" stroke="${c.borda}" stroke-width="1" style="cursor:pointer"/>`;
+      continue;
+    }
     s += `<circle class="pt" data-i="${i}" cx="${x}" cy="${y}" r="${mk ? 7 : 5}" fill="${mk ? '#2547A8' : inT ? '#59636E' : '#C9D0D8'}" stroke="#fff" stroke-width="${mk ? 2 : 1.2}" style="cursor:pointer"/>`;
   }
+  const halo = `paint-order="stroke" stroke="#1B4D38" stroke-width="4" stroke-linejoin="round"`;
+  // sobre o verde, o nome das medianas fica por cima dos pontos, para se ler sempre
+  if (med && o.escuro)
+    s += `<text class="medy" x="${W - Rr - 2}" y="${Y(mr) - 6}" text-anchor="end" font-size="11" fill="${c.medT}" ${halo}>mediana do rendimento</text><text class="medx" x="${X(mv) + 6}" y="${H - B - 7}" font-size="11" fill="${c.medT}" ${halo}>mediana do custo</text>`;
   if (o.labels !== false) {
     const P = pts.map((i) => ({ i, x: X(D[i].value), y: Y(R[i] ?? 0), mk: S.marked.has(i) }));
     const M = P.filter((p) => p.mk).sort((a, b) => a.y - b.y);
-    const placed = [];
+    const placed = med && o.escuro ? [{ x: L + 4, y: T + 3, w: 170, h: 20 }] : [];
     const h = 19;
     const ov = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     for (const p of M) {
@@ -96,8 +111,25 @@ function scatterSVG(pts, R, mv, mr, o) {
       const cx = Math.max(best.x, Math.min(p.x, best.x + w)),
         cy = Math.max(best.y, Math.min(p.y, best.y + h));
       const d = Math.hypot(cx - p.x, cy - p.y);
-      if (d > 16) s += `<line x1="${p.x}" y1="${p.y}" x2="${cx}" y2="${cy}" stroke="#2547A8" stroke-width="1.2" opacity=".55"/>`;
-      s += `<g class="lbl"><rect x="${best.x}" y="${best.y}" width="${w}" height="${h}" rx="9.5" fill="#2547A8" stroke="#fff" stroke-width="1.5"/><text x="${best.x + w / 2}" y="${best.y + 13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${esc(n)}</text></g>`;
+      if (d > 16) s += `<line x1="${p.x}" y1="${p.y}" x2="${cx}" y2="${cy}" stroke="${c.marca}" stroke-width="1.2" opacity=".55"/>`;
+      s += `<g class="lbl"><rect x="${best.x}" y="${best.y}" width="${w}" height="${h}" rx="9.5" fill="${c.marca}" stroke="${c.borda}" stroke-width="1.5"/><text x="${best.x + w / 2}" y="${best.y + 13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${c.marcaT}">${esc(n)}</text></g>`;
+    }
+    // os melhores da zona verde aparecem com o nome, se houver espaço
+    if (o.destaques) {
+      const melhores = P.filter((p) => !p.mk && naZona(p.i)).sort((a, b) => a.y - b.y).slice(0, 12);
+      let n = 0;
+      for (const p of melhores) {
+        if (n === o.destaques) break;
+        const nome = D[p.i].name.split(' ').slice(-1)[0];
+        const w = nome.length * 6.8 + 4;
+        const r = [[10, -8], [-w - 10, -8], [-w / 2, -25], [-w / 2, 9]]
+          .map(([dx, dy]) => ({ x: p.x + dx, y: p.y + dy, w, h: 16 }))
+          .find((q) => q.x > L && q.x + w < W - Rr && q.y > T && !placed.some((v) => ov(q, v)) && !P.some((v) => v !== p && v.x > q.x - 4 && v.x < q.x + w + 4 && v.y > q.y - 3 && v.y < q.y + 19));
+        if (!r) continue;
+        n++;
+        placed.push(r);
+        s += `<text class="lbl" x="${r.x + 2}" y="${r.y + 12}" font-size="12" font-weight="600" fill="#fff" ${halo} style="pointer-events:none">${esc(nome)}</text>`;
+      }
     }
   }
   return s + '</svg>';

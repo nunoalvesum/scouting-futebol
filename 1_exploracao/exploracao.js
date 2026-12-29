@@ -94,7 +94,7 @@ function fitExp() {
     m.classList.add(c);
   }
   const tc = document.querySelector('.lcol>.card');
-  const over = () => (tc.getBoundingClientRect().bottom + scrollY) / Z > innerHeight / Z - 14;
+  const over = () => (S.top !== 'all' && +S.top <= 10 && ts.scrollHeight > ts.clientHeight + 1) || (tc.getBoundingClientRect().bottom + scrollY) / Z > innerHeight / Z - 14;
   for (const c of ['v1', 'v2', 'v3']) {
     if (!over()) break;
     m.classList.add(c);

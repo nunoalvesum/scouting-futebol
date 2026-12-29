@@ -1,0 +1,123 @@
+/* V2 · painel verde-escuro, de margem a margem, do lado direito da Exploração */
+#v-exploracao #scCard {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #1b4d38;
+  color: #fff;
+}
+#scCard .ch h2 {
+  font-size: 22px;
+}
+#scCard svg {
+  max-width: none !important;
+}
+#scCard .sleg,
+#scCard .warn {
+  color: #d5e6dc;
+}
+#scCard .warn {
+  padding: 3px 0 3px 10px;
+  border-left: 3px solid var(--yel);
+  border-radius: 0;
+  background: none;
+}
+#scCard .empty {
+  color: #d5e6dc;
+}
+#scCard .pc2 {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#scCard .pc2 .av {
+  display: none;
+}
+#scCard .pc2 .quem {
+  text-align: right;
+}
+#scCard .pc2 b {
+  font-size: 14px;
+}
+#scCard .pc2 :is(span, .st div) {
+  color: #b4cfc1;
+}
+#scCard .pc2 .st {
+  padding: 0 0 0 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  background: none;
+}
+#scCard .pc2 .st i {
+  color: #fff;
+  font-size: 15px;
+}
+/* os marcados têm a mesma cor na tabela e no gráfico */
+#tWork .tg.on {
+  border-color: var(--yel);
+  background: var(--yel);
+  color: var(--ink);
+}
+#tWork .av.m {
+  background: var(--yel);
+  box-shadow: none;
+  color: var(--ink);
+}
+#tWork tr.sel td {
+  background: #fdf6dc;
+}
+#tWork tr.sel td:first-child {
+  box-shadow: inset 4px 0 0 var(--yel);
+}
+html:not(.mob) #v-exploracao .main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh / var(--z, 1) - 46px);
+  padding-right: calc(45% + 20px);
+}
+html:not(.mob) #v-exploracao .main > * {
+  flex: none;
+}
+html:not(.mob) #v-exploracao .main > .row2 {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+html:not(.mob) #scCard {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 45%;
+  padding: 20px 26px 16px !important;
+}
+html:not(.mob) #scCard .sleg {
+  margin-top: 6px;
+  border: 0;
+  gap: 20px;
+  justify-content: flex-start;
+}
+html:not(.mob) #scCard .warn {
+  margin-top: 14px;
+}
+/* com muitos jogadores rola só a tabela, e os botões ficam sempre à vista */
+html:not(.mob) .lcol {
+  height: 100%;
+}
+html:not(.mob) .lcol > .card {
+  flex: 0 1 auto !important;
+  min-height: 0;
+}
+html:not(.mob) .lcol > .card > * {
+  flex: none;
+}
+html:not(.mob) .lcol > .card > .tscroll {
+  flex: 0 1 auto;
+  min-height: 120px;
+  max-height: none;
+}
+html.mob #v-exploracao #scCard {
+  margin: 0 -10px;
+  padding: 16px 14px !important;
+}
+html.mob #tWork tr.sel td:nth-child(-n + 2) {
+  background: #fdf6dc;
+}
