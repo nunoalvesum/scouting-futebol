@@ -235,8 +235,11 @@ html.mob .rsz::after {
   display: block;
   white-space: nowrap;
 }
+/* ao passar o rato, a etiqueta troca «na lista» por «Tirar», sem mudar de tamanho */
 .who .nal {
-  display: inline-block;
+  display: inline-grid;
+  justify-items: center;
+  overflow: hidden;
   margin-left: 6px;
   padding: 1px 7px;
   border-radius: 20px;
@@ -254,13 +257,34 @@ html.mob .rsz::after {
   margin-left: 2px;
   font-style: normal;
 }
-.who .nal:hover {
-  background: #fbe3e3;
-  color: #a32020;
+.who .nal > span {
+  grid-area: 1 / 1;
+  color: inherit;
+  font: inherit;
+  transition:
+    opacity 0.18s,
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.who .nal > span + span {
+  opacity: 0;
+  translate: 0 100%;
+}
+.who .nal:is(:hover, :focus-visible) {
+  background: #c93a3a;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(201, 58, 58, 0.35);
+}
+.who .nal:is(:hover, :focus-visible) > span {
+  opacity: 0;
+  translate: 0 -100%;
+}
+.who .nal:is(:hover, :focus-visible) > span + span {
+  opacity: 1;
+  translate: 0 0;
 }
 /* no telemóvel não cabe ao lado do nome: passa para a linha de baixo */
 html.mob #tWork .who .nal {
-  display: block;
+  display: grid;
   width: max-content;
   margin: 2px 0;
 }
