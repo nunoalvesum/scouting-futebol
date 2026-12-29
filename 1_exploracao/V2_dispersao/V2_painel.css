@@ -1,9 +1,9 @@
-/* V2 · painel verde-escuro, de margem a margem, do lado direito da Exploração */
+/* V2 · painel verde, de margem a margem, do lado direito da Exploração */
 #v-exploracao #scCard {
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: #1b4d38;
-  color: #fff;
+  background: #d0e7d9;
+  color: var(--ink);
 }
 #scCard .ch h2 {
   font-size: 22px;
@@ -13,7 +13,7 @@
 }
 #scCard .sleg,
 #scCard .warn {
-  color: #d5e6dc;
+  color: #2c3f35;
 }
 #scCard .warn {
   padding: 3px 0 3px 10px;
@@ -22,7 +22,7 @@
   background: none;
 }
 #scCard .empty {
-  color: #d5e6dc;
+  color: #2c3f35;
 }
 #scCard .pc2 {
   padding: 0;
@@ -39,16 +39,16 @@
   font-size: 14px;
 }
 #scCard .pc2 :is(span, .st div) {
-  color: #b4cfc1;
+  color: #3a5548;
 }
 #scCard .pc2 .st {
   padding: 0 0 0 12px;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 1px solid rgba(20, 60, 42, 0.3);
   border-radius: 0;
   background: none;
 }
 #scCard .pc2 .st i {
-  color: #fff;
+  color: var(--ink);
   font-size: 15px;
 }
 /* os marcados têm a mesma cor na tabela e no gráfico */
@@ -147,7 +147,7 @@ html:not(.mob) #scCard #selCard {
   color: var(--ink);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
-/* botões e seta da ordenação: amarelo no passo seguinte, verde-escuro no resto */
+/* botões e seta da ordenação: a cor da página para onde levam */
 #v-exploracao .b2 {
   background: var(--yel);
   color: var(--ink);

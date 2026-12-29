@@ -9,7 +9,7 @@ function renderV2({ F, keys, R, withV, mv, mr, shown }) {
   const nv = F.length - withV.length;
   $('noVal').style.display = nv ? 'block' : 'none';
   $('noVal').innerHTML =
-    `${nv} ${POSN[S.pos][1]} sem valor de mercado não aparecem no gráfico · <a href="#" id="nvL" style="color:#F5C518;font-weight:700;text-decoration:none">${S.onlyNV ? 'Ver todos' : 'Ver lista'}</a>`;
+    `${nv} ${POSN[S.pos][1]} sem valor de mercado não aparecem no gráfico · <a href="#" id="nvL" style="color:#0F4630;font-weight:700;text-decoration:none">${S.onlyNV ? 'Ver todos' : 'Ver lista'}</a>`;
   // o gráfico ocupa a altura que sobra no painel, depois do título, da legenda e do aviso
   const painel = $('scCard'),
     fundo = painel.getBoundingClientRect().bottom / Z - parseFloat(getComputedStyle(painel).paddingBottom);
@@ -17,7 +17,7 @@ function renderV2({ F, keys, R, withV, mv, mr, shown }) {
   const sh = Math.floor(Math.max(300, fundo - $('scatter').getBoundingClientRect().top / Z - baixo - 2));
   $('scatter').innerHTML = !keys.length
     ? '<div class="empty">Sem métricas ativas não há rendimento.<br>Abra os filtros e escolha pelo menos uma métrica.</div>'
-    : scatterSVG(withV, R, mv, mr, { w: MOB() ? 380 : Math.max(380, $('scatter').clientWidth), h: MOB() ? 340 : sh, shown: new Set(shown), interactive: true, curto: true, escuro: true, destaques: 5 });
+    : scatterSVG(withV, R, mv, mr, { w: MOB() ? 380 : Math.max(380, $('scatter').clientWidth), h: MOB() ? 340 : sh, shown: new Set(shown), interactive: true, curto: true, painel: true, destaques: 5 });
   ANIM.pontos($('scatter'));
 }
 function ligarV2() {
