@@ -72,10 +72,14 @@ function mostrarLista() {
   todas = comListas().length > 1;
   if (S.detail != null && D[S.detail]) S.pos = D[S.detail].pos;
   renderLista();
+  ANIM.entram('#listPage .hd, .ctx2, .lrow > .card, .cd, .dcard, #listPage .empty');
 }
 /* Tudo na lista curta é desenhado com a cópia dos filtros feita no envio */
 /* O argumento é o jogador que se acabou de abrir, para a lista rolar até ele ficar todo à vista */
 function renderLista(aberto = null) {
+  ANIM.redesenha(() => listaDeNovo(aberto));
+}
+function listaDeNovo(aberto) {
   const y = document.querySelector('.lcl')?.scrollTop ?? 0;
   const com = comListas();
   if (com.length < 2) todas = false;
@@ -124,7 +128,7 @@ function trocaLista(p) {
   if (!todas) S.pos = p;
   S.open.clear();
   S.detail = null;
-  renderLista();
+  ANIM.transita('troca', renderLista);
 }
 /* Intervalo de valores de mercado dos candidatos, para o topo */
 function intervalo(vals) {
@@ -243,7 +247,12 @@ function detailHTML(i) {
 function abreDetalhe(i) {
   S.detail = i;
   S.pos = D[i].pos;
-  renderLista();
+  ANIM.esqueceRadar('dRadar');
+  ANIM.transita('detalhe', () => {
+    renderLista();
+    window.scrollTo(0, 0);
+    ANIM.entram('.dcard .two > *, .dright > *', 200);
+  });
 }
 function ligarLista() {
   // antes de sair, repõe a posição que estava na Exploração
@@ -266,7 +275,7 @@ function ligarLista() {
     }
     if (t.closest('#back')) {
       S.detail = null;
-      renderLista();
+      ANIM.transita('detalhe', renderLista);
       return;
     }
     if (t.closest('#ordB')) {

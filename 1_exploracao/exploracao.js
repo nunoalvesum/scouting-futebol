@@ -1,7 +1,13 @@
 /* Separador Exploração: faz as contas uma vez e entrega-as ao resumo e às vistas V1, V2 e V3 */
+const QUADROS = '#kpis > .k, #ctx, .lcol > .card, #scCard';
 function renderExplore() {
+  ANIM.redesenha(desenhaExplore);
+}
+function desenhaExplore() {
+  if (!S.pos) S.inicio = true;
+  document.body.classList.toggle('inicio', S.inicio);
   renderSide();
-  if (!semPos()) renderVistas();
+  if (!semPos() && !S.inicio) renderVistas();
   chkScr();
   fitML();
 }
@@ -107,6 +113,6 @@ function ligarExploracao() {
 function mostrarExploracao() {
   criteriosAntes = criterios();
   renderExplore();
-  if (!S.pos) sdT(true); // sem posição escolhida, os filtros abrem sozinhos
+  ANIM.entram(S.inicio ? '.side > *' : QUADROS);
 }
 arrancar({ ligar: ligarExploracao, mostrar: mostrarExploracao });

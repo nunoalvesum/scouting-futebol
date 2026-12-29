@@ -145,6 +145,7 @@ function ligarV3() {
     const ids = [...S.marked].filter((i) => D[i].pos === S.pos);
     const reavalia = !mesmosCriterios() && S.env[S.pos].ids.length > 0;
     const novos = ids.filter((i) => !naLista(i));
+    ANIM.voa(novos.map((i) => document.querySelector(`#tWork tr[data-i="${i}"] .av`)).filter(Boolean));
     juntar(ids);
     rerender();
     avisoEnvio(

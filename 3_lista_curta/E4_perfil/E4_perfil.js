@@ -12,6 +12,5 @@ function fitDR() {
   const w = el.clientWidth,
     h = el.clientHeight;
   if (!w || !h) return;
-  const [k, se, m] = S._dr;
-  el.innerHTML = radarSVG(k, se, m, w, h);
+  ANIM.radar(el, S._dr, w, h);
 }

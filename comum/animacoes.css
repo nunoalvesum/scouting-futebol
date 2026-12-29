@@ -1,0 +1,176 @@
+/* Animações que não precisam de JavaScript: botões, cartões, menus, avisos e painel dos filtros */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .tabs a,
+  .chip,
+  .lc,
+  .swb {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      box-shadow 0.25s,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.96);
+  }
+  tbody td {
+    transition: background-color 0.2s;
+  }
+  .pt {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      r 0.2s,
+      fill 0.3s;
+  }
+  .pt:hover {
+    r: 8px;
+  }
+  .anel,
+  .lbl {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .lc:hover {
+    transform: translateY(-2px);
+  }
+  .tg.on {
+    animation: marca 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* avisos, caixa do ponto e menus: aparecem e desaparecem aos poucos */
+  .toast,
+  .tip,
+  .fback,
+  .addsel,
+  #aAddMenu {
+    transition:
+      opacity 0.25s,
+      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.25s allow-discrete;
+  }
+  .toast,
+  .tip,
+  .fback:not(.on),
+  .addsel,
+  #aAddMenu[hidden] {
+    opacity: 0;
+  }
+  .toast[style*='block'],
+  .tip[style*='block'],
+  .fback.on,
+  .addsel[style*='block'],
+  #aAddMenu:not([hidden]) {
+    opacity: 1;
+  }
+  @starting-style {
+    .toast[style*='block'] {
+      opacity: 0;
+      translate: 0 24px;
+    }
+    .tip[style*='block'],
+    .fback.on {
+      opacity: 0;
+    }
+    .addsel[style*='block'],
+    #aAddMenu:not([hidden]) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+  /* painel dos filtros: desliza e os cartões entram um a seguir ao outro */
+  body:not(.inicio) .side {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  body:not(.inicio) .side.open > * {
+    animation: da-esquerda 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .side.open > :nth-child(4) { animation-delay: 0.04s !important; }
+  .side.open > :nth-child(5) { animation-delay: 0.08s !important; }
+  .side.open > :nth-child(6) { animation-delay: 0.12s !important; }
+  .side.open > :nth-child(7) { animation-delay: 0.16s !important; }
+  .side.open > :nth-child(8) { animation-delay: 0.2s !important; }
+  .side.open > :nth-child(n + 9) { animation-delay: 0.24s !important; }
+}
+@keyframes da-esquerda {
+  from {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+}
+@keyframes marca {
+  from {
+    transform: scale(0.5);
+  }
+}
+.voo {
+  position: fixed !important;
+  z-index: 70;
+  margin: 0 !important;
+  pointer-events: none;
+}
+/* Os filtros da página de entrada recolhem para o botão «Filtros e ordenação» e voltam a abrir dele */
+html:is(.recolhe, .abre) .appbar {
+  view-transition-name: barra;
+}
+html:is(.recolhe, .abre) .inicio .side,
+html.recolhe body:not(.inicio) #fBtn,
+html.abre body:not(.inicio) .side.open {
+  view-transition-name: filtros;
+}
+html:is(.recolhe, .abre)::view-transition-group(filtros) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.15, 1);
+  overflow: clip;
+  border-radius: 14px;
+}
+html:is(.recolhe, .abre)::view-transition-old(filtros),
+html:is(.recolhe, .abre)::view-transition-new(filtros) {
+  height: 100%;
+  object-fit: fill;
+}
+/* os filtros ficam à vista enquanto encolhem e só no fim dão lugar ao botão */
+html.recolhe::view-transition-group(filtros) {
+  animation-duration: 0.85s;
+  z-index: 2;
+}
+html.recolhe::view-transition-old(filtros) {
+  animation: filtros-saem 0.85s both;
+}
+html.recolhe::view-transition-new(filtros) {
+  animation: filtros-entram 0.85s both;
+}
+html.recolhe .side {
+  transition: none !important;
+}
+html.abre::view-transition-group(filtros) {
+  animation-duration: 0.6s;
+}
+html:is(.recolhe, .abre)::view-transition-old(root) {
+  animation-duration: 0.25s;
+}
+html:is(.recolhe, .abre)::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+@keyframes filtros-saem {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes filtros-entram {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}

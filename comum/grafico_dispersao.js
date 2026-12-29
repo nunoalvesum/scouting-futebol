@@ -22,7 +22,7 @@ function scatterSVG(pts, R, mv, mr, o) {
       `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#7A8591" font-size="13">Nenhum jogador com valor nestes filtros</text></svg>`
     );
   const med = mv != null; // com jogadores de várias posições não há medianas nem zona verde
-  if (med) s += `<rect x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="#E8F4EC" rx="6"/>`;
+  if (med) s += `<rect class="zona" x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="#E8F4EC" rx="6"/>`;
   [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]
     .filter((t) => t >= vmin * 0.8 && t <= vmax * 1.25)
     .forEach((t) => {
@@ -31,8 +31,8 @@ function scatterSVG(pts, R, mv, mr, o) {
   [20, 40, 60, 80].forEach((t) => {
     s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#EEF1F4"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end" font-size="10.5" fill="#7A8591">${t}</text>`;
   });
-  if (med) s += `<line x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="#93A0AC" stroke-dasharray="4 4"/><line x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="#93A0AC" stroke-dasharray="4 4"/>`;
-  if (med) s += `<text x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
+  if (med) s += `<line class="medx" x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="#93A0AC" stroke-dasharray="4 4"/><line class="medy" x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="#93A0AC" stroke-dasharray="4 4"/>`;
+  if (med) s += `<text class="medy" x="${L + 6}" y="${Y(mr) + 14}" font-size="10" fill="#7A8591">mediana do rendimento</text><text class="medx" x="${X(mv) + 5}" y="${H - B - 6}" font-size="10" fill="#7A8591">mediana do custo</text>`;
   s += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Valor de mercado ${nota('escala logarítmica')}</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#3B4651">Rendimento ${nota(o.eixo || (o.curto ? '0 a 100' : 'média ponderada dos percentis'))}</text>`;
   if (med) s += `<text x="${L + 8}" y="${T + 17}" font-size="11.5" font-weight="700" fill="#24734A">★ Rendimento alto · custo baixo</text>`;
   const order = [...pts].sort((a, b) => (S.marked.has(a) ? 1 : 0) - (S.marked.has(b) ? 1 : 0));
@@ -42,9 +42,9 @@ function scatterSVG(pts, R, mv, mr, o) {
       mk = S.marked.has(i);
     const hl = o.hl && o.hl.has(i);
     const inT = o.shown ? o.shown.has(i) : true;
-    if (hl) s += `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#F5C518" stroke-width="3.5"/>`;
+    if (hl) s += `<circle class="anel" data-i="${i}" cx="${x}" cy="${y}" r="13" fill="none" stroke="#F5C518" stroke-width="3.5"/>`;
     if (o.interactive && S.sel === i)
-      s += `<circle cx="${x}" cy="${y}" r="13" fill="#2547A8" fill-opacity=".12" stroke="#2547A8" stroke-width="2"/>`;
+      s += `<circle class="anel" data-i="${i}" cx="${x}" cy="${y}" r="13" fill="#2547A8" fill-opacity=".12" stroke="#2547A8" stroke-width="2"/>`;
     s += `<circle class="pt" data-i="${i}" cx="${x}" cy="${y}" r="${mk ? 7 : 5}" fill="${mk ? '#2547A8' : inT ? '#59636E' : '#C9D0D8'}" stroke="#fff" stroke-width="${mk ? 2 : 1.2}" style="cursor:pointer"/>`;
   }
   if (o.labels !== false) {

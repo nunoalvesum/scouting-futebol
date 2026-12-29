@@ -5,8 +5,7 @@ function fitRadar() {
   const w = el.clientWidth,
     h = el.clientHeight;
   if (!w || !h) return;
-  const [k, se, m] = S._radar;
-  el.innerHTML = radarSVG(k, se, m, w, h);
+  ANIM.radar(el, S._radar, w, h);
 }
 /* Os cartões entram na ficha como informação adicional (E7), com o número da época, e não como eixo do radar */
 const CARTOES = 'cartoes';
@@ -25,7 +24,6 @@ const verFamilia = (f) => {
 function renderV5({ a, b, keys, va, vb, mean }) {
   const ser = [[va, '#2547A8'], ...(vb ? [[vb, '#C2500A']] : [])],
     rm = S.ref ? mean : null;
-  $('radar').innerHTML = radarSVG(keys, ser, rm, 600, 260);
   S._radar = [keys, ser, rm];
   $('rlg').innerHTML =
     `<span><i style="background:#2547A8;width:11px;height:11px;border-radius:50%"></i>${esc(D[a].name)}</span>${b != null ? `<span><i style="background:#C2500A;width:11px;height:11px;border-radius:0"></i>${esc(D[b].name)}</span>` : ''}${S.ref ? '<span><i style="background:#6B7680;opacity:.6"></i>Média da posição</span>' : ''}`;

@@ -9,6 +9,9 @@ function pedido() {
   return '';
 }
 function renderAnalise() {
+  ANIM.redesenha(desenhaAnalise);
+}
+function desenhaAnalise() {
   const falta = pedido();
   document.querySelector('.ini').textContent = falta;
   if (falta) document.body.classList.add('sempos');
@@ -44,5 +47,8 @@ window.addEventListener('resize', () => requestAnimationFrame(fitRadar));
 arrancar({
   moldes: ['V4_jogadores/V4_cartao.html', 'V4_jogadores/V4_sem_comparacao.html'],
   ligar: ligarAnalise,
-  mostrar: renderAnalise,
+  mostrar: () => {
+    renderAnalise();
+    ANIM.entram('.ini, .apg > .hd, .grid3 .card');
+  },
 });

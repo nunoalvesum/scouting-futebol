@@ -440,7 +440,8 @@ html.mob .cdc {
 .lrow > .card:last-child {
   view-transition-name: grafico;
 }
-.cd {
+.cd,
+.dcard {
   view-transition-name: ficha;
 }
 ::view-transition-group(*),

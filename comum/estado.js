@@ -57,6 +57,7 @@ window.SC = {
 }; // para os testes
 const S = {
   onlyNV: false,
+  inicio: true, // ecrã de entrada, com os filtros na página toda
   pos: null,
   func: '',
   minMin: 900,
@@ -79,7 +80,7 @@ const S = {
 };
 /* As escolhas mantêm-se ao mudar de separador e ao atualizar a página (F5), enquanto a janela estiver aberta.
    Numa janela nova, a aplicação começa sem escolhas. */
-const PASSA = ['onlyNV', 'pos', 'func', 'minMin', 'cost', 'top', 'mets', 'sort', 'sort2', 'ref', 'o1', 'o2', 'o2on', 'lpts'];
+const PASSA = ['inicio', 'onlyNV', 'pos', 'func', 'minMin', 'cost', 'top', 'mets', 'sort', 'sort2', 'ref', 'o1', 'o2', 'o2on', 'lpts'];
 /* Os jogadores guardam-se pelo código e não pela linha, para não se trocarem se os CSV mudarem */
 const codigo = (i) => (i == null ? null : D[i].id);
 const linha = (id) => IDX[id] ?? null;

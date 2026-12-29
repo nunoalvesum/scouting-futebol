@@ -742,7 +742,7 @@ html:active-view-transition-type(separador) .appbar {
   view-transition-name: barra;
 }
 /* na Lista curta, estas partes só se animam em separado ao abrir a ficha */
-html:active-view-transition-type(separador) :is(.lrow > .card, .cd) {
+html:active-view-transition-type(separador) :is(.lrow > .card, .cd, .dcard) {
   view-transition-name: none !important;
 }
 html:active-view-transition-type(separador)::view-transition-group(*),

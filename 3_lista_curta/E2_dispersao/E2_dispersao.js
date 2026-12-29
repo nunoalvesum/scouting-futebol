@@ -28,6 +28,7 @@ function fitLSC() {
   if (!row || !l || !S._lsc) return;
   if (MOB()) {
     row.style.height = '';
+    ANIM.pontos(l);
     return;
   }
   const top = (row.getBoundingClientRect().top + scrollY) / Z;
@@ -52,4 +53,5 @@ function fitLSC() {
     all,
     eixo,
   });
+  ANIM.pontos(l);
 }

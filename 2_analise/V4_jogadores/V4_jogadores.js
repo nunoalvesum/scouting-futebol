@@ -75,6 +75,7 @@ function ligarV4() {
       return;
     }
     if (e.target.dataset.env) {
+      ANIM.voa([e.target.closest('.pcard').querySelector('.bigav')]);
       enviarUm(+e.target.dataset.env);
       renderAnalise();
       return;
