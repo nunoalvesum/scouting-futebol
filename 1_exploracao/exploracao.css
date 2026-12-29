@@ -5,6 +5,8 @@
   min-height: calc(100vh / var(--z, 1) - 46px);
 }
 .main {
+  --lg: 560px; /* largura do gráfico */
+  --vao: 16px;
   padding: 20px 22px;
   min-width: 0;
 }
@@ -40,8 +42,8 @@
 }
 .row2 {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 560px;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) var(--lg);
+  gap: var(--vao);
   align-items: start;
 }
 .row2 > .card,
@@ -71,23 +73,23 @@
   font-size: 9.5px;
   letter-spacing: 0.02em;
 }
-.main.h1 .row2 {
-  grid-template-columns: minmax(0, 1fr) 500px;
-  gap: 12px;
+.main.h1 {
+  --lg: 500px;
+  --vao: 12px;
 }
 .main.h2 .av {
   width: 28px;
   height: 28px;
   font-size: 10.5px;
 }
-.main.h2 .row2 {
-  grid-template-columns: minmax(0, 1fr) 450px;
+.main.h2 {
+  --lg: 450px;
 }
 .main.h2 .card {
   padding: 14px 14px;
 }
-.main.h3 .row2 {
-  grid-template-columns: minmax(0, 1fr) 400px;
+.main.h3 {
+  --lg: 400px;
 }
 .main.h3 td {
   padding: 4px 2px;
@@ -209,4 +211,11 @@ html.mob .kpis {
 .sempos .ctx,
 .sempos .row2 {
   display: none !important;
+}
+/* as três caixas e os filtros ativos ficam só por cima da tabela, porque o gráfico vai até ao topo */
+html:not(.mob) :is(.kpis, .ctx) {
+  margin-right: calc(var(--lg) + var(--vao));
+}
+html:not(.mob) .k b {
+  white-space: nowrap;
 }
