@@ -73,7 +73,7 @@ html:not(.mob) #v-exploracao .main {
   display: flex;
   flex-direction: column;
   height: calc(100vh / var(--z, 1) - 46px);
-  padding-right: calc(46% + 18px);
+  padding-right: calc(41% + 18px);
 }
 html:not(.mob) #v-exploracao .main > * {
   flex: none;
@@ -86,7 +86,7 @@ html:not(.mob) #v-exploracao .main > .row2 {
 html:not(.mob) #scCard {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 46%;
+  width: 41%;
   padding: 16px 14px 14px 16px !important;
 }
 html:not(.mob) #scCard .sleg {
@@ -177,20 +177,6 @@ a.k.nv:focus-visible {
   outline: 3px solid var(--g7);
   outline-offset: 2px;
 }
-.k .ir {
-  position: absolute;
-  right: 16px;
-  bottom: 14px;
-  color: var(--ink);
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 700;
-}
-html.mob .k .ir {
-  right: 12px;
-  bottom: 11px;
-  font-size: 11.5px;
-}
 .tscroll {
   scrollbar-width: thin;
 }
@@ -212,9 +198,6 @@ html.baixo #v-exploracao .k b {
   margin-top: 0;
   font-size: 21px;
   line-height: 1.15;
-}
-html.baixo .k .ir {
-  bottom: 9px;
 }
 html.baixo #v-exploracao .fbtn {
   padding: 5px 12px;
