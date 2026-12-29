@@ -207,9 +207,9 @@ const ANIM = (() => {
   }
   const esqueceRadar = (id) => delete radares[id];
 
-  /* Ao enviar, a bola com as iniciais voa até ao separador da Lista curta */
-  function voa(origens) {
-    const destino = document.querySelector('.tabs a[href*="lista_curta"]');
+  /* A bola com as iniciais voa até um destino, que responde quando ela chega: ao marcar, vai para o botão de enviar;
+     ao enviar, vai para o separador da Lista curta */
+  function voa(origens, destino = document.querySelector('.tabs a[href*="lista_curta"]')) {
     if (!ativa() || !destino) return;
     const s = escala(),
       d = destino.getBoundingClientRect();
@@ -226,12 +226,12 @@ const ANIM = (() => {
         [
           { transform: 'none', opacity: 1 },
           { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 60}px) scale(1.25)`, opacity: 1, offset: 0.45 },
-          { transform: `translate(${dx}px, ${dy}px) scale(.35)`, opacity: 0.2 },
+          { transform: `translate(${dx}px, ${dy}px) scale(.5)`, opacity: 0.5 },
         ],
-        { duration: 850, delay: n * 90, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' },
+        { duration: 1000, delay: n * 130, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' },
       ).onfinish = () => {
         c.remove();
-        destino.animate([{ transform: 'none' }, { transform: 'scale(1.12)', background: '#2c7a57', color: '#fff' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+        destino.animate([{ transform: 'none' }, { transform: destino.offsetWidth > 200 ? 'scale(1.03)' : 'scale(1.18)', background: '#F5C518', color: '#18212B' }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
       };
     });
   }

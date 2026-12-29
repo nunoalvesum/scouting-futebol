@@ -73,7 +73,7 @@ html:not(.mob) #v-exploracao .main {
   display: flex;
   flex-direction: column;
   height: calc(100vh / var(--z, 1) - 46px);
-  padding-right: calc(45% + 20px);
+  padding-right: calc(46% + 18px);
 }
 html:not(.mob) #v-exploracao .main > * {
   flex: none;
@@ -86,8 +86,8 @@ html:not(.mob) #v-exploracao .main > .row2 {
 html:not(.mob) #scCard {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 45%;
-  padding: 20px 26px 16px !important;
+  width: 46%;
+  padding: 16px 14px 14px 16px !important;
 }
 html:not(.mob) #scCard .sleg {
   margin-top: 6px;
@@ -120,4 +120,30 @@ html.mob #v-exploracao #scCard {
 }
 html.mob #tWork tr.sel td:nth-child(-n + 2) {
   background: #fdf6dc;
+}
+/* altura fixa, para o gráfico não mudar de sítio ao selecionar um jogador */
+html:not(.mob) #scCard .ch {
+  height: 44px;
+  margin-bottom: 6px;
+}
+html:not(.mob) #scCard :is(.ch h2, .sleg, .warn) {
+  margin-left: 8px;
+}
+html:not(.mob) #scCard #selCard {
+  margin-right: 8px;
+}
+/* quantos já estão na lista curta: o cartão fica amarelo quando há alguém. O número é escuro, porque a amarelo sobre branco não se lia */
+.k.nv b {
+  color: var(--ink);
+}
+.k.nv.tem {
+  background: var(--yel);
+}
+.k.nv.tem :is(span, small) {
+  color: #4a3a00;
+}
+.voo.av {
+  background: var(--yel);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }

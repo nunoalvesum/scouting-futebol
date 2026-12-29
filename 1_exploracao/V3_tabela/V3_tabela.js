@@ -127,6 +127,8 @@ function ligarV3() {
       const i = +mk.dataset.mk;
       marcaDesmarca(i);
       rerender();
+      // o botão é o passo seguinte: é de lá que os marcados seguem para a lista curta
+      if (S.marked.has(i) && !naLista(i)) ANIM.voa([document.querySelector(`#tWork tr[data-i="${i}"] .av`)], $('goList'));
       return;
     }
     const tr = e.target.closest('tr[data-i]');

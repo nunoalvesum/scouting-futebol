@@ -14,10 +14,14 @@ function scatterSVG(pts, R, mv, mr, o) {
   const vals = (o.all || pts).map((i) => D[i].value);
   const vmin = Math.max(0.05, Math.min(...vals, 1)),
     vmax = Math.max(...vals, 2);
-  const x0 = Math.log10(vmin * 0.8),
-    x1 = Math.log10(vmax * 1.25);
+  // os eixos começam e acabam perto dos jogadores à vista, para os pontos ocuparem a área toda
+  const x0 = Math.log10(vmin * 0.9),
+    x1 = Math.log10(vmax * 1.12);
+  const rs = (o.all || pts).map((i) => R[i] ?? 0);
+  const y0 = Math.max(0, Math.floor((Math.min(...rs) - 3) / 5) * 5),
+    y1 = Math.min(100, Math.max(y0 + 40, Math.ceil((Math.max(...rs) + 5) / 5) * 5));
   const X = (v) => L + ((Math.log10(v) - x0) / (x1 - x0)) * (W - L - Rr);
-  const Y = (r) => T + (1 - r / 100) * (H - T - B);
+  const Y = (r) => T + (1 - (r - y0) / (y1 - y0)) * (H - T - B);
   let s = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="max-width:${W}px">`;
   if (!pts.length)
     return (
@@ -27,11 +31,11 @@ function scatterSVG(pts, R, mv, mr, o) {
   const med = mv != null; // com jogadores de várias posições não há medianas nem zona verde
   if (med) s += `<rect class="zona" x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="${c.zona}" rx="6"/>`;
   [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]
-    .filter((t) => t >= vmin * 0.8 && t <= vmax * 1.25)
+    .filter((t) => t >= vmin * 0.9 && t <= vmax * 1.12)
     .forEach((t) => {
-      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="${c.grelha}"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="middle" font-size="10.5" fill="${c.eixo}">${fmt(t, t < 1 ? 1 : 0)} M€</text>`;
+      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="${c.grelha}"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="${X(t) > W - 34 ? 'end' : 'middle'}" font-size="10.5" fill="${c.eixo}">${fmt(t, t < 1 ? 1 : 0)} M€</text>`;
     });
-  [20, 40, 60, 80].forEach((t) => {
+  [10, 20, 30, 40, 50, 60, 70, 80, 90].filter((t) => t > y0 && t < y1 && (y1 - y0 <= 50 || t % 20 === 0)).forEach((t) => {
     s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="${c.grelha}"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end" font-size="10.5" fill="${c.eixo}">${t}</text>`;
   });
   if (med) s += `<line class="medx" x1="${X(mv)}" x2="${X(mv)}" y1="${T}" y2="${H - B}" stroke="${c.med}" stroke-dasharray="4 4"/><line class="medy" x1="${L}" x2="${W - Rr}" y1="${Y(mr)}" y2="${Y(mr)}" stroke="${c.med}" stroke-dasharray="4 4"/>`;
