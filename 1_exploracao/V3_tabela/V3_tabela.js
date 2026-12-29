@@ -50,7 +50,6 @@ function renderV3({ F, keys, R }) {
       : `<tr><td class="vz" colspan="${keys.length + 5}">Nenhum jogador passa estes filtros. Experimente alargar os minutos, o custo ou os percentis mínimos.</td></tr>`) +
     '</tbody>';
   $('tInfo').textContent =
-    'época 2024/25 · ' +
     (S.top === 'all' ? topo.length : 'top ' + topo.length + ' de ' + F.length) +
     ' · ordenada por ' +
     (!keys.length && S.sort.k === 'rend'
