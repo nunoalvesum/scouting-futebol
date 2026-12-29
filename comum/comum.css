@@ -553,7 +553,7 @@ tr.sum td.c b {
   font-size: 12px;
   color: var(--mut);
 }
-/* aparece na barra do topo, para nunca tapar os botões nem a tabela */
+/* aparece na barra do topo ou, ao enviar da tabela, por baixo dos botões, para nunca os tapar */
 .toast {
   position: fixed;
   top: 6px;
@@ -568,6 +568,13 @@ tr.sum td.c b {
   display: none;
   z-index: 60;
 }
+.toast.baixo {
+  background: #14261f;
+  color: #fff;
+}
+.toast.baixo a {
+  color: #8fe0b0;
+}
 html.mob .toast {
   top: 54px;
   max-width: calc(100vw - 20px);
@@ -575,8 +582,10 @@ html.mob .toast {
   white-space: normal;
   box-shadow: 0 4px 14px rgba(16, 32, 24, 0.25);
 }
-.toast a {
+.toast:not(.baixo) a {
   color: #1c5a3c;
+}
+.toast a {
   font-weight: 700;
   margin-left: 12px;
 }

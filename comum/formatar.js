@@ -54,6 +54,8 @@ const footImg = (f) => (f === 'direito' ? IMG.R : f === 'esquerdo' ? IMG.L : f =
 const footTxt = (f) => f || '—';
 function toast(t) {
   const e = $('toast');
+  e.classList.remove('baixo');
+  e.style.top = e.style.left = '';
   e.textContent = t;
   e.style.display = 'block';
   clearTimeout(toast.t);
@@ -63,8 +65,24 @@ function toast(t) {
 function avisoEnvio(t) {
   toast(t);
   $('toast').insertAdjacentHTML('beforeend', '<a href="../3_lista_curta/lista_curta.html">Ver a lista curta →</a>');
+  porBaixoDosBotoes();
   clearTimeout(toast.t);
   toast.t = setTimeout(() => ($('toast').style.display = 'none'), 6000);
+}
+/* Na Exploração, a confirmação do envio aparece logo por baixo dos botões. Se não couber, fica na barra do topo */
+function porBaixoDosBotoes() {
+  const b = $('goList'),
+    e = $('toast');
+  if (!b) return;
+  const z = MOB() ? 1 : Z,
+    quadro = b.closest('.card').getBoundingClientRect(),
+    cabe = (y) => y + e.offsetHeight <= innerHeight / z - 1;
+  let topo = quadro.bottom / z + 6;
+  if (!cabe(topo)) topo = b.getBoundingClientRect().bottom / z + 3; // em ecrãs baixos, encostado aos botões
+  if (quadro.bottom < 60 || !cabe(topo)) return;
+  e.classList.add('baixo');
+  e.style.top = topo + 'px';
+  e.style.left = (quadro.left + quadro.width / 2) / z + 'px';
 }
 
 const FPL = {
