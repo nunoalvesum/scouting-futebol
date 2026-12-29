@@ -147,3 +147,15 @@ html:not(.mob) #scCard #selCard {
   color: var(--ink);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
+/* botões e seta da ordenação: amarelo no passo seguinte, verde-escuro no resto */
+#v-exploracao .b2 {
+  background: var(--yel);
+  color: var(--ink);
+}
+#v-exploracao .b1 {
+  border-color: var(--g7);
+  color: var(--g7);
+}
+#v-exploracao th .so {
+  color: var(--g7);
+}

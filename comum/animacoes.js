@@ -231,7 +231,7 @@ const ANIM = (() => {
         { duration: 1000, delay: n * 130, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' },
       ).onfinish = () => {
         c.remove();
-        destino.animate([{ transform: 'none' }, { transform: destino.offsetWidth > 200 ? 'scale(1.03)' : 'scale(1.18)', background: '#F5C518', color: '#18212B' }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
+        destino.animate([{ transform: 'none' }, { transform: destino.offsetWidth > 200 ? 'scale(1.03)' : 'scale(1.18)', background: destino.id === 'goList' ? '#FFF6CF' : '#F5C518', color: '#18212B' }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
       };
     });
   }

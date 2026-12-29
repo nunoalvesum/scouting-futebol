@@ -30,10 +30,11 @@ function scatterSVG(pts, R, mv, mr, o) {
     );
   const med = mv != null; // com jogadores de várias posições não há medianas nem zona verde
   if (med) s += `<rect class="zona" x="${L}" y="${T}" width="${X(mv) - L}" height="${Y(mr) - T}" fill="${c.zona}" rx="6"/>`;
-  [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]
+  // com um intervalo de custo curto, há mais marcas no eixo
+  [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, ...(x1 - x0 < 1.1 ? [0.3, 0.7, 1.5, 3, 7, 15, 30, 70, 150] : [])]
     .filter((t) => t >= vmin * 0.9 && t <= vmax * 1.12)
     .forEach((t) => {
-      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="${c.grelha}"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="${X(t) > W - 34 ? 'end' : 'middle'}" font-size="10.5" fill="${c.eixo}">${fmt(t, t < 1 ? 1 : 0)} M€</text>`;
+      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="${c.grelha}"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="${X(t) > W - 34 ? 'end' : 'middle'}" font-size="10.5" fill="${c.eixo}">${fmt(t, t % 1 ? 1 : 0)} M€</text>`;
     });
   [10, 20, 30, 40, 50, 60, 70, 80, 90].filter((t) => t > y0 && t < y1 && (y1 - y0 <= 50 || t % 20 === 0)).forEach((t) => {
     s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="${c.grelha}"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end" font-size="10.5" fill="${c.eixo}">${t}</text>`;
