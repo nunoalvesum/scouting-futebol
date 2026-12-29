@@ -104,13 +104,31 @@ function ligarExploracao() {
   ligarV1();
   ligarV2();
   ligarV3();
+  document.querySelector('.logo').addEventListener('click', (e) => {
+    e.preventDefault();
+    voltaInicio();
+  });
   let t;
   window.addEventListener('resize', () => {
     clearTimeout(t);
     t = setTimeout(renderExplore, 150);
   });
 }
+/* O logótipo volta ao ecrã de entrada, com as escolhas que já estavam feitas. Dos outros separadores chega-se com #inicio */
+function voltaInicio() {
+  if (S.inicio) return;
+  ANIM.transita('abre', () => {
+    S.inicio = true;
+    sdT(false);
+    renderExplore();
+    scrollTo(0, 0);
+  });
+}
 function mostrarExploracao() {
+  if (location.hash === '#inicio') {
+    S.inicio = true;
+    history.replaceState(null, '', location.pathname);
+  }
   criteriosAntes = criterios();
   renderExplore();
   ANIM.entram(S.inicio ? '.side > *' : QUADROS);

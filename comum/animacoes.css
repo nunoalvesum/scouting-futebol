@@ -2,6 +2,7 @@
 @media (prefers-reduced-motion: no-preference) {
   button,
   .tabs a,
+  .logo i,
   .chip,
   .lc,
   .swb {
@@ -15,6 +16,9 @@
   }
   button:not(:disabled):active {
     transform: scale(0.96);
+  }
+  .logo:hover i {
+    transform: rotate(-12deg) scale(1.08);
   }
   tbody td {
     transition: background-color 0.2s;
@@ -117,7 +121,8 @@ html:is(.recolhe, .abre) .appbar {
 }
 html:is(.recolhe, .abre) .inicio .side,
 html.recolhe body:not(.inicio) #fBtn,
-html.abre body:not(.inicio) .side.open {
+html.abre body:not(.inicio) .side.open,
+html.abre body:not(.inicio):not(:has(.side.open)) #fBtn {
   view-transition-name: filtros;
 }
 html:is(.recolhe, .abre)::view-transition-group(filtros) {
