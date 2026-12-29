@@ -26,7 +26,7 @@ function scatterSVG(pts, R, mv, mr, o) {
   [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]
     .filter((t) => t >= vmin * 0.8 && t <= vmax * 1.25)
     .forEach((t) => {
-      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="#EEF1F4"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="${X(t) > W - 34 ? 'end' : 'middle'}" font-size="10.5" fill="#7A8591">${fmt(t, t < 1 ? 1 : 0)} M€</text>`;
+      s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="#EEF1F4"/><text x="${Math.min(X(t), W - 20)}" y="${H - B + 16}" text-anchor="middle" font-size="10.5" fill="#7A8591">${fmt(t, t < 1 ? 1 : 0)} M€</text>`;
     });
   [20, 40, 60, 80].forEach((t) => {
     s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#EEF1F4"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end" font-size="10.5" fill="#7A8591">${t}</text>`;
