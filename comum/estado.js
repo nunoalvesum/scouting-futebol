@@ -63,6 +63,8 @@ const S = {
   cost: 100,
   top: 10,
   soTop: false,
+  exX: null, // eixos da V2: sem nada é rendimento × custo
+  exY: null,
   mets: { DF: [], MF: [], FW: [], GK: [] },
   marked: new Set(),
   env: LS.get('env', {}),
@@ -80,7 +82,7 @@ const S = {
 };
 /* As escolhas mantêm-se ao mudar de separador e ao atualizar a página (F5), enquanto a janela estiver aberta.
    Numa janela nova, a aplicação começa sem escolhas. */
-const PASSA = ['onlyNV', 'pos', 'func', 'minMin', 'cost', 'top', 'soTop', 'mets', 'sort', 'sort2', 'ref', 'o1', 'o2', 'o2on', 'lpts'];
+const PASSA = ['onlyNV', 'pos', 'func', 'minMin', 'cost', 'top', 'soTop', 'exX', 'exY', 'mets', 'sort', 'sort2', 'ref', 'o1', 'o2', 'o2on', 'lpts'];
 /* Os jogadores guardam-se pelo código e não pela linha, para não se trocarem se os CSV mudarem */
 const codigo = (i) => (i == null ? null : D[i].id);
 const linha = (id) => IDX[id] ?? null;

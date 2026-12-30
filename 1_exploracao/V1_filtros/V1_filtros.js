@@ -140,6 +140,7 @@ function ligarV1() {
   });
   $('fPos').onchange = (e) => {
     S.pos = e.target.value || null;
+    S.exX = S.exY = null; // outra posição volta a rendimento × custo
     S.func = '';
     S.sel = null;
     S.sort = { k: 'rend', d: -1 };
@@ -214,6 +215,7 @@ function ligarV1() {
   };
   $('limpar').onclick = () => {
     S.pos = null;
+    S.exX = S.exY = null;
     S.func = '';
     S.mets = { DF: [], MF: [], FW: [], GK: [] };
     S.minMin = 900;

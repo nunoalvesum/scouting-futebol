@@ -65,7 +65,7 @@ function renderResumo({ P, F, keys, R, withV, mv, mr }) {
   $('kpis').innerHTML =
     `<div class="k"><span>${POSN[S.pos][1][0].toUpperCase() + POSN[S.pos][1].slice(1)} que passam os filtros${S.onlyNV ? ' (só sem valor)' : ''}</span><b>${F.length} <small>de ${P.idx.length} com ≥ ${fint(S.minMin)} min</small></b></div>
  <div class="k nv"><span>Na lista curta</span><b>${nm} <small>${nm === 1 ? POSN[S.pos][0].toLowerCase() : POSN[S.pos][1]}</small></b></div>
- <div class="k gq"><span>Rendimento alto · custo baixo</span><b>${keys.length ? nq : '—'} <small>no quadrante verde</small></b></div>`;
+ <div class="k gq"><span>Rendimento alto · custo baixo</span><b>${keys.length ? nq : '—'} <small>${(S.exX && keys.includes(S.exX)) || (S.exY && keys.includes(S.exY)) ? POSN[S.pos][1] : 'no quadrante verde'}</small></b></div>`;
   const cv = costV(S.cost);
   $('ctx').innerHTML =
     '<button class="fbtn" id="fBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros e ordenação</button>' +
