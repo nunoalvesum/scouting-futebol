@@ -192,3 +192,17 @@ html:not(.mob) #scCard .warn {
   color: #b4bcc4;
   cursor: default;
 }
+/* sem jogador selecionado, os botões ficam à direita do título, como na E2. Com ele, o cartão ocupa esse lugar e ficam por baixo */
+#selCard:empty {
+  display: none;
+}
+.ch:has(> #selCard:empty) > div:first-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ch:has(> #selCard:empty) .ptv {
+  margin-top: 0;
+}
